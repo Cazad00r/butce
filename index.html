@@ -148,7 +148,7 @@ body:not(.v-ozet) .brand{display:none}
 .bal::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(200,55,30,.55),transparent 70%);background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 70%)}
 .bal>*{position:relative;z-index:1}
 .bal small{color:rgba(255,255,255,.7);font-size:14px}
-.big{font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.big{white-space:nowrap;font-size:42px;font-weight:800;line-height:1.05;letter-spacing:-.025em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .meter{height:8px;background:rgba(255,255,255,.14);border-radius:8px;margin:16px 0 8px;overflow:hidden}
 .meter i{display:block;height:100%;background:#fff;border-radius:8px;transition:width .5s}
 .meter.warn i{background:#f0a93b}.meter.over i{background:#ff6a4d}
@@ -187,7 +187,7 @@ section{display:none}section.on{display:block}
 .accs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 .accMini{background:var(--panel);border:0;border-radius:18px;padding:12px 14px;box-shadow:var(--sh);text-align:start;display:flex;flex-direction:column;gap:2px}
 .accMini small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
-.accMini b{font-size:18px;font-variant-numeric:tabular-nums}
+.accMini{min-width:0}.accMini b{white-space:nowrap;font-size:18px;font-variant-numeric:tabular-nums}
 .accMini .track{margin-top:6px}
 .plastic{width:100%;border:0;text-align:start;color:#fff;border-radius:22px;padding:18px 18px 16px;margin-bottom:12px;position:relative;overflow:hidden;display:block;aspect-ratio:1.9;max-height:230px;box-shadow:0 10px 26px rgba(22,20,15,.2)}
 .plastic.card-t{background:linear-gradient(135deg,#2a2622 0%,#16140f 60%,#3a1810 100%)}
@@ -357,8 +357,8 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .cmp{margin-top:2px;font-size:12px!important}
 .stmt{background:var(--soft);border-radius:18px;padding:14px 16px;margin:-2px 0 12px}
 .stmt .r{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:14.5px}
-.stmt .r span:first-child{color:var(--mute)}
-.stmt .r b{font-variant-numeric:tabular-nums}
+.stmt .r span:first-child{color:var(--mute);min-width:0;overflow-wrap:anywhere}
+.stmt .r b{font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
 .stmt .hd{font-weight:700;font-size:15px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
 .goal{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
 .goal:first-child{border-top:0}
@@ -478,6 +478,7 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .shDel{border:0;background:none;color:var(--mute);font-size:22px;width:36px;height:36px;flex:none}
 .bkRem{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:10px 6px 10px 14px;border-inline-start:4px solid var(--warn)}
 .bkRem .mid small{white-space:normal}
+.bkRem.shNew{border-inline-start-color:var(--acc);padding-inline-end:6px}.shNew .mid{cursor:pointer;flex:1;min-width:0}.shNew .mid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .outWarn{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:6px;margin-bottom:14px;line-height:1.45}.outWarn b{word-break:break-word}.outWarn>span{color:var(--mute);font-size:14.5px}
 .ci.abnLogo{box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}.ci.abnLogo svg{width:22px;height:22px;fill:currentColor;stroke:none}
 .abnPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -647,6 +648,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     </div>
 
     <div class="bkRem" id="bkRem" hidden><span class="mid"><b>🗂️ Yedek alma zamanı</b><small id="bkRemT"></small></span><button type="button" class="payBtn" id="bkRemGo">Yedekle</button><button type="button" class="shDel" id="bkRemX" aria-label="Sonra hatırlat">×</button></div>
+    <div class="bkRem shNew" id="shopNew" hidden><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small></span><button type="button" class="shDel" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
     <button type="button" class="shopCard" id="shopCard"><span class="shTop"><b>🛒 Alışveriş listesi</b><small id="shopCnt"></small><em>Aç ›</em></span><span class="shPrev" id="shopPrev"></span></button>
     <div id="upcomingWrap">
       <div class="sh"><h2>Yaklaşan faturalar</h2><button class="link" data-go="faturalar">Tümü</button></div>
@@ -717,7 +719,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <div class="goalHero">
       <div class="gTop"><span class="gIc" aria-hidden="true">🎯</span><div><small>Toplam birikim</small><b id="gSaved">—</b></div></div>
       <div class="meter"><i id="gBar" style="width:0"></i></div>
-      <div class="mline"><span id="gPct">—</span><span id="gTarget">—</span></div>
+      <div class="mline"><span id="gPct">—</span><span id="gTgt">—</span></div>
     </div>
     <div class="sh"><h2>Birikim hedefleri</h2><button class="link" id="addGoal">+ Hedef ekle</button></div>
     <div class="card" id="goalList"></div>

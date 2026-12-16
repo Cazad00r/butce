@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.1';
-const YENILIK={'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.2';
+const YENILIK={'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -323,6 +323,15 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
 document.querySelectorAll('.sheetBg').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){s.classList.remove('on');if(s.id==='accView')closeAccView()}}));
 const closeSheets=()=>{document.querySelectorAll('.sheetBg.on').forEach(s=>s.classList.remove('on'));closeAccView()};
 const openSheet=id=>$(id).classList.add('on');
+// Büyük tutarlar kutusuna sığmazsa yazıyı kademeli küçült (taşma olmasın)
+const FIT=[['.big,.tile b,.accMini b,.wkSum b,.abnSum b',null],['.stmt .r,.fcB .r','b'],['.faScroll','.faT']];
+function fitAll(){for(const [bs,ch] of FIT)for(const box of document.querySelectorAll(bs)){const els=ch?box.querySelectorAll(':scope>'+ch):[box];if(!els.length)continue;
+ els.forEach(e=>e.style.fontSize='');if(!box.clientWidth||box.scrollWidth<=box.clientWidth+1)continue;
+ const fs=[...els].map(e=>parseFloat(getComputedStyle(e).fontSize));
+ for(let k=0.94;k>=0.6&&box.scrollWidth>box.clientWidth+1;k-=0.04)els.forEach((e,i)=>e.style.fontSize=(fs[i]*k).toFixed(1)+'px')}}
+let fitRq=0;const fitSoon=()=>{if(!fitRq)fitRq=requestAnimationFrame(()=>{fitRq=0;fitAll()})};
+new MutationObserver(fitSoon).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
+addEventListener('resize',fitSoon);document.fonts&&document.fonts.ready.then(fitSoon);
 // adres #hareketler gibi bir sekmeyle açılırsa: tüm tanımlar bittikten sonra o sekmeye geç (aksi halde açılış yarıda kalır)
 setTimeout(()=>{if(VIEWS.includes(location.hash.slice(1)))go(location.hash.slice(1))},0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h)});
@@ -691,13 +700,24 @@ $('yrBody').onclick=e=>{const b=e.target.closest('[data-ym]');if(b&&!b.disabled)
 /* ---------- ortak alışveriş listesi (P5): ikiniz aynı anda düzenlersiniz; alınanlar tek dokunuşla gider kaydına döner ---------- */
 let shop=[],shopDone=null;
 const shopSort=()=>[...shop].sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.done?(b.doneAt||0)-(a.doneAt||0):(a.at||0)-(b.at||0)));
-function renderShop(){const open=shop.filter(x=>!x.done),got=shop.filter(x=>x.done);
+// Eşin listeye eklediği yeni ürünler: ana ekranda bildirim (× ile kapanır, bu telefonda hatırlanır)
+const shopSeenK=()=>'shop-seen-'+(me?.uid||'');
+function shopSeen(){let v=0;try{v=+localStorage.getItem(shopSeenK())||0;if(!v){v=Date.now();localStorage.setItem(shopSeenK(),String(v))}}catch(e){}return v}
+function renderShopNew(){const el=$('shopNew');if(!el)return;if(!me){el.hidden=true;return}const seen=shopSeen();
+ const nw=shop.filter(x=>!x.done&&x.by&&x.by!==me.uid&&(+x.at||0)>seen).sort((a,b)=>(a.at||0)-(b.at||0));
+ if(!nw.length){el.hidden=true;return}const ppl=[...new Set(nw.map(x=>x.by))].map(who).join(' ve ');
+ $('shopNewT').textContent='🛒 '+ppl+' listeye '+nw.length+' ürün ekledi';
+ $('shopNewL').textContent=nw.slice(0,4).map(x=>x.name).join(', ')+(nw.length>4?' +'+(nw.length-4):'');el.hidden=false}
+const shopMarkSeen=()=>{const mx=Math.max(Date.now(),...shop.map(x=>+x.at||0));try{localStorage.setItem(shopSeenK(),String(mx))}catch(e){}renderShopNew()};
+$('shopNewX').onclick=shopMarkSeen;
+$('shopNewGo').onclick=()=>{shopMarkSeen();$('shopCard').click()};
+function renderShop(){renderShopNew();const open=shop.filter(x=>!x.done),got=shop.filter(x=>x.done);
  $('shopCnt').textContent=shop.length?open.length+' alınacak'+(got.length?' · '+got.length+' alındı':''):'';
  H('shopPrev',shop.length?open.slice(0,6).map(x=>'<span>'+esc(x.name)+'</span>').join('')+(open.length>6?'<span class="more">+'+(open.length-6)+'</span>':'')+(!open.length?'<span class="ok">✓ Hepsi alındı</span>':''):'<span class="empty0">Listeye ekleyin; eşiniz de anında görür.</span>');
  if(!$('shopSheet').classList.contains('on'))return;
  H('shopList',shop.length?shopSort().map(x=>'<div class="shR'+(x.done?' done':'')+'"><button type="button" class="shChk" data-shchk="'+esc(x.id)+'" aria-label="'+(x.done?'Alınmadı yap':'Alındı')+'">'+(x.done?'✓':'')+'</button><span class="mid"><b>'+esc(x.name)+'</b><small><span class="dot" style="background:'+pCol(x.by)+'"></span>'+esc(who(x.by))+(x.done&&x.doneBy?' · aldı: '+esc(who(x.doneBy)):'')+'</small></span><button type="button" class="shDel" data-shdel="'+esc(x.id)+'" aria-label="Sil">×</button></div>').join(''):'<p class="empty">Liste boş. Yukarıdan ürün ekleyin.</p>');
  $('shopFin').hidden=!got.length;$('shopClr').hidden=!got.length;$('shopFin').textContent='Alınanları gider olarak kaydet ('+got.length+')'}
-$('shopCard').onclick=()=>{openSheet('shopSheet');renderShop();if(!shop.length)setTimeout(()=>$('shopIn').focus(),60)};
+$('shopCard').onclick=()=>{shopMarkSeen();openSheet('shopSheet');renderShop();if(!shop.length)setTimeout(()=>$('shopIn').focus(),60)};
 $('shopForm').onsubmit=e=>{e.preventDefault();const v=$('shopIn').value.trim();if(!v)return;
  const b=writeBatch(fs);v.split(/[,\n]+/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,20).forEach(n=>b.set(doc(col('list')),{name:n,done:false,by:me.uid,at:Date.now()}));commit(b);$('shopIn').value='';$('shopIn').focus()};
 $('shopList').onclick=e=>{const c=e.target.closest('[data-shchk]'),d=e.target.closest('[data-shdel]');
@@ -714,7 +734,7 @@ function goalCalc(g){const left=Math.max(0,(g.target||0)-(g.saved||0));let per=n
  return{left,per,ml,pct:g.target?Math.min(100,Math.round((g.saved||0)/g.target*100)):0}}
 function renderGoals(){
  {const sv=goals.reduce((a,g)=>a+(g.saved||0),0),tg=goals.reduce((a,g)=>a+(g.target||0),0),pc=tg?Math.min(100,Math.round(sv/tg*100)):0;
-  $('gSaved').textContent=fmt(sv);$('gBar').style.width=pc+'%';$('gPct').textContent=goals.length?'%'+pc+' tamamlandı · '+goals.length+' hedef':'Henüz hedef yok';$('gTarget').textContent=tg?'Hedef '+fmt(tg):''}
+  $('gSaved').textContent=fmt(sv);$('gBar').style.width=pc+'%';$('gPct').textContent=goals.length?'%'+pc+' tamamlandı · '+goals.length+' hedef':'Henüz hedef yok';$('gTgt').textContent=tg?'Hedef '+fmt(tg):''}
  H('goalList',goals.length?goals.map(g=>{const c=goalCalc(g);
   return '<div class="goal"><span class="ci em" style="background:color-mix(in srgb,var(--good) 14%,transparent)">'+esc(g.em||'🎯')+'</span><button class="billMid" data-gedit="'+esc(g.id)+'"><span class="mid"><b>'+esc(g.name)+'</b><small>'+esc(fmt(g.saved||0))+' / '+esc(fmt(g.target||0))+' · %'+c.pct+'</small>'+
    '<small>'+(c.left<=0?'Hedefe ulaşıldı 🎉':c.per?'Ayda '+esc(fmt(c.per))+' biriktirmelisiniz ('+esc(c.ml)+' ay)':'Kalan '+esc(fmt(c.left)))+'</small><div class="track"><i style="width:'+c.pct+'%;background:var(--good)"></i></div></span></button>'+
@@ -727,7 +747,7 @@ function openGoal(g){editGoal=g||null;$('goalTitle').textContent=g?'Hedefi düze
  $('gName').value=g?.name||'';$('gTarget').value=g?.target||'';$('gDate').value=g?.by||'';gEm=g?.em||'🎯';drawGoalForm();openSheet('goalSheet')}
 $('addGoal').onclick=()=>openGoal();
 $('gEm').onclick=e=>{const b=e.target.closest('[data-gem]');if(b){gEm=b.dataset.gem;drawGoalForm()}};
-$('goalForm').onsubmit=e=>{e.preventDefault();const name=$('gName').value.trim().slice(0,30),target=num($('gTarget').value);if(!name||!target)return;
+$('goalForm').onsubmit=e=>{e.preventDefault();const name=$('gName').value.trim().slice(0,30),target=num($('gTarget').value);if(!name||!target){toast(!name?'Hedefe bir ad verin':'Hedef tutarı girin');return}
  const f={name,target,em:gEm,by:$('gDate').value||null};const b=writeBatch(fs);
  if(editGoal)b.update(doc(col('goals'),editGoal.id),f);else b.set(doc(col('goals')),{...f,saved:0,at:Date.now(),by_user:me.uid});
  commit(b);$('goalSheet').classList.remove('on');toast(editGoal?'Hedef güncellendi':'Hedef eklendi')};
