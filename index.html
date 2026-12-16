@@ -178,6 +178,8 @@ section{display:none}section.on{display:block}
 .mid{flex:1}
 .mid b{display:block;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mid small{color:var(--mute);font-size:13px;display:block;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Bilgi satırları kesilmesin: sığmazsa en fazla 2 satıra iner */
+.mid small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-inline-end:4px;vertical-align:1px}
 .amt{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
 .amt small{display:block;font-weight:500;color:var(--mute);font-size:12px}
@@ -480,7 +482,16 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .shDel{border:0;background:none;color:var(--mute);font-size:22px;width:36px;height:36px;flex:none}
 .bkRem{display:flex;align-items:center;gap:10px;margin-top:14px;background:var(--panel);border-radius:18px;box-shadow:var(--sh);padding:10px 6px 10px 14px;border-inline-start:4px solid var(--warn)}
 .bkRem .mid small{white-space:normal}
-.bkRem.shNew{border-inline-start-color:var(--acc);padding-inline-end:6px}.shNew .mid{cursor:pointer;flex:1;min-width:0}.shNew .mid small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topNote{position:fixed;left:10px;right:10px;top:calc(env(safe-area-inset-top) + 8px);z-index:40;display:flex;align-items:center;gap:12px;padding:12px 8px 12px 14px;border-radius:20px;color:var(--ink);
+ background:var(--panel);background:color-mix(in srgb,var(--panel) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+ box-shadow:0 12px 34px rgba(0,0,0,.22),0 0 0 1px var(--line);transform:translateY(calc(-100% - 30px - env(safe-area-inset-top)));opacity:0;transition:transform .42s cubic-bezier(.2,.9,.25,1.15),opacity .3s;max-width:520px;margin:0 auto;touch-action:pan-x}
+.topNote.on{transform:none;opacity:1}
+.topNote .tnIc{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:var(--soft);background:color-mix(in srgb,var(--acc) 16%,transparent);flex:none}
+.topNote .mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;cursor:pointer}
+.topNote .mid b{font-size:15px;line-height:1.25}.topNote .mid small{color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topNote .mid em{font-style:normal;font-weight:700;font-size:12.5px;color:var(--acc);margin-top:2px}
+.topNote .tnX{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--soft);color:var(--mute);font-size:20px;line-height:1;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.topNote{transition:opacity .2s}}
 .outWarn{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:6px;margin-bottom:14px;line-height:1.45}.outWarn b{word-break:break-word}.outWarn>span{color:var(--mute);font-size:14.5px}
 .ci.abnLogo{box-shadow:inset 0 0 0 1px rgba(127,127,127,.22)}.ci.abnLogo svg{width:22px;height:22px;fill:currentColor;stroke:none}
 .abnPick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -624,6 +635,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <div class="mon"><button id="prev" aria-label="Önceki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="monLbl" role="button" tabindex="0" aria-label="Takvimi aç"></span><button id="next" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <button class="gear" data-go="ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Ayarlar</span></button>
 </div><button class="netBar" id="netBar" type="button" hidden></button><button class="updBar" id="upd" type="button" hidden><span>✨ Yeni sürüm hazır</span><b>Güncelle</b></button></div>
+<div class="topNote" id="shopNew" role="status" aria-live="polite" hidden><span class="tnIc">🛒</span><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small><em>Listeyi aç ›</em></span><button type="button" class="tnX" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
 
 <main class="wrap">
   <p class="status" id="status" hidden></p>
@@ -650,7 +662,6 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     </div>
 
     <div class="bkRem" id="bkRem" hidden><span class="mid"><b>🗂️ Yedek alma zamanı</b><small id="bkRemT"></small></span><button type="button" class="payBtn" id="bkRemGo">Yedekle</button><button type="button" class="shDel" id="bkRemX" aria-label="Sonra hatırlat">×</button></div>
-    <div class="bkRem shNew" id="shopNew" hidden><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small></span><button type="button" class="shDel" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
     <button type="button" class="shopCard" id="shopCard"><span class="shTop"><b>🛒 Alışveriş listesi</b><small id="shopCnt"></small><em>Aç ›</em></span><span class="shPrev" id="shopPrev"></span></button>
     <div id="upcomingWrap">
       <div class="sh"><h2>Yaklaşan faturalar</h2><button class="link" data-go="faturalar">Tümü</button></div>

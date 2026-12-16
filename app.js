@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.5';
-const YENILIK={'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.6';
+const YENILIK={'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -709,11 +709,23 @@ const shopSort=()=>[...shop].sort((a,b)=>(a.done?1:0)-(b.done?1:0)||(a.done?(b.d
 const shopSeenK=()=>'shop-seen2-'+(me?.uid||'');
 // İlk kurulumda son 3 günde eşin eklediği ürünler de bildirilir (önceden kurulum anı alınıyordu, eklenenler hiç görünmüyordu)
 function shopSeen(){let v=0;try{v=+localStorage.getItem(shopSeenK())||0}catch(e){}return v||Date.now()-3*864e5}
-function renderShopNew(){const el=$('shopNew');if(!el)return;if(!me){el.hidden=true;return}const seen=shopSeen();
+// Üstten kayarak açılan bildirim penceresi
+let tnT=0;function topNote(show){if(!show)clearTimeout(tnAuto);const el=$('shopNew');clearTimeout(tnT);
+ if(show&&$('splash')){tnT=setTimeout(()=>topNote(true),500);return}
+ if(show){if(el.hidden){el.hidden=false;void el.offsetWidth}el.classList.add('on')}
+ else if(!el.hidden){el.classList.remove('on');tnT=setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450)}}
+function renderShopNew(){const el=$('shopNew');if(!el)return;if(!me){topNote(false);return}const seen=shopSeen();
  const nw=shop.filter(x=>!x.done&&x.by&&x.by!==me.uid&&(+x.at||0)>seen).sort((a,b)=>(a.at||0)-(b.at||0));
- if(!nw.length){el.hidden=true;return}const ppl=[...new Set(nw.map(x=>x.by))].map(who).join(' ve ');
- $('shopNewT').textContent='🛒 '+ppl+' listeye '+nw.length+' ürün ekledi';
- $('shopNewL').textContent=nw.slice(0,4).map(x=>x.name).join(', ')+(nw.length>4?' +'+(nw.length-4):'');el.hidden=false}
+ if(!nw.length){tnSig='';topNote(false);return}const ppl=[...new Set(nw.map(x=>x.by))].map(who).join(' ve ');
+ $('shopNewT').textContent=ppl+' listeye '+nw.length+' ürün ekledi';
+ $('shopNewL').textContent=nw.slice(0,4).map(x=>x.name).join(', ')+(nw.length>4?' +'+(nw.length-4):'');
+ // iOS bildirimi gibi: açılır, 8 sn sonra kendiliğinden kapanır; uygulamaya her dönüşte ya da yeni ürün eklenince yeniden açılır (× veya listeyi açınca tamamen biter)
+ const sig=nw.map(x=>x.id).join();if(sig===tnSig)return;tnSig=sig;topNote(true);clearTimeout(tnAuto);tnAuto=setTimeout(()=>topNote(false),8000)}
+let tnSig='',tnAuto=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tnSig='';renderShopNew()}});
+// yukarı kaydırarak da kapatılır
+{let y0=null;const el=$('shopNew');el.addEventListener('touchstart',e=>{y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchmove',e=>{if(y0==null)return;const dy=Math.min(0,e.touches[0].clientY-y0);el.style.transition='none';el.style.transform='translateY('+dy+'px)'},{passive:true});
+ el.addEventListener('touchend',e=>{if(y0==null)return;const dy=(e.changedTouches[0].clientY-y0);y0=null;el.style.transition='';el.style.transform='';if(dy<-40)topNote(false)})}
 const shopMarkSeen=()=>{const mx=Math.max(Date.now(),...shop.map(x=>+x.at||0));try{localStorage.setItem(shopSeenK(),String(mx))}catch(e){}renderShopNew()};
 $('shopNewX').onclick=shopMarkSeen;
 $('shopNewGo').onclick=()=>{shopMarkSeen();$('shopCard').click()};
