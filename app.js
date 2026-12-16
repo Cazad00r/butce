@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.0';
-const YENILIK={'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.1';
+const YENILIK={'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
