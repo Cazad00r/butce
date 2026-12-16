@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.3';
-const YENILIK={'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.4';
+const YENILIK={'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -272,7 +272,7 @@ function openHouse(id){
  unsubs.push(onSnapshot(col('subs'),{includeMetadataChanges:true},s=>{syncTrack('subs',s);bootMark('subs');if(metaOnly(s))return;subs=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);render();subsSoon()},()=>bootMark('subs')));
  unsubs.push(onSnapshot(col('bills'),{includeMetadataChanges:true},s=>{syncTrack('bills',s);bootMark('bills');if(metaOnly(s))return;bills=s.docs.map(d=>({id:d.id,...d.data()})).filter(b=>b.name);render()},()=>bootMark('bills')));
  unsubs.push(onSnapshot(col('accounts'),{includeMetadataChanges:true},s=>{syncTrack('accounts',s);bootMark('accounts');if(metaOnly(s))return;accts=s.docs.map(d=>({id:d.id,...d.data()})).filter(a=>a.name).sort((a,b)=>(a.order??9)-(b.order??9));render();if(avId)renderAccView()},()=>bootMark('accounts')));
- unsubs.push(onSnapshot(query(col('log'),orderBy('at','desc'),limit(300)),{includeMetadataChanges:true},s=>{syncTrack('log',s);if(metaOnly(s))return;logs=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='hareketler')renderLog()},()=>{}));
+ unsubs.push(onSnapshot(query(col('log'),orderBy('at','desc'),limit(300)),{includeMetadataChanges:true},s=>{syncTrack('log',s);if(metaOnly(s))return;logs=s.docs.map(d=>({id:d.id,...d.data()}));if(view==='hareketler')renderLog();if(view==='ayarlar')renderMembers()},()=>{}));
 }
 function subTx(){
  if(!hid)return;unsubTx&&unsubTx();
@@ -318,7 +318,7 @@ function logIt(b,act,t,extra){b.set(doc(col('log')),{at:Date.now(),by:me.uid,act
 function go(v){view=v;document.body.classList.forEach(c=>c.startsWith('v-')&&document.body.classList.remove(c));document.body.classList.add('v-'+v);document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));document.querySelector('.gear').classList.toggle('on',v==='ayarlar');
  if(view!=='ayarlar'&&(D||limDirty))setTimeout(()=>toast('Ayarlarda kaydedilmemiş değişiklikler var'),50);
- if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(house&&me)renderNow()}
+ if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(house&&me){renderNow();if(v==='ayarlar')renderMembers()}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeSheets();go(g.dataset.go)}
  const c=e.target.closest('[data-close]');if(c){const s=c.closest('.sheetBg');s.classList.remove('on');if(s.id==='accView')closeAccView()}});
 document.querySelectorAll('.sheetBg').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){s.classList.remove('on');if(s.id==='accView')closeAccView()}}));
@@ -880,15 +880,17 @@ function renderLimits(){
 // Üyelerin çevrimiçi durumu: uygulama açıkken dakikada bir presence/{uid} güncellenir (ücretsiz planda günde ~1.500 yazma sınırının çok altında)
 let pres={},presT=0;
 const presOn=id=>{if(id===me?.uid)return document.visibilityState==='visible';const p=pres[id];return !!(p&&p.on&&Date.now()-(+p.at||0)<150000)};
-function seenTxt(at){if(!at)return 'Henüz görülmedi';const m=Math.floor((Date.now()-at)/60000);if(m<1)return 'Az önce görüldü';if(m<60)return m+' dk önce görüldü';
+function seenTxt(at){if(!at)return 'Henüz uygulamayı açmadı';const m=Math.floor((Date.now()-at)/60000);if(m<1)return 'Az önce görüldü';if(m<60)return m+' dk önce görüldü';
  const d=new Date(at),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),day=x=>new Date(x).toDateString(),now=Date.now();
  if(day(at)===day(now))return 'Bugün '+t+' görüldü';if(day(at)===day(now-864e5))return 'Dün '+t+' görüldü';return 'Son görülme '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+t}
+// Durum bilgisi henüz gelmediyse (ör. eşin telefonu eski sürümde) son işlem kaydının zamanı kullanılır
+const lastSeen=id=>Math.max(+pres[id]?.at||0,...logs.filter(l=>l.by===id).slice(0,1).map(l=>+l.at||0));
 function presBeat(on){if(!me||!hid)return;setDoc(doc(col('presence'),me.uid),{at:Date.now(),on}).catch(()=>{})}
 function presStart(){clearInterval(presT);presBeat(document.visibilityState==='visible');presT=setInterval(()=>{if(document.visibilityState==='visible'){presBeat(true);if(view==='ayarlar')renderMembers()}},60000)}
 document.addEventListener('visibilitychange',()=>{if(me&&hid)presBeat(document.visibilityState==='visible')});
 addEventListener('pagehide',()=>{if(me&&hid)presBeat(false)});
 function renderMembers(){if(!house||!me)return;const ad=dAdmins();
- H('members',(house.members||[]).map(id=>{const on=presOn(id);return '<div class="memb">'+avHtml(id,'sm')+'<span class="mid"><b>'+esc(pName(id))+(id===me.uid?' (siz)':'')+'</b><small>'+(ad.includes(id)?'Admin':'Üye')+' · '+(on?'<span class="onl">Çevrimiçi</span>':esc(seenTxt(+pres[id]?.at||0)))+'</small></span>'+
+ H('members',(house.members||[]).map(id=>{const on=presOn(id);return '<div class="memb">'+avHtml(id,'sm')+'<span class="mid"><b>'+esc(pName(id))+(id===me.uid?' (siz)':'')+'</b><small>'+(ad.includes(id)?'Admin':'Üye')+' · '+(on?'<span class="onl">Çevrimiçi</span>':esc(seenTxt(lastSeen(id))))+'</small></span>'+
   (isAdmin()&&id!==me.uid?'<button class="roleBtn'+(ad.includes(id)?' on':'')+'" data-role="'+esc(id)+'">'+(ad.includes(id)?'Admin':'Admin yap')+'</button>':'')+'</div>'}).join(''))}
 function renderSettings(){
  renderMembers();
