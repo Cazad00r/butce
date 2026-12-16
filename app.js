@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.2';
-const YENILIK={'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.3';
+const YENILIK={'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -264,6 +264,7 @@ function openHouse(id){
   if(!limDirty&&!document.activeElement?.closest('#v-ayarlar'))renderLimits();renderSettings();render()},
   e=>{bootMark('house');stopAll();gate('gHouse');$('hErr').textContent='Bu deftere erişim izniniz yok.'}));
  subTx();
+ unsubs.push(onSnapshot(col('presence'),s=>{pres={};s.docs.forEach(d=>pres[d.id]=d.data());if(view==='ayarlar')renderMembers()},()=>{}));presStart();
  unsubs.push(onSnapshot(col('list'),s=>{shop=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);renderShop()},()=>{}));
  unsubs.push(onSnapshot(query(col('tx'),where('month','>',today().slice(0,7))),s=>{futTx=s.docs.map(d=>({id:d.id,...d.data()})).filter(t=>typeof t.amount==='number');if(view==='hesaplar')render()},()=>{}));
  unsubs.push(onSnapshot(col('goals'),{includeMetadataChanges:true},s=>{syncTrack('goals',s);bootMark('goals');if(metaOnly(s))return;goals=s.docs.map(d=>({id:d.id,...d.data()})).filter(g=>g.name);render()},()=>bootMark('goals')));
@@ -515,9 +516,13 @@ function billRow(b,s){return '<div class="row">'+billCi(b.name,b.em)+'<button cl
  (s.k==='paid'?'<span class="pill paid">Ödendi</span>':'<span class="pill '+s.k+'">'+esc(s.t)+'</span><button class="payBtn" data-pay="'+esc(b.id)+'">Öde</button>')+'</div>'}
 function renderBills(){
  const list=bills.map(b=>({b,s:billState(b)})).sort((a,b)=>a.s.d-b.s.d);
- H('billList',list.length?list.map(x=>billRow(x.b,x.s)).join(''):'<p class="empty">Elektrik, su, doğalgaz, internet gibi düzenli faturalarınızı ekleyin.</p>');
- $('bTotal').textContent=fmt(bills.reduce((a,b)=>a+(b.amount||0),0));
- $('bLeft').textContent=fmt(list.filter(x=>x.s.k!=='paid').reduce((a,x)=>a+(x.b.amount||0),0))}
+ // Ödenenler "bu ay ödenecek" listesinde ve toplamında yer almaz; ayrı bölümde, gerçekten ödenen tutarla gösterilir
+ const due=list.filter(x=>x.s.k!=='paid'),paid=list.filter(x=>x.s.k==='paid');
+ const paidAmt=b=>{const t=tx.find(y=>y.id===b.paid[month]);return t?(t.amount||0):(b.amount||0)};
+ H('billList',due.length?due.map(x=>billRow(x.b,x.s)).join(''):bills.length?'<p class="empty">🎉 Bu ayın tüm faturaları ödendi.</p>':'<p class="empty">Elektrik, su, doğalgaz, internet gibi düzenli faturalarınızı ekleyin.</p>');
+ $('billPaidW').hidden=!paid.length;H('billPaid',paid.map(x=>billRow({...x.b,amount:paidAmt(x.b)},x.s)).join(''));
+ $('bTotal').textContent=fmt(due.reduce((a,x)=>a+(x.b.amount||0),0));$('bTotalN').textContent=due.length?due.length+' fatura':'Hepsi ödendi';
+ $('bLeft').textContent=fmt(paid.reduce((a,x)=>a+paidAmt(x.b),0));$('bLeftN').textContent=paid.length?paid.length+' fatura':'Henüz yok'}
 
 const SKINS=[{k:'yesil',n:'Zümrüt'},{k:'mor',n:'Mor'},{k:'siyah',n:'Siyah'},{k:'lacivert',n:'Lacivert'},{k:'turkuaz',n:'Turkuaz'},{k:'altin',n:'Altın'},{k:'bordo',n:'Bordo'}];
 let acSkin='mor';
@@ -872,10 +877,21 @@ function lockUI(){updBar();const a=isAdmin();$('rstW').hidden=!a;$('admRO').hidd
 function renderLimits(){
  if(!house)return;$('limTotal').value=house.limit||'';$('hNameE').value=house.name||'';
  H('limCats',CATS_OUT.map(c=>'<div class="limRow">'+ci(c.id)+'<span class="mid">'+esc(c.n)+'</span><input class="inp" type="number" inputmode="decimal" min="0" data-lim="'+esc(c.id)+'" placeholder="Limit yok" value="'+esc(house.catLimits[c.id]||'')+'"></div>').join(''));lockUI()}
+// Üyelerin çevrimiçi durumu: uygulama açıkken dakikada bir presence/{uid} güncellenir (ücretsiz planda günde ~1.500 yazma sınırının çok altında)
+let pres={},presT=0;
+const presOn=id=>{if(id===me?.uid)return document.visibilityState==='visible';const p=pres[id];return !!(p&&p.on&&Date.now()-(+p.at||0)<150000)};
+function seenTxt(at){if(!at)return 'Henüz görülmedi';const m=Math.floor((Date.now()-at)/60000);if(m<1)return 'Az önce görüldü';if(m<60)return m+' dk önce görüldü';
+ const d=new Date(at),t=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),day=x=>new Date(x).toDateString(),now=Date.now();
+ if(day(at)===day(now))return 'Bugün '+t+' görüldü';if(day(at)===day(now-864e5))return 'Dün '+t+' görüldü';return 'Son görülme '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+t}
+function presBeat(on){if(!me||!hid)return;setDoc(doc(col('presence'),me.uid),{at:Date.now(),on}).catch(()=>{})}
+function presStart(){clearInterval(presT);presBeat(document.visibilityState==='visible');presT=setInterval(()=>{if(document.visibilityState==='visible'){presBeat(true);if(view==='ayarlar')renderMembers()}},60000)}
+document.addEventListener('visibilitychange',()=>{if(me&&hid)presBeat(document.visibilityState==='visible')});
+addEventListener('pagehide',()=>{if(me&&hid)presBeat(false)});
+function renderMembers(){if(!house||!me)return;const ad=dAdmins();
+ H('members',(house.members||[]).map(id=>{const on=presOn(id);return '<div class="memb">'+avHtml(id,'sm')+'<span class="mid"><b>'+esc(pName(id))+(id===me.uid?' (siz)':'')+'</b><small>'+(ad.includes(id)?'Admin':'Üye')+' · '+(on?'<span class="onl">Çevrimiçi</span>':esc(seenTxt(+pres[id]?.at||0)))+'</small></span>'+
+  (isAdmin()&&id!==me.uid?'<button class="roleBtn'+(ad.includes(id)?' on':'')+'" data-role="'+esc(id)+'">'+(ad.includes(id)?'Admin':'Admin yap')+'</button>':'')+'</div>'}).join(''))}
 function renderSettings(){
- const ad=dAdmins();
- H('members',(house.members||[]).map(id=>'<div class="memb">'+avHtml(id,'sm')+'<span class="mid"><b>'+esc(pName(id))+(id===me.uid?' (siz)':'')+'</b><small>'+(ad.includes(id)?'Admin':'Üye')+'</small></span>'+
-  (isAdmin()&&id!==me.uid?'<button class="roleBtn'+(ad.includes(id)?' on':'')+'" data-role="'+esc(id)+'">'+(ad.includes(id)?'Admin':'Admin yap')+'</button>':'')+'</div>').join(''));
+ renderMembers();
  $('inviteCode').textContent=hid;bkShow();$('acct').textContent=me.email||'';
  const nm=PN??myName();H('pfAv',avInner(me.uid,nm));$('pfAv').classList.toggle('pic',['img','av'].includes(avOf(me.uid)?.t));drawAvPick();$('pfAv').style.background=pCol(me.uid);$('pfName').textContent=nm||'—';$('pfMail').textContent=me.email||'';
  $('pfRole').textContent=isAdmin()?'Admin':'Üye';if(document.activeElement!==$('pfNameE'))$('pfNameE').value=nm;

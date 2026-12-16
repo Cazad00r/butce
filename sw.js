@@ -5,7 +5,7 @@
 // eski sürüm, kullanıcı güncelleyene kadar (ya da uygulamadan çıkana kadar) bozulmadan çalışmaya devam eder.
 // Böylece bir an yeni sayfa + eski kod gibi karışık bir durum hiç oluşmaz.
 // Veriler bu önbellekte değil, Firestore'un kendi çevrimdışı önbelleğindedir; güncelleme veriye dokunmaz.
-const SURUM = '1.0.2';
+const SURUM = '1.0.3';
 const CACHE = 'butce-' + SURUM;
 const LIBCACHE = 'butce-lib-10.14.1';
 const SHELL = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];

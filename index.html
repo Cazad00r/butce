@@ -156,6 +156,7 @@ body:not(.v-ozet) .brand{display:none}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .tile{background:var(--panel);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
 .tile small{color:var(--mute);font-size:13px;display:flex;align-items:center;gap:6px}
+.tile small.tSub{font-size:12px;margin-top:2px}
 .tile small i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .tile b{display:block;font-size:clamp(14px,4.2vw,19px);font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap;letter-spacing:-.01em}
 
@@ -331,6 +332,7 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .limRow input{width:118px;flex:none}
 .memb{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .memb:first-child{border-top:0}
+.memb .onl{color:var(--good);font-weight:700;display:inline-flex;align-items:center;gap:5px;margin-inline-start:3px}.memb .onl::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 25%,transparent)}
 .code{font-size:15px;font-weight:700;background:var(--soft);padding:12px;border-radius:12px;word-break:break-all;user-select:all}
 
 .gate{position:fixed;inset:0;z-index:30;background:var(--card);color:#fff;display:none;overflow:auto;padding:calc(env(safe-area-inset-top) + 40px) 20px calc(env(safe-area-inset-bottom) + 30px)}
@@ -728,11 +730,12 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
 
   <section id="v-faturalar">
     <div class="stats">
-      <div class="tile"><small>Bu ay ödenecek</small><b id="bTotal">—</b></div>
-      <div class="tile"><small>Kalan</small><b id="bLeft">—</b></div>
+      <div class="tile"><small>Bu ay ödenecek</small><b id="bTotal">—</b><small class="tSub" id="bTotalN"></small></div>
+      <div class="tile"><small>Bu ay ödenen</small><b id="bLeft" style="color:var(--good)">—</b><small class="tSub" id="bLeftN"></small></div>
     </div>
     <div class="sh"><h2>Düzenli faturalar</h2><button class="link" id="addBill">+ Fatura ekle</button></div>
     <div class="card" id="billList"></div>
+    <div id="billPaidW" hidden><div class="sh"><h2>Bu ay ödenenler</h2></div><div class="card" id="billPaid"></div></div>
     <div class="sh"><h2>Abonelikler</h2><button class="link" id="addSub">+ Abonelik ekle</button></div>
     <div class="abnSum">
       <div><small>Aylık toplam</small><b id="sMon">—</b></div>
