@@ -387,6 +387,7 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .goal .gb{display:flex;flex-direction:column;gap:6px;flex:none}
 .tg{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:14px;min-height:44px}
 .tg input{width:22px;height:22px;accent-color:var(--acc)}
+.tg.sm{font-size:14px;margin-top:4px;min-height:38px;color:var(--ink)}.tg.sm input{width:20px;height:20px}
 .katRow{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
 .edB.wide{width:auto;padding:0 12px;font-size:14px;white-space:nowrap}
 .row .mid{min-width:0}
@@ -845,6 +846,12 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
         <label class="f" for="pfNameE">Ad soyad</label>
         <input class="inp" id="pfNameE" type="text" maxlength="40" autocomplete="name">
         <p class="note" style="margin:8px 0 0">Bu ad eşinizin ekranında, kayıtların yanında ve işlem kaydında görünür. Ana sayfada yalnızca ilk adınız kullanılır.</p>
+      </div>
+      <div class="sh"><h2>Bildirimler</h2></div>
+      <div class="card pad" id="pushW">
+        <label class="tg" style="margin-top:0"><input type="checkbox" id="pushTg"> 🔔 Telefon bildirimleri</label>
+        <p class="note" id="pushNote" style="margin:2px 0 4px"></p>
+        <div id="pushPrefs"></div>
       </div>
       <div class="sh"><h2>Hesap</h2></div>
       <div class="card pad">

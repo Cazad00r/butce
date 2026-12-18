@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.7';
-const YENILIK={'1.0.7':['Emojiyle tepki: eşinizin eklediği bir kayda bir kez dokunun ve ❤️ 👍 😂 gibi bir tepki seçin; tepki kaydın yanında küçük olarak görünür.','Düzenleme artık her yerde aynı: kayıt, fatura, abonelik ve hedef satırını sola kaydırıp “Düzenle”ye dokunun.','Açılan pencereler artık yana kaymıyor, yalnızca aşağı-yukarı hareket ediyor.','Pencerelerdeki × kapatma düğmesi daha büyük ve daha belirgin.'],'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.8';
+const YENILIK={'1.0.8':['Telefon bildirimleri: eşiniz kayıt eklediğinde, fatura ödediğinde, listeye ürün eklediğinde ya da kaydınıza tepki verdiğinde telefonunuza bildirim gelir; simgede okunmamış sayısı görünür. Ayarlar › Profil › Bildirimler’den açın.'],'1.0.7':['Emojiyle tepki: eşinizin eklediği bir kayda bir kez dokunun ve ❤️ 👍 😂 gibi bir tepki seçin; tepki kaydın yanında küçük olarak görünür.','Düzenleme artık her yerde aynı: kayıt, fatura, abonelik ve hedef satırını sola kaydırıp “Düzenle”ye dokunun.','Açılan pencereler artık yana kaymıyor, yalnızca aşağı-yukarı hareket ediyor.','Pencerelerdeki × kapatma düğmesi daha büyük ve daha belirgin.'],'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -264,6 +264,7 @@ function openHouse(id){
   if(!limDirty&&!document.activeElement?.closest('#v-ayarlar'))renderLimits();renderSettings();render()},
   e=>{bootMark('house');stopAll();gate('gHouse');$('hErr').textContent='Bu deftere erişim izniniz yok.'}));
  subTx();
+ unsubs.push(onSnapshot(col('push'),s=>{pushDocs={};s.docs.forEach(d=>pushDocs[d.id]=d.data());drawPush();pushSeen()},()=>{}));
  unsubs.push(onSnapshot(col('presence'),s=>{pres={};s.docs.forEach(d=>pres[d.id]=d.data());if(view==='ayarlar')renderMembers()},()=>{}));presStart();
  unsubs.push(onSnapshot(col('list'),s=>{shop=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.name);renderShop()},()=>{}));
  unsubs.push(onSnapshot(query(col('tx'),where('month','>',today().slice(0,7))),s=>{futTx=s.docs.map(d=>({id:d.id,...d.data()})).filter(t=>typeof t.amount==='number');if(view==='hesaplar')render()},()=>{}));
@@ -305,6 +306,11 @@ function accDelta(t,id){const e=eff(t)[id];if(!e)return 0;const a=acc(id);return
 
 /* ---------- işlem kaydı ---------- */
 const kindWord=t=>t.kind==='in'?'gelir':t.kind==='xfer'?'kart ödemesi':t.kind==='adj'?'bakiye düzeltmesi':'gider';
+// İşlem bildirimi metni: "Zeynep kayıt ekledi" · "Market gider: Migros · 450 ₺"
+function pushTx(act,t){if(!t||t.auto)return;const nm=first(pName(me.uid))||'Eşiniz',kind=t.bill&&act==='add'?'bill':'tx';
+ const v={add:'kayıt ekledi',edit:'bir kaydı düzenledi',del:'bir kaydı sildi'}[act]||'kayıt ekledi';
+ const tt=kind==='bill'?nm+' fatura ödedi':nm+' '+v;let d='';try{d=describe(t)}catch(e){}
+ notifyPartner(kind,{t:tt,b:d+(t.amount?' · '+fmt(Math.abs(t.amount)):'')},'tx')}
 function describe(t){if(t.kind==='goal'){const g=goals.find(x=>x.id===t.goal);return 'Birikim hedefi: '+(g?.name||'?')+(t.amount>0?' (para eklendi)':' (para çekildi)')+' · '+(acc(t.acc)?.name||'')}
  const c=CAT[t.kind==='xfer'?'xfer':t.kind==='adj'?'adj':t.cat]||CAT.diger;
  let s=t.kind==='xfer'?c.n:c.n+' '+kindWord(t);if(t.note&&t.note!==c.n)s+=': '+t.note;
@@ -312,7 +318,7 @@ function describe(t){if(t.kind==='goal'){const g=goals.find(x=>x.id===t.goal);re
  if(t.inst)s+=' · '+t.inst.n+' taksit ('+t.inst.n+' × '+fmt(t.amount)+', toplam '+fmt(t.inst.total)+')';
  const a=acc(t.acc);if(t.kind==='xfer'){const to=acc(t.to);s+=' ('+(a?.name||'?')+' → '+(to?.name||'?')+')'}else if(a)s+=' · '+a.name;
  return s}
-function logIt(b,act,t,extra){b.set(doc(col('log')),{at:Date.now(),by:me.uid,act,kind:t.kind,cat:t.cat||null,amount:t.amount,text:describe(t)+(extra||'')})}
+function logIt(b,act,t,extra){pushTx(act,t);b.set(doc(col('log')),{at:Date.now(),by:me.uid,act,kind:t.kind,cat:t.cat||null,amount:t.amount,text:describe(t)+(extra||'')})}
 
 /* ---------- gezinme ---------- */
 function go(v){view=v;document.body.classList.forEach(c=>c.startsWith('v-')&&document.body.classList.remove(c));document.body.classList.add('v-'+v);document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -666,6 +672,46 @@ $('badgeTg').onchange=async e=>{const on=e.target.checked;
  try{localStorage.setItem('rozet',on?'1':'0')}catch(err){}drawBadgeTg();badgeSoon();toast(on?'Simgede rozet açıldı':'Simgede rozet kapatıldı')};
 drawBadgeTg();
 
+/* ---------- telefon bildirimleri (Web Push) ----------
+   Eşiniz bir işlem yaptığında telefonunuza bildirim gelir ve simgede sayı görünür (uygulama kapalıyken bile).
+   Gönderim, ücretsiz Cloudflare Workers üzerindeki küçük bir aracıyla yapılır (butce-dev/bildirim/worker.js).
+   Abonelik bilgisi households/{hid}/push/{uid} belgesinde durur: {sub, prefs, unseen}. */
+const PUSH_URL='https://morning-tooth-64cdbutce-bildirim.hakancanalsaat.workers.dev/';   // Cloudflare Worker adresi
+const VAPID_PUB='BHnvYEqno52sj5wcfkf-4qxpFBh3nOAy14ANsgmdl-4GrXUAaOJyCOejlqV4ebBPSoGL4sgL9sEz865dRQxDuVE';
+const PUSH_KINDS=[['tx','Yeni, düzenlenen ve silinen kayıtlar'],['bill','Fatura ödemeleri'],['list','Alışveriş listesine eklenenler'],['rx','Kayıtlarınıza gelen emoji tepkileri']];
+const pushOK=()=>!!PUSH_URL&&!window.FBDEMO&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let pushDocs={};
+const myPush=()=>pushDocs[me?.uid]||null;
+function drawPush(){const w=$('pushW');if(!w)return;const mp=myPush(),on=!!(mp&&mp.sub)&&Notification?.permission==='granted';
+ $('pushTg').checked=on;$('pushTg').disabled=!pushOK();
+ $('pushNote').textContent=!PUSH_URL?'Bildirim sunucusu henüz kurulmadı.':window.FBDEMO?'Demoda bildirim gönderilmez; gerçek uygulamada eşinizin işlemleri telefonunuza bildirim olarak gelir.':!pushOK()?'Bildirimler, uygulama ana ekrana eklenip oradan açıldığında çalışır (iOS 16.4 ve sonrası).':
+  Notification.permission==='denied'?'Bildirim izni kapalı. iPhone Ayarlar › Bildirimler › Aile Bütçesi\'nden açabilirsiniz.':
+  on?'Eşiniz aşağıda seçtiğiniz işlemleri yaptığında telefonunuza bildirim gelir, simgede okunmamış sayısı görünür.':'Açarsanız eşinizin yaptığı işlemler telefonunuza bildirim olarak gelir; uygulama kapalıyken de.';
+ const pf=mp?.prefs||{};H('pushPrefs',on?PUSH_KINDS.map(([k,t])=>'<label class="tg sm"><input type="checkbox" data-pk="'+k+'"'+(pf[k]===false?'':' checked')+'> '+esc(t)+'</label>').join(''):'')}
+async function pushSubscribe(){const perm=await Notification.requestPermission().catch(()=>'denied');if(perm!=='granted')throw new Error('izin');
+ const reg=swReg||await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(atob(VAPID_PUB.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((VAPID_PUB.length+3)%4)),c=>c.charCodeAt(0))});
+ const j=sub.toJSON();await setDoc(doc(col('push'),me.uid),{sub:{endpoint:j.endpoint,keys:j.keys},prefs:myPush()?.prefs||{},unseen:0,at:Date.now(),name:myName()||''},{merge:true})}
+$('pushTg').onchange=async e=>{const on=e.target.checked;e.target.disabled=true;
+ try{if(on){await pushSubscribe();toast('Bildirimler açıldı 🔔')}else{const reg=swReg||await navigator.serviceWorker.ready;const sb=await reg.pushManager.getSubscription();if(sb)await sb.unsubscribe().catch(()=>{});
+   await setDoc(doc(col('push'),me.uid),{sub:null,unseen:0},{merge:true});toast('Bildirimler kapatıldı')}}
+ catch(err){e.target.checked=false;toast(err?.message==='izin'?'Bildirim izni verilmedi':'Bildirim açılamadı, tekrar deneyin')}
+ e.target.disabled=false;drawPush()};
+$('pushPrefs').addEventListener('change',e=>{const c=e.target.closest('[data-pk]');if(!c)return;setDoc(doc(col('push'),me.uid),{prefs:{[c.dataset.pk]:c.checked}},{merge:true}).catch(()=>{})});
+// Eşe bildirim: kısa sürede yapılan işlemler tek bildirimde toplanır (ör. taksitler)
+let pushQ=[],pushT=0;
+function notifyPartner(kind,text,tag){if(!PUSH_URL||window.FBDEMO||!me||!hid||!navigator.onLine)return;pushQ.push({kind,text,tag});clearTimeout(pushT);pushT=setTimeout(pushFlush,1200)}
+async function pushFlush(){const q=pushQ;pushQ=[];if(!q.length)return;const nm=first(pName(me.uid))||'Eşiniz';
+ for(const id of (house?.members||[])){if(id===me.uid)continue;const pd=pushDocs[id];if(!pd?.sub)continue;const its=q.filter(x=>(pd.prefs||{})[x.kind]!==false);if(!its.length)continue;
+  const unseen=(+pd.unseen||0)+its.length;
+  try{await setDoc(doc(col('push'),id),{unseen:increment(its.length)},{merge:true})}catch(e){}
+  const title=its.length===1?its[0].text.t:nm+' '+its.length+' işlem yaptı';const body=its.length===1?its[0].text.b:its.map(x=>x.text.t.replace(nm+' ','')).slice(0,4).join(' · ');
+  try{const tok=await auth.currentUser.getIdToken();fetch(PUSH_URL,{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({to:[pd.sub],title,body,badge:unseen,tag:its.length===1?its[0].tag||'':''})}).catch(()=>{})}catch(e){}}}
+// Uygulama açılınca: okunmamış sayısı sıfırlanır, bildirim merkezindeki eski bildirimler kalkar
+function pushSeen(){if(!me||!hid||document.visibilityState!=='visible')return;const mp=myPush();if(mp&&+mp.unseen>0)setDoc(doc(col('push'),me.uid),{unseen:0},{merge:true}).catch(()=>{});
+ (swReg?.getNotifications?.()||Promise.resolve([])).then(ns=>ns.forEach(n=>n.close())).catch(()=>{});badgeSoon()}
+document.addEventListener('visibilitychange',pushSeen);
+
 /* ---------- sık kullanılanlar (H5): son 6 ayda en az 2 kez girilen kayıtlar tek dokunuşla hazır gelir ---------- */
 let catTouched=false;
 const favKey=t=>(t.note||'').trim().toLocaleLowerCase('tr')+'|'+t.cat;
@@ -749,7 +795,8 @@ function renderShop(){renderShopNew();const open=shop.filter(x=>!x.done),got=sho
  $('shopFin').hidden=!got.length;$('shopClr').hidden=!got.length;$('shopFin').textContent='Alınanları gider olarak kaydet ('+got.length+')'}
 $('shopCard').onclick=()=>{shopMarkSeen();openSheet('shopSheet');renderShop();if(!shop.length)setTimeout(()=>$('shopIn').focus(),60)};
 $('shopForm').onsubmit=e=>{e.preventDefault();const v=$('shopIn').value.trim();if(!v)return;
- const b=writeBatch(fs);v.split(/[,\n]+/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,20).forEach(n=>b.set(doc(col('list')),{name:n,done:false,by:me.uid,at:Date.now()}));commit(b);$('shopIn').value='';$('shopIn').focus()};
+ const b=writeBatch(fs);{const ns=v.split(/[,\n]+/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,20);ns.forEach(n=>b.set(doc(col('list')),{name:n,done:false,by:me.uid,at:Date.now()}));commit(b);
+  if(ns.length)notifyPartner('list',{t:(first(pName(me.uid))||'Eşiniz')+' alışveriş listesine ekledi',b:ns.join(', ')},'list')}$('shopIn').value='';$('shopIn').focus()};
 $('shopList').onclick=e=>{const c=e.target.closest('[data-shchk]'),d=e.target.closest('[data-shdel]');
  if(c){const x=shop.find(y=>y.id===c.dataset.shchk);if(!x)return;const b=writeBatch(fs);b.update(doc(col('list'),x.id),x.done?{done:false,doneBy:null,doneAt:null}:{done:true,doneBy:me.uid,doneAt:Date.now()});commit(b)}
  if(d){const x=shop.find(y=>y.id===d.dataset.shdel);if(!x)return;const {id,...body}=x;const b=writeBatch(fs);b.delete(doc(col('list'),id));commit(b);
@@ -1054,7 +1101,8 @@ function rxOpen(t,row){const p=$('rxPop');rxT=t;const other=t.by!==me?.uid,l=rxL
  let top=rc.bottom+6;if(top+ph>nav-8)top=Math.max(8,rc.top-ph-6);p.style.top=top+'px';requestAnimationFrame(()=>p.classList.add('on'))}
 $('rxPop').addEventListener('click',e=>{const bt=e.target.closest('[data-rxp]');if(!bt||!rxT||rxT.by===me.uid)return;e.stopPropagation();
  const cur=rxT.rx?.[me.uid]||null,v=bt.dataset.rxp===cur?null:bt.dataset.rxp;const b=writeBatch(fs);b.update(doc(col('tx'),rxT.id),new FieldPath('rx',me.uid),v);commit(b);
- if(navigator.vibrate)navigator.vibrate(8);rxClose();toast(v?'Tepki gönderildi '+v:'Tepki kaldırıldı')});
+ if(navigator.vibrate)navigator.vibrate(8);rxClose();toast(v?'Tepki gönderildi '+v:'Tepki kaldırıldı');
+ if(v&&rxT){let d='';try{d=describe(rxT)}catch(e){}notifyPartner('rx',{t:(first(pName(me.uid))||'Eşiniz')+' kaydınıza '+v+' tepkisi verdi',b:d+(rxT.amount?' · '+fmt(Math.abs(rxT.amount)):'')},'rx')}})
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rxPop,.swW .swR'))rxClose();if(swOpen&&!e.target.closest('.swW.open'))swClose()},{capture:true,passive:true});
 
 $('txForm').onsubmit=e=>{e.preventDefault();

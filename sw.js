@@ -5,7 +5,7 @@
 // eski sürüm, kullanıcı güncelleyene kadar (ya da uygulamadan çıkana kadar) bozulmadan çalışmaya devam eder.
 // Böylece bir an yeni sayfa + eski kod gibi karışık bir durum hiç oluşmaz.
 // Veriler bu önbellekte değil, Firestore'un kendi çevrimdışı önbelleğindedir; güncelleme veriye dokunmaz.
-const SURUM = '1.0.7';
+const SURUM = '1.0.8';
 const CACHE = 'butce-' + SURUM;
 const LIBCACHE = 'butce-lib-10.14.1';
 const SHELL = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
@@ -61,5 +61,26 @@ self.addEventListener('fetch', e => {
     } catch (err) {
       return (nav && await c.match('./index.html')) || Response.error();
     }
+  })());
+});
+
+// Telefon bildirimi: eşinizin yaptığı işlem (uygulama kapalıyken de gelir) + simgede okunmamış sayısı
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil((async () => {
+    try { if (self.navigator.setAppBadge) { if (d.badge > 0) await self.navigator.setAppBadge(d.badge); } } catch (err) {}
+    await self.registration.showNotification(d.title || 'Aile Bütçesi', {
+      body: d.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png',
+      tag: d.tag ? 'butce-' + d.tag + '-' + Date.now() : undefined, data: { url: d.url || './' }
+    });
+  })());
+});
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) { if ('focus' in c) return c.focus(); }
+    return self.clients.openWindow(new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href);
   })());
 });
