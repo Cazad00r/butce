@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.6';
-const YENILIK={'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.7';
+const YENILIK={'1.0.7':['Emojiyle tepki: eşinizin eklediği bir kayda bir kez dokunun ve ❤️ 👍 😂 gibi bir tepki seçin; tepki kaydın yanında küçük olarak görünür.','Düzenleme artık her yerde aynı: kayıt, fatura, abonelik ve hedef satırını sola kaydırıp “Düzenle”ye dokunun.','Açılan pencereler artık yana kaymıyor, yalnızca aşağı-yukarı hareket ediyor.','Pencerelerdeki × kapatma düğmesi daha büyük ve daha belirgin.'],'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -410,6 +410,18 @@ const who=id=>id&&id===me?.uid?'Siz':first(pName(id));
 const avail=a=>a.type==='card'?(a.limit||0)-(a.debt||0):(a.balance||0);
 
 /* ---------- çizim ---------- */
+// Emojiyle tepki: tx.rx = {uid: '❤️'}; yalnızca başkasının kaydına verilir, satırda küçük rozet olarak görünür
+const RX=['❤️','👍','😂','😮','😢','👏','🔥','🙄','💸'];
+const rxList=t=>Object.entries(t.rx||{}).filter(([u,e])=>e&&RX.includes(e));
+const rxBadge=t=>{const l=rxList(t);return l.length?'<span class="rxB" title="'+esc(l.map(([u,e])=>who(u)+' '+e).join(', '))+'">'+l.map(([,e])=>esc(e)).join('')+'</span>':''};
+function drawRx(t){const w=$('rxW');if(!t||!t.id||!me){w.hidden=true;return}const l=rxList(t);
+ if(!l.length){w.hidden=true;return}w.hidden=false;
+ if(0){const cur=t.rx?.[me.uid]||'';$('rxHd').textContent=who(t.by)+' bu kaydı ekledi · tepki ver';
+  H('rxPick',RX.map(e=>'<button type="button" class="rxE'+(e===cur?' on':'')+'" data-rx="'+e+'" aria-label="Tepki '+e+'">'+e+'</button>').join(''))}
+ else{$('rxHd').textContent='Tepkiler';H('rxPick',l.map(([u,e])=>'<span class="rxGot">'+esc(e)+' <small>'+esc(who(u))+'</small></span>').join(''))}}
+$('rxPick').addEventListener('click',e=>{const bt=e.target.closest('[data-rx]');if(!bt||!editing?.id||editing.by===me.uid)return;
+ const cur=editing.rx?.[me.uid]||null,v=bt.dataset.rx===cur?null:bt.dataset.rx;const b=writeBatch(fs);b.update(doc(col('tx'),editing.id),new FieldPath('rx',me.uid),v);commit(b);
+ editing={...editing,rx:{...(editing.rx||{}),[me.uid]:v}};drawRx(editing);if(navigator.vibrate)navigator.vibrate(8);toast(v?'Tepki gönderildi '+v:'Tepki kaldırıldı')});
 function txRow(t,opt={}){
  const cid=t.kind==='xfer'?'xfer':t.kind==='adj'?'adj':t.kind==='goal'?'goal':t.cat;const c=CAT[cid]||CAT.diger;const a=acc(t.acc);
  const title=t.kind==='goal'?(goals.find(x=>x.id===t.goal)?.name||'Birikim'):(t.note||c.n);const qty=(t.qty&&t.unit?' · '+t.qty+' × '+fmt(t.unit):'')+(t.inst?' · Taksit '+t.inst.i+'/'+t.inst.n:'')+(t.rec?' · düzenli':'')+(t.auto?' · otomatik':'');
@@ -417,7 +429,7 @@ function txRow(t,opt={}){
  let amt,cls='';
  if(opt.acc){const d=accDelta(t,opt.acc);amt=sfmt(d);cls=d>0?'in':d<0?'out':''}
  else if(t.kind==='in'){amt='+'+fmt(t.amount);cls='in'}else if(t.kind==='out'){amt='−'+fmt(t.amount);cls='out'}else amt=fmt(t.amount);
- return '<button class="tapRow" data-tx="'+esc(t.id)+'">'+(t.sub&&subOf(t)?subCi(subOf(t)):cid==='fatura'&&t.kind==='out'?txCi(t):ci(cid))+'<span class="mid"><b>'+esc(title)+'</b><small>'+esc(c.n+qty)+'</small><small><span class="dot" style="background:'+pCol(t.by)+'"></span>'+esc(who(t.by))+' · '+esc(when)+(t._p?'<span class="pend" title="Gönderilmeyi bekliyor">⏳</span>':'')+'</small></span><span class="amt '+cls+'">'+esc(amt)+(a&&!opt.acc?'<small>'+esc(a.name)+'</small>':'')+'</span></button>'}
+ return '<div class="swW"><button class="tapRow swR" data-tx="'+esc(t.id)+'">'+(t.sub&&subOf(t)?subCi(subOf(t)):cid==='fatura'&&t.kind==='out'?txCi(t):ci(cid))+'<span class="mid"><b>'+esc(title)+rxBadge(t)+'</b><small>'+esc(c.n+qty)+'</small><small><span class="dot" style="background:'+pCol(t.by)+'"></span>'+esc(who(t.by))+' · '+esc(when)+(t._p?'<span class="pend" title="Gönderilmeyi bekliyor">⏳</span>':'')+'</small></span><span class="amt '+cls+'">'+esc(amt)+(a&&!opt.acc?'<small>'+esc(a.name)+'</small>':'')+'</span></button><button type="button" class="swAct" data-swedit="tx:'+esc(t.id)+'" tabindex="-1" aria-label="Düzenle"><b>✏️</b>Düzenle</button></div>'}
 
 // Karşılama: 04-12 Günaydın, 12-16 Tünaydın, 16-22 İyi akşamlar, 22-04 İyi geceler
 function setGreet(){const d=new Date(),h=d.getHours(),g=h>=4&&h<12?'🌅 Günaydın':h>=12&&h<16?'☀️ Tünaydın':h>=16&&h<22?'🌇 İyi akşamlar':'🌙 İyi geceler';
@@ -512,8 +524,8 @@ function renderLog(){
  H('logList',h)}
 $('logFilt').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){logWho=b.dataset.w;renderLog()}});
 
-function billRow(b,s){return '<div class="row">'+billCi(b.name,b.em)+'<button class="billMid" data-bill="'+esc(b.id)+'"><span class="mid"><b>'+esc(b.name)+'</b><small>'+esc(fmt(b.amount))+'</small><small>Son gün: '+esc(b.dueDay)+'</small></span></button>'+
- (s.k==='paid'?'<span class="pill paid">Ödendi</span>':'<span class="pill '+s.k+'">'+esc(s.t)+'</span><button class="payBtn" data-pay="'+esc(b.id)+'">Öde</button>')+'</div>'}
+function billRow(b,s){return '<div class="swW"><div class="row swR">'+billCi(b.name,b.em)+'<button class="billMid" data-bill="'+esc(b.id)+'"><span class="mid"><b>'+esc(b.name)+'</b><small>'+esc(fmt(b.amount))+'</small><small>Son gün: '+esc(b.dueDay)+'</small></span></button>'+
+ (s.k==='paid'?'<span class="pill paid">Ödendi</span>':'<span class="pill '+s.k+'">'+esc(s.t)+'</span><button class="payBtn" data-pay="'+esc(b.id)+'">Öde</button>')+'</div><button type="button" class="swAct" data-swedit="bill:'+esc(b.id)+'" tabindex="-1" aria-label="Düzenle"><b>✏️</b>Düzenle</button></div>'}
 function renderBills(){
  const list=bills.map(b=>({b,s:billState(b)})).sort((a,b)=>a.s.d-b.s.d);
  // Ödenenler "bu ay ödenecek" listesinde ve toplamında yer almaz; ayrı bölümde, gerçekten ödenen tutarla gösterilir
@@ -754,9 +766,9 @@ function renderGoals(){
  {const sv=goals.reduce((a,g)=>a+(g.saved||0),0),tg=goals.reduce((a,g)=>a+(g.target||0),0),pc=tg?Math.min(100,Math.round(sv/tg*100)):0;
   $('gSaved').textContent=fmt(sv);$('gBar').style.width=pc+'%';$('gPct').textContent=goals.length?'%'+pc+' tamamlandı · '+goals.length+' hedef':'Henüz hedef yok';$('gTgt').textContent=tg?'Hedef '+fmt(tg):''}
  H('goalList',goals.length?goals.map(g=>{const c=goalCalc(g);
-  return '<div class="goal"><span class="ci em" style="background:color-mix(in srgb,var(--good) 14%,transparent)">'+esc(g.em||'🎯')+'</span><button class="billMid" data-gedit="'+esc(g.id)+'"><span class="mid"><b>'+esc(g.name)+'</b><small>'+esc(fmt(g.saved||0))+' / '+esc(fmt(g.target||0))+' · %'+c.pct+'</small>'+
+  return '<div class="swW"><div class="goal swR"><span class="ci em" style="background:color-mix(in srgb,var(--good) 14%,transparent)">'+esc(g.em||'🎯')+'</span><button class="billMid" data-gedit="'+esc(g.id)+'"><span class="mid"><b>'+esc(g.name)+'</b><small>'+esc(fmt(g.saved||0))+' / '+esc(fmt(g.target||0))+' · %'+c.pct+'</small>'+
    '<small>'+(c.left<=0?'Hedefe ulaşıldı 🎉':c.per?'Ayda '+esc(fmt(c.per))+' biriktirmelisiniz ('+esc(c.ml)+' ay)':'Kalan '+esc(fmt(c.left)))+'</small><div class="track"><i style="width:'+c.pct+'%;background:var(--good)"></i></div></span></button>'+
-   '<span class="gb"><button class="payBtn" data-gmove="'+esc(g.id)+'">Para ekle</button></span></div>'}).join(''):'<p class="empty">Tatil, araba, acil durum fonu gibi hedefler ekleyin.</p>')}
+   '<span class="gb"><button class="payBtn" data-gmove="'+esc(g.id)+'">Para ekle</button></span></div><button type="button" class="swAct" data-swedit="goal:'+esc(g.id)+'" tabindex="-1" aria-label="Düzenle"><b>✏️</b>Düzenle</button></div>'}).join(''):'<p class="empty">Tatil, araba, acil durum fonu gibi hedefler ekleyin.</p>')}
 let editGoal=null,gEm='🎯';
 const GEMS=['🎯','🏖️','✈️','🚗','🏠','💍','🎓','👶','💻','📱','🛋️','🩺','🛟','🎁','🎉','💰'];
 function drawGoalForm(){H('gPrev','<span class="ci em" style="background:color-mix(in srgb,var(--good) 14%,transparent)">'+esc(gEm)+'</span>');
@@ -780,7 +792,7 @@ function drawGm(){document.querySelectorAll('#gmSeg button').forEach(b=>b.classL
  $('gmLbl').textContent=gmDir>0?'Hangi hesaptan':'Hangi hesaba';payGrid('gmAcc',gmAcc,a=>a.type!=='card');
  const c=goalCalc(gmGoal);$('gmNote').textContent=gmDir>0?(c.per?'Bu hedef için ayda '+fmt(c.per)+' öneriliyor.':'Kalan '+fmt(c.left)+'.'):'Hedefte '+fmt(gmGoal.saved||0)+' var.'}
 document.addEventListener('click',e=>{const m=e.target.closest('[data-gmove]');if(m){gmGoal=goals.find(g=>g.id===m.dataset.gmove);if(!gmGoal)return;gmDir=1;gmAcc=accts.find(a=>a.type!=='card')?.id||null;$('gmTitle').textContent=(gmGoal.em||'🎯')+' '+gmGoal.name;$('gmAmt').value='';drawGm();openSheet('goalMove')}
- const g=e.target.closest('[data-gedit]');if(g)openGoal(goals.find(x=>x.id===g.dataset.gedit))});
+ const g=e.target.closest('[data-gedit]');if(g)swPeek(g)});
 $('gmSeg').onclick=e=>{const b=e.target.closest('[data-gm]');if(b){gmDir=+b.dataset.gm;drawGm()}};
 $('gmAcc').onclick=e=>{const b=e.target.closest('[data-p]');if(b){gmAcc=b.dataset.p;drawGm()}};
 $('gmForm').onsubmit=e=>{e.preventDefault();const g=gmGoal;let amount=num($('gmAmt').value);if(!g||!amount||!gmAcc)return;
@@ -1001,15 +1013,49 @@ function openTx(t,pre={}){
  $('fDate').value=t?t.date:(pre.date||(month===today().slice(0,7)?today():month+'-01'));$('fNote').value=t?.note||pre.note||'';
  const au=$('fAudit');au._h=null;au.hidden=!t;if(t)au.innerHTML='Ekleyen: <b>'+esc(who(t.by))+'</b>'+(t.at?' · '+esc(dLong(t.at)):'')+(t.upAt?'<br>Son düzenleyen: <b>'+esc(who(t.upBy))+'</b> · '+esc(dLong(t.upAt)):'');
  $('txSheet').querySelectorAll('input,button').forEach(x=>x.disabled=false);
- updInst();$('recW').hidden=!!t||!!pre.fromRec;
+ updInst();$('recW').hidden=!!t||!!pre.fromRec;drawRx(t);
  openSheet('txSheet');if(!t&&!pre.amount)setTimeout(()=>$('fAmt').focus(),60)}
 function openTxInfo(t){ // kart ödemesi / düzeltme: bilgi göster, yalnızca silinebilir
  editing=t;$('txTitle').textContent=t.inst?'Taksitli harcama':(CAT[t.kind]?.n||'Kayıt');$('fDel').hidden=false;$('fDel').textContent=t.inst?'Tüm taksitleri sil':'Bu kaydı sil';$('fCopy').hidden=true;$('recW').hidden=true;$('instW').hidden=true;
  setKind('out');$('fAmt').value=Math.abs(t.amount);$('fNote').value=t.note||'';$('fDate').value=t.date;
  const au=$('fAudit');au._h=null;au.hidden=false;au.innerHTML=esc(describe(t))+'<br>Ekleyen: <b>'+esc(who(t.by))+'</b>'+(t.at?' · '+esc(dLong(t.at)):'');
- $('txSheet').querySelectorAll('input,#fCats button,#fPays button,#kindSeg button,#fSave,#qtyT').forEach(x=>x.disabled=true);openSheet('txSheet')}
+ $('txSheet').querySelectorAll('input,#fCats button,#fPays button,#kindSeg button,#fSave,#qtyT').forEach(x=>x.disabled=true);drawRx(t);openSheet('txSheet')}
 $('addBtn').onclick=()=>{if(hid)openTx()};
-document.addEventListener('click',e=>{const r=e.target.closest('[data-tx]');if(r){const t=tx.find(x=>x.id===r.dataset.tx)||avTx.find(x=>x.id===r.dataset.tx)||(faTx||[]).find(x=>x.id===r.dataset.tx);if(t)openTx(t)}});
+const findTx=id=>tx.find(x=>x.id===id)||avTx.find(x=>x.id===id)||(faTx||[]).find(x=>x.id===id);
+// Satıra bir kez dokun: emoji tepki penceresi · sola kaydır: Düzenle (fatura arşivindeki satırlar doğrudan düzenlemeyi açar)
+// Düzenleme yalnızca satır sola kaydırılıp "Düzenle"ye dokunulunca açılır (kayıt, fatura, abonelik, hedef)
+document.addEventListener('click',e=>{const ed=e.target.closest('[data-swedit]');if(ed){swClose();rxClose();const [k,id]=ed.dataset.swedit.split(':');
+  if(k==='tx'){const t=findTx(id);if(t)openTx(t)}else if(k==='bill'){const x=bills.find(y=>y.id===id);if(x)openBill(x)}else if(k==='sub'){const x=subs.find(y=>y.id===id);if(x)openSub(x)}else if(k==='goal'){const x=goals.find(y=>y.id===id);if(x)openGoal(x)}return}
+ const r=e.target.closest('[data-tx]');if(!r)return;if(swJust){swJust=false;return}
+ const w=r.closest('.swW');if(w&&w.classList.contains('open')){swClose();return}swClose();
+ const t=findTx(r.dataset.tx);if(!t)return;if(r.closest('#faList'))swPeek(r);else rxOpen(t,r)});
+// Dokununca satır hafifçe sola kayıp "Düzenle"yi gösterir: nasıl düzenleneceğini öğretir
+let peekT=0;function swPeek(el){if(swJust){swJust=false;return}const w=el.closest('.swW');if(!w)return;if(w.classList.contains('open')){swClose();return}swClose();const r=w.querySelector('.swR');
+ r.style.transform='translateX(-34px)';clearTimeout(peekT);peekT=setTimeout(()=>{if(!w.classList.contains('open'))r.style.transform=''},420);toast('Düzenlemek için satırı sola kaydırın')}
+let swOpen=null,swJust=false;const SW=92;
+function swClose(){if(swOpen){swOpen.classList.remove('open');swOpen.querySelector('.swR').style.transform='';swOpen=null}}
+{let st=null;
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('.payBtn,.swAct,input')){st=null;return}const r=e.target.closest('.swW>.swR');if(!r||e.button>0){st=null;return}st={r,w:r.parentElement,x:e.clientX,y:e.clientY,on:false,base:r.parentElement.classList.contains('open')?-SW:0}},{passive:true});
+ document.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;
+  if(!st.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){st=null;return}if(Math.abs(dx)<10)return;st.on=true;rxClose();if(swOpen&&swOpen!==st.w)swClose();st.r.style.transition='none'}
+  const v=Math.max(-SW*1.25,Math.min(0,st.base+dx));st.r.style.transform='translateX('+v+'px)'},{passive:true});
+ const end=e=>{if(!st)return;const s0=st;st=null;if(!s0.on)return;swJust=true;setTimeout(()=>swJust=false,350);s0.r.style.transition='';
+  const dx=(e.clientX??s0.x)-s0.x,v=s0.base+dx;if(v<-SW/2){s0.w.classList.add('open');s0.r.style.transform='translateX(-'+SW+'px)';swOpen=s0.w}else{s0.w.classList.remove('open');s0.r.style.transform='';if(swOpen===s0.w)swOpen=null}};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ addEventListener('scroll',()=>{rxClose()},{passive:true})}
+// Tepki penceresi: satırın altında açılır
+let rxT=null;
+function rxClose(){const p=$('rxPop');if(!p.hidden){p.classList.remove('on');setTimeout(()=>{if(!p.classList.contains('on'))p.hidden=true},180)}rxT=null}
+function rxOpen(t,row){const p=$('rxPop');rxT=t;const other=t.by!==me?.uid,l=rxList(t),cur=t.rx?.[me?.uid]||'';
+ let h='';if(other)h+='<div class="rxPh">'+esc(who(t.by))+' bu kaydı ekledi · tepki ver</div><div class="rxRow">'+RX.map(e=>'<button type="button" class="rxE'+(e===cur?' on':'')+'" data-rxp="'+e+'">'+e+'</button>').join('')+'</div>';
+ else h+='<div class="rxPh">'+(l.length?'Bu kayda gelen tepkiler':'Kendi kaydınız · henüz tepki yok')+'</div>'+(l.length?'<div class="rxRow got">'+l.map(([u,e])=>'<span class="rxGot">'+esc(e)+' <small>'+esc(who(u))+'</small></span>').join('')+'</div>':'');
+ h+='<div class="rxHint">✏️ Düzenlemek için satırı sola kaydırın</div>';
+ H('rxPop',h);p.hidden=false;const rc=row.getBoundingClientRect(),ph=p.offsetHeight,vh=innerHeight,nav=$('nav')?.getBoundingClientRect().top||vh;
+ let top=rc.bottom+6;if(top+ph>nav-8)top=Math.max(8,rc.top-ph-6);p.style.top=top+'px';requestAnimationFrame(()=>p.classList.add('on'))}
+$('rxPop').addEventListener('click',e=>{const bt=e.target.closest('[data-rxp]');if(!bt||!rxT||rxT.by===me.uid)return;e.stopPropagation();
+ const cur=rxT.rx?.[me.uid]||null,v=bt.dataset.rxp===cur?null:bt.dataset.rxp;const b=writeBatch(fs);b.update(doc(col('tx'),rxT.id),new FieldPath('rx',me.uid),v);commit(b);
+ if(navigator.vibrate)navigator.vibrate(8);rxClose();toast(v?'Tepki gönderildi '+v:'Tepki kaldırıldı')});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#rxPop,.swW .swR'))rxClose();if(swOpen&&!e.target.closest('.swW.open'))swClose()},{capture:true,passive:true});
 
 $('txForm').onsubmit=e=>{e.preventDefault();
  const amount=num($('fAmt').value);if(!amount)return $('fAmt').focus();
@@ -1034,6 +1080,7 @@ $('txForm').onsubmit=e=>{e.preventDefault();
  }else{
   const ref=editing?doc(col('tx'),editing.id):doc(col('tx'));
   if(recFrom){data.rec=recFrom.id;b.update(doc(col('recur'),recFrom.id),new FieldPath('done',data.month),ref.id)}
+  if(editing?.rx)data.rx=editing.rx; // düzenlemede tepkiler korunur
   b.set(ref,data);applyEff(b,editing,data);
   logIt(b,editing?'edit':'add',data,editing&&editing.amount!==amount?' ('+fmt(editing.amount)+' → '+fmt(amount)+')':'');
   if(!editing&&$('fRec').checked){const r=doc(col('recur'));data.rec=r.id;b.set(ref,data);
@@ -1117,7 +1164,7 @@ function subsRun(){if(!hid||!me||!boot?.done||!subs.length)return;
 setInterval(subsSoon,10*60e3);
 
 function subRow(s){const st=subState(s),a=acc(s.acc);
- return '<button type="button" class="row abnR'+(s.active===false?' off':'')+'" data-sub="'+esc(s.id)+'">'+subCi(s)+'<span class="mid"><b>'+esc(s.name)+'</b><small>'+esc(subWhen(s))+(a?' · '+esc(a.name):'')+'</small></span><span class="abnE"><b>'+esc(fmt(s.amount))+(s.per==='y'?'<i>/yıl</i>':'')+'</b><span class="pill '+st.k+'">'+esc(st.t)+'</span></span></button>'}
+ return '<div class="swW"><button type="button" class="row abnR swR'+(s.active===false?' off':'')+'" data-sub="'+esc(s.id)+'">'+subCi(s)+'<span class="mid"><b>'+esc(s.name)+'</b><small>'+esc(subWhen(s))+(a?' · '+esc(a.name):'')+'</small></span><span class="abnE"><b>'+esc(fmt(s.amount))+(s.per==='y'?'<i>/yıl</i>':'')+'</b><span class="pill '+st.k+'">'+esc(st.t)+'</span></span></button><button type="button" class="swAct" data-swedit="sub:'+esc(s.id)+'" tabindex="-1" aria-label="Düzenle"><b>✏️</b>Düzenle</button></div>'}
 function subUpRows(){return subs.filter(s=>{if(s.active===false)return false;const st=subState(s);return st.k==='soon'}).sort((a,b)=>subState(a).d-subState(b).d).map(subRow).join('')}
 function renderSubs(){const act=subs.filter(s=>s.active!==false),mo=act.reduce((x,s)=>x+subMonthly(s),0),nowKey=today().slice(0,7);
  $('sMon').textContent=fmt(Math.round(mo));$('sYear').textContent=fmt(Math.round(mo*12));
@@ -1171,7 +1218,7 @@ $('sName').oninput=()=>{$('sPrev').innerHTML=subCi({...subPick,name:$('sName').v
 ['sDay','sAmt','sMonSel','sNow'].forEach(id=>$(id).addEventListener(id==='sMonSel'||id==='sNow'?'change':'input',subInfo));
 $('sPerSeg').onclick=e=>{const b=e.target.closest('[data-per]');if(b){subPer=b.dataset.per;subDraw()}};
 $('sPays').onclick=e=>{const b=e.target.closest('[data-p]');if(b){subAcc=b.dataset.p;payGrid('sPays',subAcc);subInfo()}};
-document.addEventListener('click',e=>{const r=e.target.closest('[data-sub]');if(r){const s=subs.find(x=>x.id===r.dataset.sub);if(s)openSub(s)}});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-sub]');if(r)swPeek(r)});
 $('subForm').onsubmit=e=>{e.preventDefault();
  const name=$('sName').value.trim().slice(0,30),amount=num($('sAmt').value),dv=parseInt($('sDay').value);
  if(!name)return $('sName').focus();if(!amount)return $('sAmt').focus();if(!(dv>=1&&dv<=31))return $('sDay').focus();
@@ -1301,7 +1348,7 @@ function drawBEm(){const auto=billIc($('bName').value,'').e;H('bEms','<button ty
 $('bEms').onclick=e=>{const b=e.target.closest('[data-be]');if(b){bEm=b.dataset.be;drawBEm()}};
 $('bName').addEventListener('input',()=>{if(!bEm)drawBEm()});
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-bill]');if(b){const x=bills.find(y=>y.id===b.dataset.bill);if(x)openBill(x)}
+ const b=e.target.closest('[data-bill]');if(b)swPeek(b)
  const p=e.target.closest('[data-pay]');if(p){const x=bills.find(y=>y.id===p.dataset.pay);if(x){payBill=x;billAcc=defPay('bill')||accts.find(a=>a.type!=='card')?.id||accts[0]?.id;
   $('payTitle').textContent=x.name+' Fatura Ödemesi';$('pAmt').value=x.amount;payGrid('pPays',billAcc);openSheet('paySheet')}}});
 $('pPays').onclick=e=>{const b=e.target.closest('[data-p]');if(b){billAcc=b.dataset.p;payGrid('pPays',billAcc)}};
@@ -1365,7 +1412,7 @@ const faSort=(a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0);
 function faRow(t){const a=acc(t.acc),bl=t.bill&&bills.find(b=>b.id===t.bill);
  const d=new Date(t.date+'T12:00');const dt=d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()+(t.at?' · '+hm(t.at):'');
  let st='';if(bl&&bl.dueDay){const day=+t.date.slice(8);st=day>bl.dueDay?' · <span class="late">'+(day-bl.dueDay)+' gün gecikmeli</span>':' · <span class="ontime">zamanında</span>'}const wd=t.by===me?.uid?'Siz ödediniz':who(t.by)+' ödedi';
- return '<button class="tapRow" data-tx="'+esc(t.id)+'">'+billCi(faName(t),bl?.em)+'<span class="mid"><b>'+esc(faName(t))+'</b><small>'+esc(dt)+'</small><small><span class="dot" style="background:'+pCol(t.by)+'"></span>'+esc(wd)+st+(t._p?'<span class="pend" title="Gönderilmeyi bekliyor">⏳</span>':'')+'</small></span><span class="amt out">'+esc(fmt(t.amount))+(a?'<small>'+esc(a.name)+'</small>':'')+'</span></button>'}
+ return '<div class="swW"><button class="tapRow swR" data-tx="'+esc(t.id)+'">'+billCi(faName(t),bl?.em)+'<span class="mid"><b>'+esc(faName(t))+'</b><small>'+esc(dt)+'</small><small><span class="dot" style="background:'+pCol(t.by)+'"></span>'+esc(wd)+st+(t._p?'<span class="pend" title="Gönderilmeyi bekliyor">⏳</span>':'')+'</small></span><span class="amt out">'+esc(fmt(t.amount))+(a?'<small>'+esc(a.name)+'</small>':'')+'</span></button><button type="button" class="swAct" data-swedit="tx:'+esc(t.id)+'" tabindex="-1" aria-label="Düzenle"><b>✏️</b>Düzenle</button></div>'}
 function renderFa(){
  subFa();
  document.querySelectorAll('#faSeg button').forEach(b=>b.classList.toggle('on',b.dataset.fa===faMode));

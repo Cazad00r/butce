@@ -175,6 +175,15 @@ section{display:none}section.on{display:block}
 .ci svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tapRow{width:100%;background:none;border:0;text-align:start;padding:12px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
 .tapRow:first-child,.day+.tapRow{border-top:0}
+.swW{position:relative;overflow:hidden;border-top:1px solid var(--line)}.swW:first-child,.day+.swW,.abnG+.swW{border-top:0}
+.swW>.swR{border-top:0;position:relative;z-index:1;background:var(--panel);transition:transform .25s cubic-bezier(.2,.8,.2,1);touch-action:pan-y}
+.rxHint{margin-top:10px;border-top:1px solid var(--line);padding:9px 2px 0;font-size:13px;color:var(--mute);font-weight:600}
+.swAct{position:absolute;right:0;top:6px;bottom:6px;width:84px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.swAct b{font-size:18px;line-height:1}
+.rxPop{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;z-index:9;background:var(--panel);border-radius:20px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.25),0 0 0 1px var(--line);opacity:0;transform:scale(.96) translateY(-4px);transform-origin:top center;transition:opacity .16s,transform .18s}
+.rxPop.on{opacity:1;transform:none}.rxPh{font-size:13px;font-weight:600;color:var(--mute);margin:0 2px 8px}
+.rxRow{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.rxRow.got{display:flex;flex-wrap:wrap;gap:6px}
+.rxEdit{width:100%;margin-top:10px;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px 2px;text-align:start;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}.rxEdit small{font-weight:500;color:var(--mute)}
 .mid{flex:1}
 .mid b{display:block;font-weight:600;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mid small{color:var(--mute);font-size:13px;display:block;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -291,13 +300,21 @@ body.v-ayarlar .fab{display:none}
 
 .sheetBg{position:fixed;inset:0;background:rgba(10,8,6,.5);z-index:10;display:none;align-items:flex-end;justify-content:center}
 .sheetBg.on{display:flex}
-.sheet{background:var(--panel);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet{background:var(--panel);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:10px 18px calc(env(safe-area-inset-bottom) + 24px);max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Açılan pencereler yalnızca aşağı-yukarı kayar; içerik yana taşamaz */
+.sheet>*{max-width:100%}.sheet{overscroll-behavior-x:none}html{overflow-x:clip}
 html.lock,html.lock body{overflow:hidden}
 .sheetBg{overscroll-behavior:contain;touch-action:none}.sheetBg .sheet{touch-action:pan-y}
 .sheet.tall{min-height:80vh}
 .sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .sheet h3{margin:0 0 12px;font-size:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.x{background:var(--soft);border:0;width:38px;height:38px;border-radius:50%;font-size:20px;line-height:1;flex:none}
+.x{background:var(--soft);background:color-mix(in srgb,var(--ink) 11%,transparent);color:var(--ink);border:0;width:44px;height:44px;border-radius:50%;font-size:28px;font-weight:500;line-height:1;flex:none;display:grid;place-items:center;padding:0 0 2px;cursor:pointer}
+.rxW{margin:-4px 0 12px}.rxPick{display:flex;flex-wrap:wrap;gap:6px}#rxPick:has(.rxE){display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.rxE{width:100%;max-width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:21px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .15s}
+.rxE.on{background:color-mix(in srgb,var(--acc) 18%,var(--panel));border-color:var(--acc);transform:scale(1.08)}.rxE:active{transform:scale(.9)}
+.rxGot{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:12px;padding:6px 10px;font-size:18px}.rxGot small{font-size:13px;color:var(--mute)}
+.rxB{display:inline-block;margin-inline-start:6px;font-size:12.5px;line-height:1;padding:3px 6px;border-radius:10px;background:var(--soft);vertical-align:2px;letter-spacing:1px}
+.x:active{transform:scale(.92);background:color-mix(in srgb,var(--ink) 18%,transparent)}
 .amtIn{width:100%;font-size:40px;font-weight:800;border:0;background:none;padding:4px 0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .amtIn::-webkit-inner-spin-button,.amtIn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.amtIn{-moz-appearance:textfield}
 .amtIn:focus{outline:none}
@@ -635,6 +652,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <div class="mon"><button id="prev" aria-label="Önceki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="monLbl" role="button" tabindex="0" aria-label="Takvimi aç"></span><button id="next" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <button class="gear" data-go="ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Ayarlar</span></button>
 </div><button class="netBar" id="netBar" type="button" hidden></button><button class="updBar" id="upd" type="button" hidden><span>✨ Yeni sürüm hazır</span><b>Güncelle</b></button></div>
+<div class="rxPop" id="rxPop" role="dialog" aria-label="Tepki" hidden></div>
 <div class="topNote" id="shopNew" role="status" aria-live="polite" hidden><span class="tnIc">🛒</span><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small><em>Listeyi aç ›</em></span><button type="button" class="tnX" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
 
 <main class="wrap">
@@ -877,6 +895,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
 <div class="sheetBg" id="txSheet">
   <form class="sheet" id="txForm">
     <h3><span id="txTitle">Yeni kayıt</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="rxW" id="rxW" hidden><div class="favHd" id="rxHd">Tepki ver</div><div class="rxPick" id="rxPick"></div></div>
     <div class="seg" id="kindSeg" style="margin-top:0"><button type="button" data-k="out" class="on">Gider</button><button type="button" data-k="in">Gelir</button></div>
     <div id="favW" hidden><div class="favHd">⭐ Sık kullanılanlar</div><div class="favs" id="favs"></div></div>
     <div class="amtBox"><input class="amtIn" id="fAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00 ₺" required aria-label="Tutar"></div>
