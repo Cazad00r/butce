@@ -387,6 +387,8 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .goal .gb{display:flex;flex-direction:column;gap:6px;flex:none}
 .tg{display:flex;gap:10px;align-items:center;font-size:15px;margin-top:14px;min-height:44px}
 .tg input{width:22px;height:22px;accent-color:var(--acc)}
+#hatW{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.hatH{font-weight:600;font-size:15px}.hatH small{font-weight:400;color:var(--mute);font-size:12px;margin-left:4px}
+.hatG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.hatG label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px;min-width:0}.hatG .inp{margin:0;width:100%;min-width:0}
 .tg.sm{font-size:14px;margin-top:4px;min-height:38px;color:var(--ink)}.tg.sm input{width:20px;height:20px}
 .katRow{display:flex;align-items:center;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
 .edB.wide{width:auto;padding:0 12px;font-size:14px;white-space:nowrap}
@@ -852,6 +854,21 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
         <label class="tg" style="margin-top:0"><input type="checkbox" id="pushTg"> 🔔 Telefon bildirimleri</label>
         <p class="note" id="pushNote" style="margin:2px 0 4px"></p>
         <div id="pushPrefs"></div>
+        <button class="go alt" id="pushTest" style="margin-top:8px" hidden>📨 Kendime deneme bildirimi gönder</button>
+        <p class="note" id="pushDiag" style="margin:6px 0 0" hidden></p>
+        <div id="hatW" hidden>
+          <div class="hatH">⏰ Zamanlı hatırlatmalar <small>ikiniz için ortak</small></div>
+          <div class="hatG">
+            <label>Gönderim saati<select class="inp" id="hHour"></select></label>
+            <label>Fatura son günü<select class="inp" id="hBill"><option value="-1">Kapalı</option><option value="0">Son gün</option><option value="1">1 gün kala</option><option value="2">2 gün kala</option><option value="3">3 gün kala</option><option value="5">5 gün kala</option></select></label>
+            <label>Kart son ödeme<select class="inp" id="hCard"><option value="-1">Kapalı</option><option value="0">Son gün</option><option value="1">1 gün kala</option><option value="2">2 gün kala</option><option value="3">3 gün kala</option><option value="5">5 gün kala</option></select></label>
+            <label>Haftalık özet<select class="inp" id="hWeek"><option value="-1">Kapalı</option><option value="1">Pazartesi</option><option value="2">Salı</option><option value="3">Çarşamba</option><option value="4">Perşembe</option><option value="5">Cuma</option><option value="6">Cumartesi</option><option value="0">Pazar</option></select></label>
+          </div>
+          <label class="tg sm"><input type="checkbox" id="hSub"> Abonelik ödemesinden 1 gün önce</label>
+          <label class="tg sm"><input type="checkbox" id="hBud"> Aylık bütçenin %80’i ve %100’ü dolunca</label>
+          <button class="go alt" id="hTest" style="margin-top:10px">🔔 Hatırlatmaları şimdi dene</button>
+          <p class="note" id="hNote" style="margin:6px 0 0">Hatırlatmalar seçtiğiniz saatte gelir. “Gün kala” seçilirse son gün de ayrıca hatırlatılır; ödenen fatura ve abonelikler için hatırlatma gelmez.</p>
+        </div>
       </div>
       <div class="sh"><h2>Hesap</h2></div>
       <div class="card pad">
