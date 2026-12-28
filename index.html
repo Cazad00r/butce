@@ -495,6 +495,8 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .shTop{display:flex;align-items:baseline;gap:8px}.shTop b{font-size:16px}.shTop small{color:var(--mute);font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shTop em{font-style:normal;color:var(--acc);font-weight:600;font-size:14px;flex:none}
 .shPrev{display:flex;flex-wrap:wrap;gap:6px}.shPrev span{background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .shPrev span.more{color:var(--mute)}.shPrev span.ok{color:var(--good);font-weight:600}.shPrev span.empty0{background:none;padding:0;color:var(--mute)}
+.shCnt{color:var(--mute);font-size:13px;white-space:nowrap}.nIc{position:relative;display:grid;place-items:center}#nav .on .nIc i{background:#fff;color:var(--acc)}body.v-liste .fab,body.v-liste #fab{display:none}.nIc i{position:absolute;top:-5px;right:-11px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--acc);color:#fff;font-weight:700;font-size:11px;line-height:17px;font-style:normal;text-align:center}
+.hedefPanel{margin-top:22px;padding-top:4px;border-top:1px solid var(--line)}
 .shopAdd{display:flex;gap:8px}.shopAdd .inp{flex:1;min-width:0}.shopAdd .go{width:auto;margin:0;padding:0 18px;flex:none}
 .shR{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.shR:first-child{border-top:0}
 .shChk{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:none;color:#fff;font-weight:800;font-size:15px;flex:none;display:grid;place-items:center;padding:0}
@@ -683,7 +685,6 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     </div>
 
     <div class="bkRem" id="bkRem" hidden><span class="mid"><b>🗂️ Yedek alma zamanı</b><small id="bkRemT"></small></span><button type="button" class="payBtn" id="bkRemGo">Yedekle</button><button type="button" class="shDel" id="bkRemX" aria-label="Sonra hatırlat">×</button></div>
-    <button type="button" class="shopCard" id="shopCard"><span class="shTop"><b>🛒 Alışveriş listesi</b><small id="shopCnt"></small><em>Aç ›</em></span><span class="shPrev" id="shopPrev"></span></button>
     <div id="upcomingWrap">
       <div class="sh"><h2>Yaklaşan faturalar</h2><button class="link" data-go="faturalar">Tümü</button></div>
       <div class="card" id="upcoming"></div>
@@ -747,9 +748,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <div id="dbMonW" hidden><div class="faHd" style="margin:16px 4px 8px">Önümüzdeki aylarda karta yansıyacak taksitler</div><div class="card pad bars" id="dbMon"></div></div>
     </div>
     <p class="note">Kredi kartıyla girilen harcamalar kartın kullanılabilir limitinden, nakit harcamalar Nakit / Maaş bakiyesinden otomatik ödenir. Maaş gibi gelirler seçtiğiniz hesaba eklenir. Bir karta dokunarak hareketlerini görebilir, kart borcu ödemesi girebilirsiniz.</p>
-  </section>
-
-  <section id="v-hedefler">
+    <div class="hedefPanel" id="hedefPanel">
     <div class="goalHero">
       <div class="gTop"><span class="gIc" aria-hidden="true">🎯</span><div><small>Toplam birikim</small><b id="gSaved">—</b></div></div>
       <div class="meter"><i id="gBar" style="width:0"></i></div>
@@ -758,6 +757,17 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <div class="sh"><h2>Birikim hedefleri</h2><button class="link" id="addGoal">+ Hedef ekle</button></div>
     <div class="card" id="goalList"></div>
     <p class="note">Hedefe eklediğiniz para Nakit / Maaş bakiyesinden ayrılır, gider sayılmaz. İhtiyaç olursa geri çekebilirsiniz. Hedef tarihi girerseniz ayda ne kadar biriktirmeniz gerektiği hesaplanır.</p>
+    </div>
+  </section>
+
+
+  <section id="v-liste">
+    <div class="sh" style="margin-top:14px"><h2>🛒 Alışveriş listesi</h2><small class="shCnt" id="shopCnt"></small></div>
+    <form class="shopAdd" id="shopForm"><input class="inp" id="shopIn" type="text" maxlength="200" placeholder="Ürün ekle: süt, ekmek, yumurta" autocomplete="off" enterkeyhint="done"><button class="go" type="submit">Ekle</button></form>
+    <div class="card" id="shopList" style="margin-top:12px"></div>
+    <button class="go" id="shopFin" type="button" hidden style="margin-top:14px"></button>
+    <button class="go alt" id="shopClr" type="button" hidden style="margin-top:8px">Alınanları gider yazmadan temizle</button>
+    <p class="note" style="margin-top:12px">Virgülle birden çok ürün ekleyebilirsiniz; eşiniz eklediğiniz ürünleri anında görür. Alınanları işaretleyip "gider olarak kaydet"e dokunursanız tutarı girersiniz; kayıt Market kategorisiyle eklenir (değiştirebilirsiniz) ve alınanlar listeden çıkar.</p>
   </section>
 
   <section id="v-faturalar">
@@ -910,7 +920,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
 <nav id="nav">
   <button data-go="ozet" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Özet</button>
   <button data-go="hareketler"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Hareketler</button>
-  <button data-go="hedefler"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Hedefler</button>
+  <button data-go="liste"><span class="nIc"><svg viewBox="0 0 24 24"><path d="M3 4h2.2l2.1 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 8H6.2"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17" cy="20" r="1.4" fill="currentColor"/></svg><i id="navShop" hidden></i></span>Alışveriş</button>
   <button data-go="hesaplar"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Hesaplar</button>
   <button data-go="faturalar"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Faturalar</button>
 </nav>
@@ -1019,16 +1029,6 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <h3><span>Bağlantı durumu</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <div class="card" id="netInfo" style="box-shadow:none;border:1px solid var(--line)"></div>
     <p class="note" id="netNote" style="margin:12px 0 0"></p>
-  </div>
-</div>
-<div class="sheetBg" id="shopSheet">
-  <div class="sheet">
-    <h3><span>🛒 Alışveriş listesi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
-    <form class="shopAdd" id="shopForm"><input class="inp" id="shopIn" type="text" maxlength="200" placeholder="Ürün ekle: süt, ekmek, yumurta" autocomplete="off" enterkeyhint="done"><button class="go" type="submit">Ekle</button></form>
-    <div class="card" id="shopList" style="box-shadow:none;border:1px solid var(--line);margin-top:12px"></div>
-    <button class="go" id="shopFin" type="button" hidden style="margin-top:14px"></button>
-    <button class="go alt" id="shopClr" type="button" hidden style="margin-top:8px">Alınanları gider yazmadan temizle</button>
-    <p class="note" style="margin-top:12px">Virgülle birden çok ürün ekleyebilirsiniz. Alınanları işaretleyip "gider olarak kaydet"e dokunursanız tutarı girersiniz; kayıt Market kategorisiyle eklenir (değiştirebilirsiniz) ve alınanlar listeden çıkar.</p>
   </div>
 </div>
 <div class="sheetBg" id="yrSheet">

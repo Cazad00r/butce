@@ -56,7 +56,7 @@ rebuildCats();
 const EMOJIS=['🧾','💡','💧','🔥','📶','📱','🏠','🔑','🛒','🧺','🥖','🥩','🍎','🥦','🧀','🍼','⛽','🚗','🚌','🚕','🅿️','🔧','🚬','☕','🍽️','🍔','🍕','🛍️','👕','👟','💄','📦','💻','🎮','🎬','🎁','💊','🏥','🦷','📚','✏️','🎓','👶','🧸','🐶','🐱','✈️','🏖️','⚽','🏋️','💇','🧹','🧴','🔌','📌','💳','🏦','💰','💵','📈','🪙','🎉','❤️','⭐'];
 const SWATCH=['#c8371e','#e8590c','#d98c00','#7a9a1f','#2f7d4f','#0f8a8a','#0e7fc0','#3b5bdb','#7a4bc2','#c2255c','#8a5a3b','#6b645d'];
 const MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-const VIEWS=['ozet','hareketler','hesaplar','hedefler','faturalar','ayarlar'];
+const VIEWS=['ozet','hareketler','liste','hesaplar','faturalar','ayarlar'];
 const PCOL=['#c8371e','#3b5bdb','#1f7a4d','#7a4bc2','#d98c00','#0f8a8a'];
 
 /* ---------- yardımcılar ---------- */
@@ -83,8 +83,8 @@ const dayLbl=k=>{const t=today();if(k===t)return 'Bugün';const y=new Date();y.s
 const hideSplash=()=>{const e=$('splash');if(!e||e.classList.contains('off'))return;e.classList.add('off');setTimeout(()=>e.remove(),400);if(pendNew){pendNew=false;setTimeout(showNew,600)}};
 const spSave=o=>{try{const v=JSON.parse(localStorage.getItem('splash')||'{}');localStorage.setItem('splash',JSON.stringify(Object.assign(v,o)))}catch(e){}};
 /* ---------- sürüm (sw.js ile aynı) ---------- */
-const SURUM='1.0.10';
-const YENILIK={'1.0.10':['Bildirimler daha güvenilir: uygulama her açılışta telefonun bildirim kaydını kontrol eder, değişmişse kendiliğinden günceller. Böylece eşinizin işlemleri bildirimi kaçmaz.'],'1.0.9':['Zamanlı hatırlatmalar: fatura ve kart son ödeme günü yaklaşınca, abonelik ödemesinden bir gün önce, bütçenin %80’i ve %100’ü dolunca ve haftalık özet için telefonunuza bildirim gelir. Saati ve günleri Ayarlar › Profil › Bildirimler’den ikiniz birlikte ayarlayabilirsiniz.'],'1.0.8':['Telefon bildirimleri: eşiniz kayıt eklediğinde, fatura ödediğinde, listeye ürün eklediğinde ya da kaydınıza tepki verdiğinde telefonunuza bildirim gelir; simgede okunmamış sayısı görünür. Ayarlar › Profil › Bildirimler’den açın.'],'1.0.7':['Emojiyle tepki: eşinizin eklediği bir kayda bir kez dokunun ve ❤️ 👍 😂 gibi bir tepki seçin; tepki kaydın yanında küçük olarak görünür.','Düzenleme artık her yerde aynı: kayıt, fatura, abonelik ve hedef satırını sola kaydırıp “Düzenle”ye dokunun.','Açılan pencereler artık yana kaymıyor, yalnızca aşağı-yukarı hareket ediyor.','Pencerelerdeki × kapatma düğmesi daha büyük ve daha belirgin.'],'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
+const SURUM='1.0.11';
+const YENILIK={'1.0.11':['Alışveriş listesi artık alt menüde kendi sayfasında; menüdeki sayı alınacak ürün sayısını gösterir.','Birikim hedefleri Hesaplar sayfasının altına taşındı.'],'1.0.10':['Bildirimler daha güvenilir: uygulama her açılışta telefonun bildirim kaydını kontrol eder, değişmişse kendiliğinden günceller. Böylece eşinizin işlemleri bildirimi kaçmaz.'],'1.0.9':['Zamanlı hatırlatmalar: fatura ve kart son ödeme günü yaklaşınca, abonelik ödemesinden bir gün önce, bütçenin %80’i ve %100’ü dolunca ve haftalık özet için telefonunuza bildirim gelir. Saati ve günleri Ayarlar › Profil › Bildirimler’den ikiniz birlikte ayarlayabilirsiniz.'],'1.0.8':['Telefon bildirimleri: eşiniz kayıt eklediğinde, fatura ödediğinde, listeye ürün eklediğinde ya da kaydınıza tepki verdiğinde telefonunuza bildirim gelir; simgede okunmamış sayısı görünür. Ayarlar › Profil › Bildirimler’den açın.'],'1.0.7':['Emojiyle tepki: eşinizin eklediği bir kayda bir kez dokunun ve ❤️ 👍 😂 gibi bir tepki seçin; tepki kaydın yanında küçük olarak görünür.','Düzenleme artık her yerde aynı: kayıt, fatura, abonelik ve hedef satırını sola kaydırıp “Düzenle”ye dokunun.','Açılan pencereler artık yana kaymıyor, yalnızca aşağı-yukarı hareket ediyor.','Pencerelerdeki × kapatma düğmesi daha büyük ve daha belirgin.'],'1.0.6':['Alışveriş listesi bildirimi artık ekranın üstünden kayarak açılır, birkaç saniye sonra kendiliğinden kapanır (yukarı kaydırarak da kapatabilirsiniz). × ya da listeyi açmak bildirimi tamamen kapatır.','Kesilen bilgi satırları (kart kesim günü, taksit, hedef birikimi, abonelik günü) artık sığmazsa iki satıra iner, tamamı okunur.'],'1.0.5':['Alışveriş listesi bildirimi düzeltildi: eşinizin son 3 günde eklediği ürünler ana ekranda bildirilir.'],'1.0.4':['Üyeler: “Henüz görülmedi” hatası düzeltildi; son görülme zamanı artık son yapılan işlemden de alınır.'],'1.0.3':['Ayarlar › Üyeler: her üyenin yanında yeşil “Çevrimiçi” işareti ya da son görülme zamanı görünür.','Faturalar: ödenen faturalar artık “Bu ay ödenecek” listesinde ve toplamında yer almaz; ayrı “Bu ay ödenenler” bölümünde gerçekten ödenen tutarla görünür.'],'1.0.2':['Büyük tutarlar artık kutulardan taşmıyor: sığmayan rakamlar otomatik küçülür.','Hedefler: yeni hedef kaydedilemiyordu, düzeltildi.','Alışveriş listesi: eşiniz ürün eklediğinde ana ekranda bildirim çıkar; × ile kapatabilirsiniz.'],'1.0.1':['Test güncellemesi: otomatik güncelleme sistemi telefonunuzda çalışıyor ✓','Ayarlar › Profil\'de sürüm numarası artık 1.0.1 görünür.'],'1.0.0':['Yeni açılış ekranı: uygulama, veriler ve görseller hazır olunca açılır; sekmeler arası geçiş anında.','Yenilenen giriş ve kayıt ekranı; yalnızca aile e-postaları hesap açabilir.','Bir kez giriş yeterli: çıkış yapmadıkça tekrar sorulmaz.','Otomatik güncelleme: yeni sürümler kendiliğinden gelir.']};
 const cmpV=(a,b)=>{a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 let swReg=null,updReady=false,updWant=false,pendNew=false;
 try{const seen=localStorage.getItem('surum');pendNew=!!(seen&&seen!==SURUM&&YENILIK[SURUM]);localStorage.setItem('surum',SURUM)}catch(e){}
@@ -98,7 +98,7 @@ async function bootEnd(b){if(!b||b.done||b!==boot)return;b.done=true;
  try{await cap(document.fonts?.ready||Promise.resolve(),1200)}catch(e){}
  if(b!==boot)return;
  try{if(house&&me){cancelAnimationFrame(rq);rq=0;const v0=view;
-  for(const v of ['hareketler','faturalar','hesaplar','hedefler'])if(v!==v0){view=v;try{renderNow()}catch(e){console.error(e)}}
+  for(const v of ['hareketler','faturalar','hesaplar','liste'])if(v!==v0){view=v;try{renderNow()}catch(e){console.error(e)}}
   view=v0;renderNow()}}catch(e){console.error(e)}
  try{await cap(Promise.all([...document.querySelectorAll('header img,main img,#brand img')].filter(i=>i.loading!=='lazy'&&i.getAttribute('src')).map(i=>i.decode?i.decode().catch(()=>{}):0)),1500)}catch(e){}
  requestAnimationFrame(()=>requestAnimationFrame(hideSplash));subsSoon()}
@@ -324,7 +324,7 @@ function logIt(b,act,t,extra){pushTx(act,t);b.set(doc(col('log')),{at:Date.now()
 function go(v){view=v;document.body.classList.forEach(c=>c.startsWith('v-')&&document.body.classList.remove(c));document.body.classList.add('v-'+v);document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));document.querySelector('.gear').classList.toggle('on',v==='ayarlar');
  if(view!=='ayarlar'&&(D||limDirty))setTimeout(()=>toast('Ayarlarda kaydedilmemiş değişiklikler var'),50);
- if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(house&&me){renderNow();if(v==='ayarlar')renderMembers()}}
+ if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);window.scrollTo(0,0);if(house&&me){renderNow();if(v==='ayarlar')renderMembers();if(v==='liste')shopMarkSeen()}}
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeSheets();go(g.dataset.go)}
  const c=e.target.closest('[data-close]');if(c){const s=c.closest('.sheetBg');s.classList.remove('on');if(s.id==='accView')closeAccView()}});
 document.querySelectorAll('.sheetBg').forEach(s=>s.addEventListener('click',e=>{if(e.target===s){s.classList.remove('on');if(s.id==='accView')closeAccView()}}));
@@ -340,7 +340,7 @@ let fitRq=0;const fitSoon=()=>{if(!fitRq)fitRq=requestAnimationFrame(()=>{fitRq=
 new MutationObserver(fitSoon).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
 addEventListener('resize',fitSoon);document.fonts&&document.fonts.ready.then(fitSoon);
 // adres #hareketler gibi bir sekmeyle açılırsa: tüm tanımlar bittikten sonra o sekmeye geç (aksi halde açılış yarıda kalır)
-setTimeout(()=>{if(VIEWS.includes(location.hash.slice(1)))go(location.hash.slice(1))},0);
+setTimeout(()=>{{const h=location.hash.slice(1)==='hedefler'?'hesaplar':location.hash.slice(1);if(VIEWS.includes(h))go(h)}},0);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h)&&h!==view)go(h)});
 $('prev').onclick=()=>{month=shift(month,-1);dayF=null;subTx();render()};
 $('next').onclick=()=>{month=shift(month,1);dayF=null;subTx();render()};
@@ -494,8 +494,8 @@ function renderNow(){
  // Yalnızca açık olan ekran çizilir; diğerleri o ekrana geçildiğinde çizilir (iPhone'da daha akıcı)
  if(view==='hareketler'){if(listMode==='log')renderLog();else renderList(sortTx())}
  else if(view==='faturalar'){renderBills();renderSubs();renderFa()}
- else if(view==='hesaplar'){renderAccounts();renderDebt()}
- else if(view==='hedefler')renderGoals();
+ else if(view==='hesaplar'){renderAccounts();renderDebt();renderGoals()}
+ else if(view==='liste')renderShop();
 }
 
 function drawDonut(parts,total){
@@ -806,7 +806,10 @@ let tnT=0;function topNote(show){if(!show)clearTimeout(tnAuto);const el=$('shopN
  if(show&&$('splash')){tnT=setTimeout(()=>topNote(true),500);return}
  if(show){if(el.hidden){el.hidden=false;void el.offsetWidth}el.classList.add('on')}
  else if(!el.hidden){el.classList.remove('on');tnT=setTimeout(()=>{if(!el.classList.contains('on'))el.hidden=true},450)}}
-function renderShopNew(){const el=$('shopNew');if(!el)return;if(!me){topNote(false);return}const seen=shopSeen();
+function renderShopNew(){const el=$('shopNew');if(!el)return;if(!me){topNote(false);return}
+ // Alışveriş sayfası açıkken bildirim çıkmaz; ürünler zaten ekranda, görüldü sayılır
+ if($('v-liste').classList.contains('on')&&document.visibilityState==='visible'){try{localStorage.setItem(shopSeenK(),String(Math.max(Date.now(),...shop.map(x=>+x.at||0))))}catch(e){}tnSig='';topNote(false);return}
+ const seen=shopSeen();
  const nw=shop.filter(x=>!x.done&&x.by&&x.by!==me.uid&&(+x.at||0)>seen).sort((a,b)=>(a.at||0)-(b.at||0));
  if(!nw.length){tnSig='';topNote(false);return}const ppl=[...new Set(nw.map(x=>x.by))].map(who).join(' ve ');
  $('shopNewT').textContent=ppl+' listeye '+nw.length+' ürün ekledi';
@@ -820,14 +823,13 @@ let tnSig='',tnAuto=0;document.addEventListener('visibilitychange',()=>{if(docum
  el.addEventListener('touchend',e=>{if(y0==null)return;const dy=(e.changedTouches[0].clientY-y0);y0=null;el.style.transition='';el.style.transform='';if(dy<-40)topNote(false)})}
 const shopMarkSeen=()=>{const mx=Math.max(Date.now(),...shop.map(x=>+x.at||0));try{localStorage.setItem(shopSeenK(),String(mx))}catch(e){}renderShopNew()};
 $('shopNewX').onclick=shopMarkSeen;
-$('shopNewGo').onclick=()=>{shopMarkSeen();$('shopCard').click()};
+$('shopNewGo').onclick=()=>{shopMarkSeen();closeSheets();go('liste')};
 function renderShop(){renderShopNew();const open=shop.filter(x=>!x.done),got=shop.filter(x=>x.done);
  $('shopCnt').textContent=shop.length?open.length+' alınacak'+(got.length?' · '+got.length+' alındı':''):'';
- H('shopPrev',shop.length?open.slice(0,6).map(x=>'<span>'+esc(x.name)+'</span>').join('')+(open.length>6?'<span class="more">+'+(open.length-6)+'</span>':'')+(!open.length?'<span class="ok">✓ Hepsi alındı</span>':''):'<span class="empty0">Listeye ekleyin; eşiniz de anında görür.</span>');
- if(!$('shopSheet').classList.contains('on'))return;
+ {const n=$('navShop');n.hidden=!open.length;n.textContent=open.length>99?'99+':open.length}
+ if(view!=='liste')return;
  H('shopList',shop.length?shopSort().map(x=>'<div class="shR'+(x.done?' done':'')+'"><button type="button" class="shChk" data-shchk="'+esc(x.id)+'" aria-label="'+(x.done?'Alınmadı yap':'Alındı')+'">'+(x.done?'✓':'')+'</button><span class="mid"><b>'+esc(x.name)+'</b><small><span class="dot" style="background:'+pCol(x.by)+'"></span>'+esc(who(x.by))+(x.done&&x.doneBy?' · aldı: '+esc(who(x.doneBy)):'')+'</small></span><button type="button" class="shDel" data-shdel="'+esc(x.id)+'" aria-label="Sil">×</button></div>').join(''):'<p class="empty">Liste boş. Yukarıdan ürün ekleyin.</p>');
  $('shopFin').hidden=!got.length;$('shopClr').hidden=!got.length;$('shopFin').textContent='Alınanları gider olarak kaydet ('+got.length+')'}
-$('shopCard').onclick=()=>{shopMarkSeen();openSheet('shopSheet');renderShop();if(!shop.length)setTimeout(()=>$('shopIn').focus(),60)};
 $('shopForm').onsubmit=e=>{e.preventDefault();const v=$('shopIn').value.trim();if(!v)return;
  const b=writeBatch(fs);{const ns=v.split(/[,\n]+/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,20);ns.forEach(n=>b.set(doc(col('list')),{name:n,done:false,by:me.uid,at:Date.now()}));commit(b);
   if(ns.length)notifyPartner('list',{t:(first(pName(me.uid))||'Eşiniz')+' alışveriş listesine ekledi',b:ns.join(', ')},'list')}$('shopIn').value='';$('shopIn').focus()};
@@ -835,7 +837,7 @@ $('shopList').onclick=e=>{const c=e.target.closest('[data-shchk]'),d=e.target.cl
  if(c){const x=shop.find(y=>y.id===c.dataset.shchk);if(!x)return;const b=writeBatch(fs);b.update(doc(col('list'),x.id),x.done?{done:false,doneBy:null,doneAt:null}:{done:true,doneBy:me.uid,doneAt:Date.now()});commit(b)}
  if(d){const x=shop.find(y=>y.id===d.dataset.shdel);if(!x)return;const {id,...body}=x;const b=writeBatch(fs);b.delete(doc(col('list'),id));commit(b);
   toast(x.name+' listeden silindi',()=>{const b2=writeBatch(fs);b2.set(doc(col('list'),id),body);commit(b2)})}};
-$('shopFin').onclick=()=>{const got=shop.filter(x=>x.done);if(!got.length)return;shopDone=got.map(x=>x.id);$('shopSheet').classList.remove('on');
+$('shopFin').onclick=()=>{const got=shop.filter(x=>x.done);if(!got.length)return;shopDone=got.map(x=>x.id);
  openTx(null,{kind:'out',cat:'market',shop:true,note:got.map(x=>x.name).join(', ').slice(0,80)})};
 $('shopClr').onclick=()=>{const got=shop.filter(x=>x.done);if(!got.length)return;const b=writeBatch(fs);got.forEach(x=>b.delete(doc(col('list'),x.id)));commit(b);toast(got.length+' alınan ürün listeden kaldırıldı')};
 
