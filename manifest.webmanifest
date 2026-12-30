@@ -1,6 +1,6 @@
 {
-  "name": "Aile Bütçe Defteri",
-  "short_name": "Aile Bütçesi",
+  "name": "Defterdar",
+  "short_name": "Defterdar",
   "lang": "tr",
   "start_url": "./#ozet",
   "scope": "./",
@@ -8,8 +8,22 @@
   "background_color": "#16140f",
   "theme_color": "#16140f",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "description": "Aile bütçe defteri"
 }

@@ -5,7 +5,7 @@
 // eski sürüm, kullanıcı güncelleyene kadar (ya da uygulamadan çıkana kadar) bozulmadan çalışmaya devam eder.
 // Böylece bir an yeni sayfa + eski kod gibi karışık bir durum hiç oluşmaz.
 // Veriler bu önbellekte değil, Firestore'un kendi çevrimdışı önbelleğindedir; güncelleme veriye dokunmaz.
-const SURUM = '1.1.0';
+const SURUM = '1.1.1';
 const CACHE = 'butce-' + SURUM;
 const LIBCACHE = 'butce-lib-10.14.1';
 const SHELL = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
@@ -70,7 +70,7 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data && e.data.text() }; }
   e.waitUntil((async () => {
     try { if (self.navigator.setAppBadge) { if (d.badge > 0) await self.navigator.setAppBadge(d.badge); } } catch (err) {}
-    await self.registration.showNotification(d.title || 'Aile Bütçesi', {
+    await self.registration.showNotification(d.title || 'Defterdar', {
       body: d.body || '', icon: './icons/icon-192.png', badge: './icons/icon-192.png',
       tag: d.tag ? 'butce-' + d.tag + '-' + Date.now() : undefined, data: { url: d.url || './' }
     });
