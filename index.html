@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" data-g="2">
+<html lang="tr" data-g="2" class="cam">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -938,6 +938,102 @@ html[data-g] .brand{padding-bottom:0}
 html:has(.sheetBg.on,.gate.on,.film.on,.phView.on,.kut.on) #ust,html:has(#splash:not(.off)) #ust{display:none}
 .splash{background-color:color-mix(in srgb,var(--g1) 45%,var(--g2))}.gate{background-color:color-mix(in srgb,var(--acc) 17%,var(--card))}.film{background-color:var(--f)}
 @media (min-width:1024px){#ust{display:none}}
+/* ---------- Cam butonlar (taslak, yalnızca demo). html.cam ile açılır ---------- */
+/* Malzeme: yarı saydam dolgu + üstte ışık çizgisi + altta kırılma parıltısı + ince cam kenarı */
+html.cam{
+--cF:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.5) 55%,rgba(255,255,255,.72));
+--cE:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.75),inset 0 -7px 10px -7px color-mix(in srgb,var(--ink) 16%,transparent),0 0 0 .5px color-mix(in srgb,var(--ink) 16%,transparent),0 1px 2px color-mix(in srgb,var(--ink) 8%,transparent),0 7px 16px -8px color-mix(in srgb,var(--ink) 34%,transparent);
+--cW:linear-gradient(180deg,color-mix(in srgb,var(--ink) 6%,transparent),color-mix(in srgb,var(--ink) 2.5%,transparent));
+--cWe:inset 0 1px 3px color-mix(in srgb,var(--ink) 13%,transparent),inset 0 0 0 .5px color-mix(in srgb,var(--ink) 9%,transparent),0 1px 0 rgba(255,255,255,.75);
+--cN:color-mix(in srgb,var(--panel) 68%,transparent);
+--cNe:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.5),inset 0 -10px 16px -10px color-mix(in srgb,var(--ink) 14%,transparent),0 0 0 .5px color-mix(in srgb,var(--ink) 14%,transparent),0 18px 36px -14px color-mix(in srgb,var(--ink) 45%,transparent);
+--cS:radial-gradient(120% 90% at 18% -30%,rgba(255,255,255,.34),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.1),transparent 42%,rgba(0,0,0,.05) 72%,rgba(255,255,255,.1));
+--cR:inset 1.5px 1.5px 1px -.7px rgba(255,255,255,.75),inset -1.5px -1.5px 1px -.7px rgba(255,255,255,.42),inset 0 0 0 .7px rgba(255,255,255,.22),inset 0 -8px 12px -8px rgba(255,255,255,.3);
+--cB:var(--accB,var(--acc))}
+html.cam:is([data-theme=dark],[data-theme=gece]){
+--cF:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));
+--cE:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -7px 10px -7px rgba(255,255,255,.12),0 7px 16px -8px rgba(0,0,0,.8);
+--cW:rgba(255,255,255,.06);--cWe:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.09);
+--cN:color-mix(in srgb,var(--panel) 58%,transparent);
+--cNe:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -10px 16px -10px rgba(255,255,255,.1),0 18px 36px -14px #000}
+@media (prefers-color-scheme:dark){html.cam:not([data-theme]){
+--cF:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.12));
+--cE:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.1),inset 0 -7px 10px -7px rgba(255,255,255,.12),0 7px 16px -8px rgba(0,0,0,.8);
+--cW:rgba(255,255,255,.06);--cWe:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.09);
+--cN:color-mix(in srgb,var(--panel) 58%,transparent);
+--cNe:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -10px 16px -10px rgba(255,255,255,.1),0 18px 36px -14px #000}}
+/* renkli cam: --cT rengiyle */
+html.cam:root[data-g] :is(.go:not(.alt,.danger),.fab,.lsAdd button,.swAct,.payBtn:not(.alt),.go.danger){
+background:var(--cS),var(--cT,var(--cB));color:#fff;border:0;
+box-shadow:var(--cR),0 10px 20px -9px color-mix(in srgb,var(--cT,var(--cB)) 75%,transparent),0 1px 2px rgba(0,0,0,.14)}
+html.cam:root[data-g] .go.danger{--cT:#c92528}
+html.cam:root[data-g] #txForm[data-k=in] .fmSave .go{--cT:#1f7a4d;background:var(--cS),var(--cT);color:#fff}
+html.cam:root[data-g] :is(.payBtn:not(.alt),.swAct){--cT:#23201c}
+html.cam:root[data-theme=gece] :is(.payBtn:not(.alt),.swAct){--cT:#2f4a86}
+html.cam:root[data-theme=dark] :is(.payBtn:not(.alt),.swAct){--cT:#4a433c}
+@media (prefers-color-scheme:dark){html.cam:root:not([data-theme]) :is(.payBtn:not(.alt),.swAct){--cT:#4a433c}}
+html.cam:root[data-g] .go{border-radius:99px}
+html.cam:root[data-g] .fab{background:var(--cS),color-mix(in srgb,var(--cB) 86%,transparent);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}
+/* renksiz cam */
+html.cam:root[data-g] :is(.go.alt,.payBtn.alt,.gear,.chip,.x,.mv,.edB,.tgB,.tgOn button,.tgS button,.dQ button,.calc button,.favs button,.roleBtn,.pwEye,.addB,.lsP,.admGrid .chip,.catGrid button,.rxE,.net,.tnX,.sikL button,.wkNav button,.dayF .dayFx,.yrNav button,.yrBtns button,.calY button,.repBtns button,.bkQ button,.txAct .aB button,.icGrid button,.emGrid button,.payGrid button,.qBtns button){
+background:var(--cF)!important;color:var(--ink);border-color:transparent;box-shadow:var(--cE)}
+html.cam:root[data-g] :is(.edB,.lsP,.go.alt.danger){color:var(--accT)}
+html.cam:root[data-g] .addB{background:var(--cF),color-mix(in srgb,var(--t) 26%,transparent)!important}
+html.cam:root[data-g] .mon{background:var(--cF);border-color:transparent;box-shadow:var(--cE)}
+html.cam:root[data-g] .xlB{background:var(--cF)!important;box-shadow:var(--cE)}
+html.cam:root[data-g] .xlB i:first-child{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -6px 8px -6px rgba(255,255,255,.4)}
+html.cam:root[data-g] .gear.on{background:var(--cS),var(--cB)!important;color:#fff;box-shadow:var(--cR),0 8px 16px -8px color-mix(in srgb,var(--cB) 80%,transparent)}
+/* seçili olan: renkli cam */
+html.cam:root[data-g] :is(.chip.on,.dQ button.on,.roleBtn.on,.tgS button.on,.txAct .aB button.on){background:var(--cS),#23201c!important;color:#fff;border-color:transparent;box-shadow:var(--cR),0 7px 14px -8px rgba(0,0,0,.6)}
+html.cam:root:is([data-theme=dark],[data-theme=gece],[data-theme=teal],[data-theme=orange],[data-theme=bordo],[data-theme=zumrut],[data-theme=lavanta]) :is(.chip.on,.dQ button.on,.roleBtn.on,.tgS button.on,.txAct .aB button.on){background:var(--cS),var(--cB)!important}
+@media (prefers-color-scheme:dark){html.cam:root:not([data-theme]) :is(.chip.on,.dQ button.on,.roleBtn.on,.tgS button.on,.txAct .aB button.on){background:var(--cS),var(--cB)!important}}
+html.cam:root[data-g] :is(.admGrid .chip.on,.favs button.on,.catGrid button.on,.rxE.on,.icGrid button.on,.emGrid button.on,.payGrid button.on){background:var(--cF),color-mix(in srgb,var(--acc) 26%,transparent)!important;color:var(--accT);box-shadow:var(--cE),inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 62%,transparent)}
+html.cam:root[data-g] :is(.catGrid,.payGrid) button.on{color:var(--ink)!important}
+html.cam:root[data-g] .catGrid button{border-radius:20px}
+html.cam:root[data-g] .catGrid button:not(.on){background:transparent!important;box-shadow:none}
+html.cam:root[data-g] .calc .eq{background:var(--cF),color-mix(in srgb,var(--ink) 16%,transparent)!important}
+/* sekmeler: oyuk cam yuva içinde kabarık cam */
+html.cam:root[data-g] .seg:not(#modeSeg){background:var(--cW);border:0;box-shadow:var(--cWe);border-radius:99px;padding:5px}
+html.cam:root[data-g] .seg:not(#modeSeg) button{border-radius:99px}
+html.cam:root[data-g] .seg:not(#modeSeg) button:not(.on){background:transparent;box-shadow:none}
+html.cam:root[data-g] .seg:not([data-sg]):not(#modeSeg) button.on{background:var(--cF);box-shadow:var(--cE)}
+html.cam:root[data-g] .seg[data-sg]:not(#modeSeg) button.on{background:var(--cS),color-mix(in srgb,var(--t) var(--cD,92%),#000);color:#fff;box-shadow:var(--cR),0 8px 16px -8px color-mix(in srgb,var(--t) 80%,transparent)}
+/* alt menü: arkası görünen buzlu cam */
+html.cam:root[data-g] #nav{background:var(--cN);border-color:transparent;-webkit-backdrop-filter:blur(22px) saturate(190%);backdrop-filter:blur(22px) saturate(190%);box-shadow:var(--cNe)}
+html.cam:root[data-g] #nav button{color:color-mix(in srgb,var(--ink) 82%,transparent)}
+html.cam:root[data-g] #nav button.on{color:var(--accT);background:var(--cF),color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:var(--cE);font-weight:650}
+html.cam:root[data-g] #nav .nIc i{background:color-mix(in srgb,var(--cB) 88%,#000);color:#fff}
+html.cam:root:is([data-theme=dark],[data-theme=gece]) #nav button.on{color:#fff}
+@media (prefers-color-scheme:dark){html.cam:root:not([data-theme]) #nav button.on{color:#fff}}
+:root:is([data-theme=teal],[data-theme=orange]){--cD:80%}:root[data-theme=gece]{--cD:85%}
+html.cam:root[data-g] .payGrid button.on :is(small,span){color:color-mix(in srgb,var(--ink) 88%,transparent)}
+html.cam:root:is([data-theme=dark],[data-theme=gece]) #kindSeg button.on{color:#fff}
+@media (prefers-color-scheme:dark){html.cam:root:not([data-theme]) #kindSeg button.on{color:#fff}}
+/* koyu düğmeler temanın kendi koyu renginde */
+html.cam:root:is([data-theme=zumrut],[data-theme=bordo],[data-theme=lavanta],[data-theme=teal]) :is(.payBtn:not(.alt),.swAct){--cT:var(--card)}
+html.cam:root[data-theme=orange] :is(.payBtn:not(.alt),.swAct){--cT:#7d3307}
+/* sepete bak */
+html.cam:root[data-g] .sepUc{background:var(--cS),color-mix(in srgb,var(--cB) 95%,transparent);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:var(--cR),0 12px 22px -9px color-mix(in srgb,var(--cB) 75%,transparent)}
+html.cam .txAct .aB{padding:2px 3px 6px}
+/* basınca cam hafifçe içeri çöker */
+html.cam :is(.go,.payBtn,.chip,.addB,.gear,.fab,.x,.xlB,.calc button,.dQ button,.catGrid button,.favs button,.edB,.mv,.tgB){transition:transform .18s cubic-bezier(.3,1.4,.5,1),filter .18s}
+html.cam :is(.go,.payBtn,.chip,.addB,.gear,.fab,.x,.calc button,.dQ button,.catGrid button,.favs button,.edB,.mv,.tgB):active{transform:scale(.955);filter:brightness(1.06)}
+html.cam .xlB:active{transform:scale(.985)}
+/* şeffaflığı azalt ayarı açıksa düz zemin */
+@media (prefers-reduced-transparency:reduce){html.cam:root[data-g] #nav{background:var(--panel);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-reduced-motion:reduce){html.cam :is(button,.go):active{transform:none!important}}
+@media(min-width:1024px){html.cam:root[data-g] #nav{box-shadow:none;background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+html.cam:root[data-g] #nav button{color:rgba(255,255,255,.78)}
+html.cam:root[data-g] #nav button.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1) 55%,rgba(255,255,255,.16));box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 0 0 1px rgba(255,255,255,.12)}
+html.cam:root[data-g] #nav .nIc i{background:#fff;color:#16140f}
+html.cam:root[data-g] .fab{border-radius:99px!important}}
+/* özel vurgu rengi açık seçilirse beyaz yazı okunsun diye cam koyulaşır */
+@supports (color:oklch(from red l c h)){html.cam{--cB:oklch(from var(--accB,var(--acc)) min(l,.56) c h)}
+html.cam:root[data-g] .seg[data-sg]:not(#modeSeg) button.on{background:var(--cS),oklch(from var(--t) min(l,.53) c h)}}
+html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4px 8px -4px rgba(0,0,0,.45)}
+@supports (color:oklch(from red l c h)){@media (max-width:1023px){html.cam:root:not([data-theme=dark],[data-theme=gece]) #nav button.on{color:oklch(from var(--accT) min(l,.52) c h)}
+@media (prefers-color-scheme:dark){html.cam:root[data-g]:not([data-theme]) #nav button.on{color:#fff}}}}
+.plastic .top small{opacity:.92}.plastic .lbl{opacity:.92}
 </style>
 </head>
 <body class="v-ozet">
