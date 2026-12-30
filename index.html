@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-g="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -33,7 +33,7 @@
 --bg:#f4f2ef;--panel:#ffffff;--ink:#16140f;--mute:#6f6860;--line:#e8e4de;--soft:#f2efeb;
 --acc:#c8371e;--acc2:#fbe9e5;--good:#1f7a4d;--out:#d23a2a;--warn:#b86e00;--card:#16140f;--blue:#3b5bdb;
 --sh:0 1px 2px rgba(20,16,12,.04),0 6px 24px rgba(20,16,12,.06)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=teal]):not([data-theme=orange]){--out:#ff6b5d;--bg:#121110;--panel:#1c1a18;--ink:#f2eee9;--mute:#a29a91;--line:#2e2a26;--soft:#26231f;--acc2:#3a1c16;--good:#5cc08b;--warn:#f0a93b;--card:#221e1b}}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--out:#ff6b5d;--bg:#121110;--panel:#1c1a18;--ink:#f2eee9;--mute:#a29a91;--line:#2e2a26;--soft:#26231f;--acc2:#3a1c16;--good:#5cc08b;--warn:#f0a93b;--card:#221e1b}}
 :root[data-theme=dark]{color-scheme:dark;--out:#ff6b5d;--bg:#121110;--panel:#1c1a18;--ink:#f2eee9;--mute:#a29a91;--line:#2e2a26;--soft:#26231f;--acc2:#3a1c16;--good:#5cc08b;--warn:#f0a93b;--card:#221e1b}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=teal]{color-scheme:light;--out:#d64535;--bg:#ecf6f6;--panel:#ffffff;--ink:#0a2e35;--mute:#557479;--line:#d3e8e9;--soft:#e2f2f2;--acc:#0e9f9b;--acc2:#d4f2ef;--good:#12805c;--warn:#b26a00;--card:#0b4f5a;--sh:0 1px 2px rgba(8,60,70,.05),0 8px 28px rgba(8,80,90,.09)}
@@ -595,6 +595,7 @@ label.f{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14
 .updBar[hidden]{display:none}
 .updBar b{background:rgba(255,255,255,.22);border-radius:8px;padding:5px 10px;font-weight:700}
 .verRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;font-size:14px;color:var(--mute)}
+.newL .nH{list-style:none;margin:10px 0 -2px -20px;font-weight:700;font-size:16px}.newL .nH:first-child{margin-top:0}
 .newL{margin:4px 0 16px;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.45}
 #gUpd .go{max-width:320px;margin:8px auto 0;background:#fff;color:var(--card)}
 
@@ -607,6 +608,223 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
 .greetRow b{font-weight:700}.greetRow>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .greetRow small{flex:none;color:var(--mute);font-size:13.5px;font-weight:500}
 @media(max-width:520px){.greetRow{display:flex}}
+#catMore{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--ink);font-weight:600;font-size:15px}
+.mny{white-space:nowrap}.mny i{font-style:normal}
+
+/* ========== Görünüm 2 (1.0.12, "Derin"): öncekinin üzerine biner; html[data-g] ile etkin ========== */
+html[data-g]{--sh:0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent),0 1px 2px rgba(20,16,12,.03);--hair:color-mix(in srgb,var(--ink) 8%,transparent)}
+html[data-g] *{font-variant-numeric:proportional-nums!important}
+html[data-g] .krs{font-size:.62em;font-weight:600;opacity:.72;letter-spacing:0}html[data-g] .fcast .mny{display:inline}html[data-g] .big .krs{margin-left:.04em}html[data-g] .amt .krs,html[data-g] .accMini .krs,html[data-g] .tile .krs,html[data-g] .wkSum .krs{font-size:.78em}html[data-g] .tls{font-weight:500;font-size:.82em;opacity:.8}
+/* üst kısım: tek satır marka, hafif çubuk */
+html[data-g] .brand{padding:12px 16px 4px}html[data-g] .bIn{justify-content:flex-start;padding:0 2px;border:0;background:none;box-shadow:none;border-radius:0;gap:12px;overflow:visible}html[data-g] .bIn::before,html[data-g] .bIn::after{display:none}
+html[data-g] .bIc{width:46px;height:46px;border-radius:14px;box-shadow:0 0 0 1px var(--hair)}html[data-g] .brand h1{font-size:21px;font-weight:700;letter-spacing:-.025em}html[data-g] .brand small{margin-top:2px}
+html[data-g] .bar{box-shadow:none;padding:8px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html[data-g] .bar .wrap{gap:8px}html[data-g] .bar .av{width:44px;height:44px}
+html[data-g] .mon,html[data-g] .net{border-color:transparent;box-shadow:var(--sh)}html[data-g] .net{height:44px}html[data-g] .mon{height:44px;padding:2px 3px}html[data-g] .mon svg{opacity:.6}
+@media(max-width:520px){html[data-g] .net{width:44px;margin-left:-20px;align-self:flex-end;width:17px;height:17px;background:var(--bg);box-shadow:none;z-index:1}html[data-g] .net i{width:11px;height:11px;box-shadow:none!important}html[data-g] .mon{flex:1;justify-content:space-between}html[data-g] .mon button{width:42px;height:40px}html[data-g] .gear{width:44px;height:44px;padding:0;justify-content:center}html[data-g] .gear span{display:none}}
+html[data-g] .gear{height:44px}
+html[data-g] .greetRow{margin-top:12px}
+html[data-g] .sh{margin:32px 2px 12px}html[data-g] .sh h2{font-size:20px;letter-spacing:-.022em}html[data-g] .link{color:var(--mute);font-weight:500;font-size:15px}
+html[data-g] .card{border-radius:22px}
+/* büyük kart */
+html[data-g] .bal{border-radius:28px;padding:24px 22px 8px;margin:12px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 36px -18px color-mix(in srgb,var(--card) 70%,transparent)}
+html[data-g] .bal small{font-size:15px;color:rgba(255,255,255,.72)}html[data-g] .big{font-size:50px;font-weight:700;letter-spacing:-.045em;line-height:1.1;margin:4px 0 0}html[data-g] .big .krs{font-size:.5em;letter-spacing:-.02em}html[data-g] .big .tls{font-size:.56em}
+html[data-g] .meter{position:relative;height:6px;margin:20px 0 10px;overflow:visible;background:rgba(255,255,255,.16)}html[data-g] .meter::after{content:"";position:absolute;left:var(--pace,-10%);top:-4px;width:2px;height:14px;margin-left:-1px;border-radius:2px;background:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 80%,#000)}html[data-g] .meter[style*="-10%"]::after{display:none}
+html[data-g] .mline{font-size:14px;color:rgba(255,255,255,.78)}
+html[data-g] .fcast{background:none!important;border:0;border-top:1px solid rgba(255,255,255,.13);border-radius:0;padding:14px 0 14px;margin-top:16px;width:100%}html[data-g] .fcast b{font-size:18px;letter-spacing:-.02em}html[data-g] .fcast em{font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}
+/* yaklaşan ödemeler: ad kesilmez, durum alt satırda */
+html[data-g] #upcoming .row,html[data-g] #billList .row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:13px;row-gap:5px;padding:14px 0;align-items:center}
+html[data-g] #upcoming .row>.ci,html[data-g] #billList .row>.ci{grid-row:1/3}html[data-g] #upcoming .row>:nth-child(2),html[data-g] #billList .row>:nth-child(2){grid-column:2;grid-row:1}
+html[data-g] #upcoming .row>.pill,html[data-g] #billList .row>.pill{grid-column:2;grid-row:2;justify-self:start}html[data-g] #upcoming .row>.payBtn,html[data-g] #billList .row>.payBtn{grid-column:3;grid-row:1/3}
+html[data-g] #upcoming .row.abnR{display:flex}html[data-g] #upcoming .row .mid b{white-space:normal}
+html[data-g] .pill{font-weight:600;font-size:13px;padding:3px 9px}html[data-g] .pill.late{background:color-mix(in srgb,var(--out) 12%,transparent);color:var(--out)}
+html[data-g] .payBtn{border-radius:99px;padding:8px 18px;min-height:42px;font-size:15px}
+/* satırlar */
+html[data-g] .ci{width:44px;height:44px;border-radius:14px}html[data-g] .swW,html[data-g] .row,html[data-g] .tapRow{border-color:var(--hair)}html[data-g] .tapRow{padding:14px 0;gap:13px}
+html[data-g] .mid b{letter-spacing:-.01em}html[data-g] .amt{font-size:16.5px;font-weight:600;letter-spacing:-.02em}html[data-g] .amt small{font-size:13px;letter-spacing:0;margin-top:1px}
+/* grafikler */
+html[data-g] .donut circle{stroke-width:7}html[data-g] .donut{max-width:210px}html[data-g] .card.pad{padding:20px 18px}
+html[data-g] .bars .b{margin:15px 0}html[data-g] .bars .lab{font-size:15.5px}html[data-g] .bars .lab span:last-child{font-size:14.5px;color:var(--ink)}html[data-g] .bars .lab span:first-child i{border-radius:50%}html[data-g] .track{height:5px;margin-top:8px;background:var(--hair)}
+html[data-g] .bars.few .b:nth-child(n+6){display:none}
+html[data-g] .trend .pair{gap:3px}html[data-g] .trend .pair i{max-width:13px;border-radius:5px}html[data-g] .trend .c:not(.cur) .pair{opacity:.38}
+html[data-g] .wkSum>div{background:none!important;padding:0!important}html[data-g] .wkSum{border-block:1px solid var(--hair);padding:12px 0;margin:12px 0}
+html[data-g] .bkRem{border:0;box-shadow:var(--sh);border-radius:20px}
+/* menü */
+html[data-g] .fab{width:58px;height:58px;border-radius:50%;box-shadow:0 10px 22px -6px color-mix(in srgb,var(--acc) 65%,transparent)}html[data-g] .fab svg{stroke-width:2.2}
+html[data-g] nav button{font-size:12px}html[data-g] nav button svg{stroke-width:1.75}
+
+/* geçen aya göre: üç sütunun altında tek satır */
+html[data-g] .trio:has(#hCmp:not(:empty)){padding-bottom:52px;position:relative}html[data-g] #hCmp{position:absolute;left:16px;right:16px;bottom:0;height:38px;border-top:1px solid var(--hair);margin:0;font-size:14px;white-space:nowrap}html[data-g] #hCmp:empty{display:none}html[data-g] #hCmp::before{content:"Gider";color:var(--mute)}
+
+/* ---------- özet kartı: tek büyük koyu panel, gerçek kart görünümü ---------- */
+html[data-g] .bal{margin-bottom:0;border-radius:30px 30px 0 0;padding-bottom:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 250' fill='none' stroke='white' stroke-opacity='.10'%3E%3Cpath d='M120 -20C210 60 260 90 430 60M150 -30C230 40 280 66 430 34M90 -10C190 84 250 116 430 88M60 0C170 108 240 142 430 116M30 10C150 132 230 168 430 144'/%3E%3C/svg%3E") top right/100% auto no-repeat,radial-gradient(130% 90% at 100% 0%,color-mix(in srgb,var(--acc) 62%,var(--card)) 0%,transparent 62%),var(--card)}
+html[data-g] .bal::after{display:none}html[data-g] .fcast{margin-bottom:0}
+html[data-g] .trio{gap:0;background:var(--card);background:color-mix(in srgb,var(--card) 86%,#000);border-radius:0 0 30px 30px;padding:18px 6px 18px;color:#fff;box-shadow:0 22px 40px -22px color-mix(in srgb,var(--card) 80%,transparent)}html[data-g] .trio .tile{background:none;border:0;box-shadow:none;padding:0 6px 0 16px}html[data-g] .trio .tile+.tile{border-left:1px solid rgba(255,255,255,.13)}
+html[data-g] .trio small{color:rgba(255,255,255,.72)}html[data-g] .trio .tile b{color:#fff!important;font-size:17.5px;font-weight:650;letter-spacing:-.03em}html[data-g] .trio .tile:first-child small i{background:#5fd397!important}html[data-g] .trio .tile:nth-child(2) small i{background:#ff8069!important}html[data-g] .trio .tile:nth-child(3) small i{background:#fff!important}
+html[data-g] #hCmp{left:22px;right:22px;border-color:rgba(255,255,255,.13);color:#fff!important}html[data-g] #hCmp::before{color:rgba(255,255,255,.72)}
+html[data-g] .accMini{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:16px;min-height:124px;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 24px -16px rgba(0,0,0,.5)}html[data-g] .accMini small{color:rgba(255,255,255,.85);font-size:14px}html[data-g] .accMini b{font-size:21px;font-weight:700;letter-spacing:-.03em;margin-top:auto}html[data-g] .accMini .track{background:rgba(255,255,255,.25)}html[data-g] .accMini .track i{background:#fff!important}
+html[data-g] .accMini::after{content:"";position:absolute;right:16px;top:17px;width:26px;height:19px;border-radius:5px;background:linear-gradient(135deg,#f3dc9a,#c9a04a 50%,#f0d58a)}
+html[data-g] .ci{border-radius:50%}html[data-g] .ci.abnLogo{border-radius:14px}
+html[data-g] nav{background:color-mix(in srgb,var(--card) 92%,transparent);border-color:rgba(255,255,255,.09);border-radius:30px;box-shadow:0 18px 34px -12px rgba(0,0,0,.45)}html[data-g] nav button{color:rgba(255,255,255,.72)}html[data-g] nav button.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border-radius:22px;font-weight:600}html[data-g] #nav .nIc i{background:#fff;color:#16140f}
+html[data-g] .accMini[data-sk$="mor"]{background:radial-gradient(120% 90% at 100% 0%,rgba(214,150,255,.55) 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(40,0,90,.9) 0%,transparent 60%),linear-gradient(135deg,#7b2fd6 0%,#4b14a0 45%,#2a0868 100%)}
+html[data-g] .accMini[data-sk$="siyah"]{background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.14) 0%,transparent 50%),linear-gradient(135deg,#2c2a28 0%,#121110 60%,#1e1c1a 100%)}
+html[data-g] .accMini[data-sk$="lacivert"]{background:radial-gradient(120% 90% at 100% 0%,rgba(120,170,255,.4) 0%,transparent 55%),linear-gradient(135deg,#1d3f8f 0%,#10245a 55%,#0a1638 100%)}
+html[data-g] .accMini[data-sk$="turkuaz"]{background:radial-gradient(120% 90% at 100% 0%,rgba(150,255,240,.45) 0%,transparent 55%),linear-gradient(135deg,#14b3a8 0%,#0b7d80 50%,#08434f 100%)}
+html[data-g] .accMini[data-sk$="altin"]{background:radial-gradient(120% 90% at 100% 0%,rgba(255,245,200,.6) 0%,transparent 55%),linear-gradient(135deg,#c9a24a 0%,#9a7424 50%,#5e4510 100%)}
+html[data-g] .accMini[data-sk$="bordo"]{background:radial-gradient(120% 90% at 100% 0%,rgba(255,150,170,.45) 0%,transparent 55%),linear-gradient(135deg,#9e1b3c 0%,#6a0f27 55%,#3c0715 100%)}
+html[data-g] .accMini[data-sk$="yesil"]{background:radial-gradient(120% 90% at 100% 0%,rgba(140,255,200,.45) 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,rgba(0,40,25,.85) 0%,transparent 60%),linear-gradient(135deg,#1fa46b 0%,#0f6e47 48%,#063d28 100%)}
+html[data-g] .trio .tile{border-radius:0}
+html[data-g]:is([data-theme=teal],[data-theme=orange]) .bar{background:transparent;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html[data-g][data-theme=orange] .meter.warn i{background:#fff}
+/* ---------- simgeler: kategori renginde dolgun kutu, beyaz çizgi ---------- */
+.gi{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px;flex:none}
+.ci.em{background:var(--soft);background:color-mix(in srgb,var(--c,var(--mute)) 16%,transparent)}
+html[data-g] .ci,html[data-g] .ci.abnLogo{border-radius:14px}
+html[data-g] .ci.gl{color:#fff;background:var(--c);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 84%,#fff) 0%,var(--c) 48%,color-mix(in srgb,var(--c) 74%,#000) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.06)}
+.ci.gl svg{width:21px;height:21px;stroke-width:1.85}.swAct b .gi{width:19px;height:19px;display:block}
+.fcast small .gi{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+html[data-g] .catGrid button{border:1px solid var(--hair);border-radius:18px;padding:12px 3px 10px}html[data-g] .catGrid button .ci{width:40px;height:40px;border-radius:13px}html[data-g] .catGrid button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--panel)}
+#admTabs i .gi{width:22px;height:22px;display:block;margin:auto}#admTabs i{font-style:normal}.tnIc .gi,.gIc .gi{width:22px;height:22px;display:block;margin:auto}
+#kEm .gi,#gEm .gi,#bEms .gi{width:21px;height:21px;vertical-align:-5px}
+/* ---------- kategoriler ---------- */
+html[data-g] .donutWrap{display:block}.dnRow{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--hair)}
+html[data-g] .donut{max-width:220px;margin:0}html[data-g] .donut circle{stroke-width:8}
+.catStat{display:grid;gap:12px;min-width:0}.catStat div{min-width:0}.catStat small{display:block;font-size:13px;color:var(--mute)}.catStat b{display:block;font-size:16px;font-weight:650;letter-spacing:-.015em;line-height:1.3;overflow-wrap:anywhere}.catStat em{font-style:normal;font-size:13px;color:var(--mute)}
+html[data-g] .bars .catR{display:grid;grid-template-columns:42px minmax(0,1fr);gap:13px;align-items:center;width:100%;margin:0;padding:12px 0;border:0;border-bottom:1px solid var(--hair);background:none;color:inherit;font:inherit;text-align:start}
+html[data-g] .catR .ci{width:42px;height:42px}.catR .cx,.catR .track,.catR .cx>small{display:block}
+html[data-g] .bars .catR .lab span:first-child{font-weight:600;font-size:15.5px;display:block}html[data-g] .bars .catR .lab span:last-child{font-size:15.5px;font-weight:600}
+html[data-g] .catR .track{margin:7px 0 6px;height:4px}.catR .cx>small{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:8px}.catR .bad{color:var(--out);font-weight:600}.catR .cx>small.fcw{color:var(--warn);margin-top:3px}
+html[data-g] #catMore{margin:8px 0 -8px}html[data-g] .bars.few .catR:nth-child(5),html[data-g] .bars .catR:last-child{border-bottom:0}
+/* ---------- grafikler ---------- */
+html[data-g] .trend{position:relative;height:auto;align-items:stretch;padding-right:36px;gap:0;margin-top:4px}
+html[data-g] .trend .c{border:0;background:none;padding:8px 0 6px;border-radius:14px;color:inherit;font:inherit;justify-content:flex-start;height:auto;gap:8px;position:relative}
+html[data-g] .trend .pair{display:flex;height:136px;gap:3px;border:0}html[data-g] .trend .pair i{width:34%;max-width:12px;border-radius:4px 4px 0 0;min-height:2px}
+.pair .g,.bx .g{background:var(--good);background:linear-gradient(180deg,var(--good),color-mix(in srgb,var(--good) 72%,var(--panel)))}.pair .r,.bx .r{background:var(--out);background:linear-gradient(180deg,var(--out),color-mix(in srgb,var(--out) 72%,var(--panel)))}
+html[data-g] .trend .c:not(.cur) .pair{opacity:1}html[data-g] #trend .c:not(.cur) .pair{opacity:.5}html[data-g] #trend .c.cur{background:color-mix(in srgb,var(--ink) 5%,transparent)}html[data-g] .trend small{font-size:13px}
+.trend .ax{position:absolute;left:0;right:0;top:8px;height:136px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}.trend .ax i{height:0;border-top:1px solid var(--hair,var(--line));font-style:normal;font-size:12px;line-height:1;color:var(--mute);text-align:right}.trend .ax i::first-line{line-height:1}
+html[data-g] .trend.y12{padding-right:34px}html[data-g] .trend.y12 .pair{height:116px;gap:1px}html[data-g] .trend.y12 .ax{height:116px}html[data-g] .trend.y12 small{font-size:10.5px;letter-spacing:-.03em}
+.trT{display:block;font-size:16px;font-weight:650;letter-spacing:-.015em}#trInfo small i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+html[data-g] .wkSum b{font-size:clamp(14px,4.2vw,17px);font-weight:650;letter-spacing:-.02em}html[data-g] .wkSum small{font-size:13px}
+html[data-g] .wkNav button{border-radius:50%}html[data-g] .wkCmp{font-weight:500;font-size:13.5px}
+html[data-g] .wkBars{height:auto;gap:0;border:0;margin:4px 0 16px}html[data-g] .wkBars button{height:auto;padding:8px 0;border-radius:14px;gap:7px}html[data-g] .wkBars .td{background:color-mix(in srgb,var(--ink) 5%,transparent)}
+html[data-g] .wkBars .bx{height:104px;border-bottom:1px solid var(--hair)}html[data-g] .wkBars .bx i{max-width:14px;border-radius:4px 4px 0 0}html[data-g] .wkBars .bx .z{width:4px;height:4px!important;border-radius:50%;background:color-mix(in srgb,var(--ink) 22%,transparent);margin-bottom:5px}html[data-g] .wkBars em{font-size:11.5px;font-weight:600;color:var(--ink)}
+html[data-g] .wkC{grid-template-columns:38px minmax(0,1fr) auto;gap:12px;padding:9px 0}html[data-g] .wkC .ci{width:38px;height:38px;border-radius:12px}html[data-g] .wkC .tr{height:4px;margin-top:7px;background:var(--hair)}
+.split{display:flex;gap:3px;height:10px;margin:2px 0 8px}.split i{border-radius:3px;min-width:4px}.split i:first-child{border-radius:6px 3px 3px 6px}.split i:last-child{border-radius:3px 6px 6px 3px}.split i:only-child{border-radius:6px}
+.whoR{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--hair)}.split+.whoR{border-top:0}.whoR:last-child{padding-bottom:0}
+html[data-g] .faBar{grid-template-columns:54px minmax(0,1fr) auto;padding:8px 0;font-size:14px}.faBar em{display:block;height:8px;border-radius:5px;background:var(--hair,var(--soft));overflow:hidden}html[data-g] .faBar i{height:100%;border-radius:5px;background:color-mix(in srgb,var(--acc) 55%,var(--panel))}html[data-g] .faBar.cur i{background:var(--acc)}
+/* ---------- tablolar ---------- */
+html[data-g] .faT{font-size:14.5px;border-collapse:separate;border-spacing:0}
+html[data-g] .faT th{font-weight:500;font-size:13px;padding:0 0 9px 8px}html[data-g] .faT td{padding:12px 0 12px 8px;border-top:1px solid var(--hair)}html[data-g] .faT th:first-child,html[data-g] .faT td:first-child{padding-left:0}
+html[data-g] .faT tr.tot td{font-weight:700;border-top:1px solid color-mix(in srgb,var(--ink) 28%,transparent)}html[data-g] .faT tr.nil td{color:var(--mute);font-weight:400;font-size:13.5px;text-align:start;white-space:normal}
+html[data-g] .wkT{font-size:clamp(13px,3.7vw,14.5px)}html[data-g] .wkT tr.tdy td{background:none;padding-left:8px;padding-right:2px}html[data-g] .wkT tr.tdy td:first-child{padding-left:0}html[data-g] .faT .shr i{height:4px}
+/* ---------- döküm kutuları (tahmin, ekstre) ---------- */
+html[data-g] .stmt{padding:6px 16px}html[data-g] .stmt .r{padding:12px 0;border-top:1px solid var(--hair)!important;margin:0!important;font-size:15px}html[data-g] .stmt .r:first-child,html[data-g] .stmt .hd+.r{border-top:0!important}html[data-g] .stmt .hd{padding:12px 0 6px;margin:0}html[data-g] .stmt .r b{font-weight:600}html[data-g] .stmt .tot b{font-weight:750;font-size:17px}
+/* ---------- kayda dokununca: Emoji / Detaylar ---------- */
+.txAct{padding:0 0 14px;animation:actIn .2s cubic-bezier(.2,.8,.2,1)}.txAct.still{animation:none}@keyframes actIn{from{opacity:0;transform:translateY(-8px)}}
+.txAct .aB{display:grid;grid-template-columns:1fr 1fr;gap:8px}.txAct .aB button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;font-weight:600}.txAct .aB button.on{background:var(--ink);color:var(--bg)}.txAct .aB button:active{transform:scale(.98)}
+.txAct .rxRow{margin-top:10px}.rxWho{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.swW:has(.txAct) .swAct{display:none}
+/* ---------- Detaylar paneli ---------- */
+.dtTop{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 6px}.dtTop .ci{width:64px!important;height:64px!important;border-radius:20px!important;margin-bottom:12px}.dtTop .ci svg{width:30px!important;height:30px!important}.dtTop small{color:var(--mute);font-size:14px}.dtA{font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.04em;white-space:nowrap;max-width:100%}.dtA.in{color:var(--good)}.dtA.out{color:var(--out)}.dtTop strong{font-size:17px;font-weight:600;margin-top:4px;overflow-wrap:anywhere}
+.faHd.dtH{margin:20px 2px 8px}.dtBox{background:var(--soft);border-radius:18px;padding:2px 16px}
+.dtR{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--hair,var(--line));font-size:15px}.dtR:first-child{border-top:0}.dtR>span:first-child{color:var(--mute);flex:none;max-width:45%}.dtR b{font-weight:600;text-align:end;overflow-wrap:anywhere;min-width:0}.dtR b small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px}
+.dtR:has(.dtP){align-items:center}.dtP{display:flex;flex-direction:row-reverse;align-items:center;gap:10px}.dtM{padding:0 0 13px}.dtM .track{display:block;margin:0!important}.dtM small{display:block;margin-top:7px;font-size:13px;color:var(--mute)}
+html[data-g] #dtBody .note{text-align:center;margin:16px 0 4px}
+html[data-g] .card:not(.pad)>.faHd{padding-top:16px}html[data-g] .card:not(.pad)>.faScroll:first-child th{padding-top:16px}
+/* ---------- kayıt ekleme paneli (+) ---------- */
+#txForm{padding-bottom:0}html[data-g] #txForm .favHd{font-size:15px;font-weight:650;color:var(--ink);letter-spacing:-.01em;margin:22px 2px 10px}
+html[data-g] #kindSeg{border-radius:99px;margin:0;padding:4px}html[data-g] #kindSeg button{border-radius:99px;min-height:44px}#kindSeg button.on[data-k=out]{color:var(--out)}#kindSeg button.on[data-k=in]{color:var(--good)}
+#amtBox{border:0;margin:0;padding:22px 0 4px;text-align:center;cursor:text}.amtL{display:flex;align-items:baseline;justify-content:center;gap:6px;color:var(--out);max-width:100%}#txForm[data-k=in] .amtL{color:var(--good)}#txForm[data-k=""] .amtL{color:var(--ink)}
+#fAmt{font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-.045em;text-align:center;padding:0;color:inherit;min-width:0;caret-color:var(--acc);opacity:1}#fAmt::placeholder{color:color-mix(in srgb,var(--ink) 22%,transparent)}.amtL span{font-size:30px;font-weight:600;opacity:.8}#fAmt:placeholder-shown+span{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+#amtN{display:block;min-height:20px;margin-top:6px;font-size:14px;color:var(--mute)}#amtN.bad{color:var(--out);font-weight:600}
+html[data-g] #favs button{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;padding:8px 14px 8px 8px;border:0;background:var(--soft);border-radius:16px;max-width:190px}#favs .ci{grid-row:1/3;width:36px!important;height:36px!important;border-radius:11px!important}#favs .ci svg{width:18px;height:18px}html[data-g] .favs button.on{box-shadow:inset 0 0 0 1.5px var(--ink)}#favs button span{align-self:end}#favs button small{align-self:start}
+html[data-g] #fCats{gap:6px 4px}html[data-g] #fCats button{border:0;background:none;box-shadow:none;border-radius:16px;padding:9px 2px 8px;min-height:86px;font-size:12.5px;color:var(--ink);gap:7px;justify-content:flex-start}html[data-g] #fCats button .ci{width:46px;height:46px;border-radius:15px;transition:transform .15s}#fCats button .ci svg{width:22px;height:22px}html[data-g] #fCats button.on{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:650}
+html[data-g] .payGrid{gap:8px}html[data-g] .payGrid button{display:flex;align-items:center;gap:11px;border:0;background:var(--soft);border-radius:18px;padding:12px;min-height:66px;min-width:0;color:var(--ink)}html[data-g] .payGrid button.on{box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--panel)}
+.payGrid button>span{min-width:0;flex:1}.payGrid button b,.payGrid button small{white-space:normal;overflow-wrap:anywhere;display:block}.payGrid button small{margin-top:2px;letter-spacing:-.01em}.pgC{flex:none;width:38px;height:26px;border-radius:7px;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}.pgC::after{content:"";position:absolute;left:5px;top:8px;width:8px;height:6px;border-radius:2px;background:#e5c478}
+.fmBox{background:var(--soft);border-radius:20px;padding:0 14px}.fmR{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;border:0;border-top:1px solid var(--hair,var(--line));background:none;color:var(--ink);font:inherit;font-size:16px;text-align:start;padding:0}.fmBox>.fmR:first-child{border-top:0}.fmR>i{flex:none;width:22px;color:var(--mute);display:grid;place-items:center;font-style:normal}.fmR>span{flex:1;min-width:0}.fmR>span small{display:block;font-size:13px;color:var(--mute);margin-top:1px}.fmR em{font-style:normal;font-weight:600;font-size:15px;color:var(--acc)}
+.fmR input:not(.swt),.fmR select{border:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:52px;min-width:0;padding:0;outline-offset:-2px}#fNote{flex:1;width:100%}#fNote:focus{outline:none}#fDate{margin-left:auto;text-align:end;max-width:150px;flex:0 1 auto}.fmR select{max-width:130px;text-align:end;font-weight:600}
+.dQ{display:flex;gap:6px}.dQ button{border:0;border-radius:99px;min-height:36px;padding:0 13px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500}.dQ button.on{background:var(--ink);color:var(--bg)}
+.fmBox .qty{background:none;padding:0 0 14px;margin:0}.fmBox .qty label.f{margin-top:0}.fmBox .qty .inp{background:var(--panel)}#instNote{margin:0 0 14px 34px}
+.swt{-webkit-appearance:none;appearance:none;flex:none;width:50px;height:30px;border-radius:99px;background:color-mix(in srgb,var(--ink) 20%,transparent);position:relative;transition:background .2s;margin:0;cursor:pointer}.swt::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s cubic-bezier(.2,.8,.2,1)}.swt:checked{background:var(--good)}.swt:checked::after{transform:translateX(20px)}
+.fmSave{position:sticky;bottom:0;z-index:2;margin:14px -18px 0;padding:12px 18px calc(env(safe-area-inset-bottom) + 14px);background:var(--panel);background:color-mix(in srgb,var(--panel) 92%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--hair,var(--line));max-width:none!important}.fmSave .go{margin:0;border-radius:18px;min-height:54px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#txForm[data-k=in] .fmSave .go{background:var(--good)}:root[data-theme=dark] #txForm[data-k=in] .fmSave .go{color:#08150e}
+#txForm.info .fmSave,#txForm.info .dQ,#txForm.info #qtyT{display:none}#txForm.info{padding-bottom:24px}
+@media(max-width:350px){.fmR>i{display:none}.dQ button{padding:0 10px}}
+.xlB{display:flex;align-items:center;gap:13px;width:100%;margin-top:16px;padding:12px 16px 12px 12px;min-height:62px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:start}.xlB[hidden]{display:none}.xlB span{flex:1;min-width:0}.xlB small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:1px}.xlB i{display:grid;place-items:center;font-style:normal;flex:none;color:var(--mute)}.xlB i:first-child{width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(150deg,#2f9e67,#1f7a4d 48%,#145636);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}.pdfB i:first-child{background:linear-gradient(150deg,#d9604f,#b5321f 48%,#7f1f12)!important}.trB i:first-child{background:linear-gradient(150deg,#5b7bea,#3b5bdb 48%,#27409e)!important}.xlB+.xlB{margin-top:10px}.xlB.top{margin:12px 0 0;background:var(--panel);box-shadow:var(--sh)}.xlB.busy{opacity:.6}.xlB:active{transform:scale(.985)}.xlB:disabled{opacity:.6}
+/* ========== Sürüm 1.1 ========== */
+:root[data-theme=gece]{color-scheme:dark;--out:#ff7a6c;--bg:#0c1322;--panel:#151e33;--ink:#eaf0fb;--mute:#98a6c0;--line:#25314c;--soft:#1c2640;--acc:#4f82f5;--acc2:#1c2c55;--good:#58c592;--warn:#f0b04a;--card:#1b2c58;--sh:0 1px 2px rgba(0,0,0,.2)}
+:root[data-theme=zumrut]{color-scheme:light;--out:#cf3d2c;--bg:#eef5f0;--panel:#fff;--ink:#10261b;--mute:#577062;--line:#d3e4d9;--soft:#e4f0e8;--acc:#14774d;--acc2:#d5efe1;--good:#157a4c;--warn:#a06000;--card:#0f3d2a}
+:root[data-theme=bordo]{color-scheme:light;--out:#d23a2a;--bg:#faf3f2;--panel:#fff;--ink:#2a1013;--mute:#7a5d60;--line:#eedcdb;--soft:#f6e9e8;--acc:#9b1c3a;--acc2:#f9dfe3;--good:#1f7a4d;--warn:#a65f00;--card:#5a1023}
+:root[data-theme=lavanta]{color-scheme:light;--out:#cf3a34;--bg:#f5f2fb;--panel:#fff;--ink:#1f1833;--mute:#675f80;--line:#e2dbf1;--soft:#ece6f8;--acc:#6d4bc4;--acc2:#e6ddfa;--good:#1c7a52;--warn:#a06000;--card:#34235f}
+:root[data-theme=gece] .netBar{background:#3a1b22;color:#ffb9b0}:root[data-theme=gece] .netBar.sync{background:#33290f;color:#ffd58a}:root[data-theme=gece] .rstWarn{background:#3a1b22;color:#ffd2cc}:root[data-theme=gece] #txForm[data-k=in] .fmSave .go{color:#08150e}
+#modeSeg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:none;padding:0;margin:0}html[data-g] #modeSeg button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px 8px 10px;border-radius:18px;border:0;background:var(--soft);color:var(--ink);font-size:14px;font-weight:600;box-shadow:none}html[data-g] #modeSeg button.on{background:var(--panel);box-shadow:inset 0 0 0 2px var(--ink)}
+.thP{display:block;height:58px;border-radius:12px;background:var(--b);position:relative;overflow:hidden}.thP::before{content:"";position:absolute;left:8px;right:8px;top:8px;height:24px;border-radius:7px;background:var(--k)}.thP::after{content:"";position:absolute;left:8px;width:26px;bottom:9px;height:8px;border-radius:4px;background:var(--a);box-shadow:34px 0 0 -1px color-mix(in srgb,var(--t) 28%,transparent)}
+/* kayıt paneli ekleri */
+.amtX{text-align:center;font-size:15px;font-weight:600;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.calc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0}.calc button{min-height:44px;border:0;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit;font-size:22px;font-weight:500;line-height:1}.calc button:active{transform:scale(.95)}.calc .eq{background:color-mix(in srgb,var(--ink) 10%,var(--soft))}
+#txForm.info :is(#calc,#amtX,#tgW,#phR,#carW,#favW,#kindSeg,#fCats,#fPays,.favHd:not(#rxHd)){display:none!important}
+#fTag{flex:1;width:100%}#fTag:focus{outline:none}.tgW{border-top:1px solid var(--hair)}.tgW .fmR{border-top:0}
+.tgOn,.tgS{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 12px 34px}.tgOn button,.tgS button,.tgB{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border:0;border-radius:99px;font:inherit;font-size:14.5px;font-weight:600;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);max-width:100%;overflow-wrap:anywhere;text-align:start}.tgOn button{background:var(--ink);color:var(--bg)}.tgOn .gi,.tgB .gi{width:15px;height:15px}
+.phR{cursor:pointer}.phTh{width:38px;height:38px;object-fit:cover;border-radius:10px;flex:none}.phR .shDel{margin-right:-8px}
+.fmBox .qty.car{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 6px 34px}.ltN{margin:0 0 4px 34px!important;min-height:0}.ltN:empty{display:none}#carX>.fmR{border-top:0}
+.rTg{color:var(--mute)}.rTg .gi{width:13px;height:13px;vertical-align:-2px;margin-right:3px}
+.plainC{box-shadow:none!important;background:var(--soft)!important}.plainC .swR{background:none!important;pointer-events:none}.plainC .swAct{display:none}
+/* fiş */
+.fis{--ink:#1b1712;--mute:#6f665b;--hair:rgba(60,45,25,.16);--line:rgba(60,45,25,.2);--good:#1f7a4d;--out:#c8301f;position:relative;margin:2px 2px 0;padding:26px 20px 34px;background:#fffdf7;color:var(--ink);filter:drop-shadow(0 1px 2px rgba(60,40,20,.18)) drop-shadow(0 12px 18px rgba(60,40,20,.13));-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%}
+.fisW{filter:drop-shadow(0 1px 2px rgba(60,40,20,.2)) drop-shadow(0 12px 18px rgba(60,40,20,.14));padding-bottom:8px}.fisW .fis{filter:none}
+.fisH{text-align:center;font-size:18px;font-weight:750;letter-spacing:-.015em;margin:0 0 2px}.fisH small{display:block;font-size:13.5px;font-weight:500;color:var(--mute);letter-spacing:0}
+.fis .dtTop{padding:16px 0 12px;margin-top:14px;border-block:2px dashed var(--line)}.fis .dtTop .ci{width:46px!important;height:46px!important;border-radius:14px!important;margin-bottom:8px}.fis .dtTop .ci svg{width:23px!important;height:23px!important}
+.fis .faHd.dtH{margin:18px 0 0;font-size:14.5px;color:var(--ink)}.fis .dtBox{background:none;border-radius:0;padding:0 0 6px;border-bottom:2px dashed var(--line)}.fis .dtR{border-top:0;padding:7px 0}.fis .dtM{padding:6px 0 8px}.fis .dtM .track{background:var(--hair)}
+.fisB{display:block;width:78%;height:46px;margin:20px auto 0;fill:#1b1712}.fisN{text-align:center;font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.dtTg{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.qBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}.qBtns>button,.qBtns>label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:74px;padding:10px 4px;border:0;border-radius:18px;background:var(--soft);color:var(--ink);font:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}.qBtns i{display:grid;font-style:normal}.qBtns .gi{width:22px;height:22px}.qBtns button:active{transform:scale(.97)}.qBtns button:disabled{opacity:.5}.qBtns.two2{grid-template-columns:repeat(2,minmax(0,1fr))}.qBtns.two2>*{min-height:54px;flex-direction:row}
+/* toplam varlık */
+.nw{margin-top:14px;padding:22px 20px 6px;border-radius:28px;color:#fff;background:var(--card);background:linear-gradient(150deg,color-mix(in srgb,var(--card) 88%,#fff),var(--card) 45%,color-mix(in srgb,var(--card) 80%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 34px -20px color-mix(in srgb,var(--card) 80%,transparent)}
+.nw>small{display:block;font-size:15px;color:rgba(255,255,255,.76)}.nw .big{color:#fff}.nw>span{display:block;font-size:14px;color:rgba(255,255,255,.76);margin:2px 0 6px}.nw svg:not(.gi){display:block;width:100%;height:auto;overflow:visible}.nwX{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.72);margin:4px 0 12px}.nwX b{display:block;color:#fff;font-size:14px;font-weight:600}.nwX span:last-child{text-align:end}
+.nwR{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}.nwR div{padding:12px 0;min-width:0}.nwR div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}.nwR small{display:block;font-size:13px;color:rgba(255,255,255,.72)}.nwR b{font-size:16px;font-weight:650;letter-spacing:-.02em}
+.nwN{margin:2px 0 14px;font-size:13px;color:rgba(255,255,255,.66)}
+.krTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--hair)}.krTop span{font-weight:600}.krTop small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.krTop b{font-size:20px;letter-spacing:-.025em;white-space:nowrap}#krList .track{display:block}
+.segI{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.segI button{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:70px;justify-content:center;border:0;border-radius:16px;background:var(--soft);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600}.segI button.on{background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.avB3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.avB3 .go{font-size:15px;padding-inline:4px}
+/* özet ek kartları, yerler, rapor */
+.ekC{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 13px;align-items:center;margin-top:12px;padding:16px;border-radius:22px;background:var(--panel);box-shadow:var(--sh)}.ekC>i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;font-style:normal;background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 84%,#fff),var(--acc) 48%,color-mix(in srgb,var(--acc) 74%,#000))}.ekC .mid b{white-space:normal}.ekB{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ekB .payBtn{flex:1 1 130px}
+.payBtn.alt{background:var(--soft)!important;color:var(--ink)!important}
+.plR{width:100%;border:0;border-bottom:1px solid var(--hair)!important;background:none;color:inherit;font:inherit;text-align:start}.plR:last-child{border-bottom:0!important}.plR small{display:block;font-size:13px;color:var(--mute);margin-top:5px}#plSeg{margin:0 0 6px}
+.moreB{display:block;width:100%;min-height:44px;margin:4px 0 -8px;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;font-size:15px}
+.repHd{text-align:center;padding:8px 0 18px}.repHd small,.repHd span{display:block;color:var(--mute);font-size:14.5px}.repHd b{display:block;font-size:30px;line-height:1.15;letter-spacing:-.035em;margin:4px 0 6px;overflow-wrap:anywhere}
+.repLs{background:var(--soft);border-radius:20px;padding:2px 16px}.repL{display:flex;gap:13px;align-items:center;padding:13px 0;border-top:1px solid var(--hair)}.repL:first-child{border-top:0}.repL i{color:var(--mute);display:grid;font-style:normal}.repL b{display:block;font-weight:600;font-size:15.5px;line-height:1.35;overflow-wrap:anywhere}.repL small{display:block;font-size:13.5px;color:var(--mute)}.repH{margin:20px 2px 8px!important}
+.sheet .card .wkC small{font-size:13px;color:var(--mute)}.wkC .v.bad{color:var(--out)}.wkC .v.good{color:var(--good)}#repBody .card,#cmBody .card,#tagBody .card{box-shadow:none;border:1px solid var(--hair)}
+.cmTx{font-size:16px;margin:16px 2px 12px;line-height:1.45}.cmTx .bad{color:var(--out)}.cmTx .good{color:var(--good)}.cmK{display:flex;gap:18px;font-size:14px;margin:0 2px 8px}.cmK i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:7px}.cmR .tr+.tr{margin-top:3px!important}.cmR small{display:block;margin-top:5px}.cmT td:not(:first-child),.cmT th:not(:first-child){text-align:end}.cmS select{font-weight:600}
+/* film, fotoğraf, kutlama */
+.film,.phView,.kut{position:fixed;inset:0;z-index:50;display:none;color:#fff}.film.on,.phView.on,.kut.on{display:flex}
+.film{--f:#33363f;flex-direction:column;background:radial-gradient(90% 60% at 80% 0%,color-mix(in srgb,var(--f) 70%,#fff) 0%,transparent 60%),linear-gradient(165deg,var(--f),color-mix(in srgb,var(--f) 55%,#000));transition:background .3s;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+.film .fmBar{display:flex;gap:4px}.film .fmBar i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}.film .fmBar b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left}
+.fmX{align-self:flex-end;width:48px;height:48px;margin-top:10px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:26px;line-height:1;z-index:2}html[data-g] .accMini>small:first-child{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(100% - 34px)}html[data-yazi=l] .mid small{-webkit-line-clamp:4}.toast{width:max-content;max-width:min(88vw,440px)}.toast button{white-space:nowrap}.fmCard{word-spacing:.1em;flex:1;display:flex;align-items:center;max-width:620px;width:100%;margin:0 auto}.fmIn{animation:fmIn .5s cubic-bezier(.2,.8,.2,1);min-width:0;width:100%}.fmIn i{display:grid;place-items:center;width:74px;height:74px;border-radius:24px;background:rgba(255,255,255,.16);margin-bottom:26px}.fmIn .gi{width:36px;height:36px}.fmIn small{display:block;font-size:20px;opacity:.86}.fmIn b{display:block;font-size:52px;line-height:1.04;letter-spacing:-.045em;font-weight:800;margin:6px 0 16px;overflow-wrap:anywhere;text-wrap:balance}.fmIn b.sm{font-size:40px}.fmIn p{font-size:20px;line-height:1.4;margin:0;opacity:.9}.fmTip{text-align:center;font-size:13.5px;opacity:.72;margin:0}@keyframes fmIn{from{opacity:0;transform:translateY(22px)}}
+.phView{z-index:52;background:rgba(10,8,6,.94);flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 10px calc(env(safe-area-inset-bottom) + 10px);overflow:auto}.phView .fmX{position:fixed;top:calc(env(safe-area-inset-top) + 4px);right:14px}.phView img{max-width:100%;max-height:86vh;border-radius:12px;cursor:zoom-in;margin:auto}.phView.zoom{display:block}.phView.zoom img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+.kut{z-index:54;align-items:center;justify-content:center;background:radial-gradient(80% 60% at 50% 35%,color-mix(in srgb,var(--card) 70%,#fff),var(--card) 55%,color-mix(in srgb,var(--card) 70%,#000));padding:24px;text-align:center}.kut canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.kutIn{position:relative;max-width:420px;animation:fmIn .5s}.kutIn>span{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(150deg,#ffe09a,#e0a63a);color:#4a3206}.kutIn .gi{width:50px;height:50px}.kutIn small{font-size:18px;opacity:.86}.kutIn b{display:block;font-size:40px;line-height:1.08;letter-spacing:-.04em;margin:6px 0 12px;overflow-wrap:anywhere}.kutIn p{font-size:17px;opacity:.9;margin:0 0 28px}.kutIn .go{background:#fff;color:#16140f;max-width:260px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.fmIn,.kutIn{animation:none}}
+/* alışveriş, araç, garanti */
+.sikW{margin-top:14px}.sikW .favHd{display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}.sikL{display:flex;flex-wrap:wrap;gap:8px}.sikL button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 15px 0 11px;border:0;border-radius:99px;background:var(--panel);box-shadow:var(--sh);color:var(--ink);font:inherit;font-size:15px;font-weight:500;max-width:100%;overflow-wrap:anywhere}.sikL .gi{width:16px;height:16px;color:var(--mute)}.sikL .rm{color:var(--out)}.sikL .rm .gi{color:var(--out)}.sikL button:active{transform:scale(.96)}
+#evSeg,.pgSeg{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}.pgSeg[data-pgs=oz]{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:4px}.pgP .hedefPanel{border-top:0;margin-top:14px;padding-top:0}.rpB{margin-top:0!important}.rpB button{background:var(--panel)!important;border:1px solid var(--line)!important}.dlB .xlB{margin-top:0;background:var(--panel);border:1px solid var(--line)}.dlB .xlB+.xlB{margin-top:10px}.pgP>.colA>.nw{margin-top:14px}#carList .card+.card{margin-top:14px}.carS b{white-space:nowrap}.carD{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--hair);font-size:15px}.carD span:first-child{font-weight:600;min-width:0}.carD small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.carH{border-top:1px solid var(--hair)}.carH summary{padding:14px 0;font-weight:600;font-size:15px;cursor:pointer}.warE{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:none}.warE .payBtn{min-height:36px;padding:5px 14px;font-size:14px}
+.note.tgTot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+/* yazı boyutu: bu telefona özel */
+html[data-yazi=s]{--z:.92}html[data-yazi=l]{--z:1.12}html[data-yazi] main.wrap,html[data-yazi] .sheet{zoom:var(--z)}html[data-yazi] .sheet{max-height:calc(92dvh / var(--z))}html[data-yazi] .sheet.tall{min-height:calc(80vh / var(--z))}
+#yzSeg{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}#yzSeg button[data-yz=s]{font-size:14px}#yzSeg button[data-yz=l]{font-size:18.5px}
+.sideHd{display:none}
+/* ---------- bilgisayar: solda menü, ortada kayıtlar, sağda grafikler ---------- */
+@media(min-width:1024px){
+ :root{--navH:12px;--side:232px}body{padding-left:var(--side)}
+ html[data-g] nav{left:0;top:0;bottom:0;right:auto;width:var(--side);max-width:none;margin:0;display:flex;flex-direction:column;gap:4px;padding:96px 14px 20px;border:0;border-radius:0;box-shadow:none;background:var(--card)}
+ html[data-g] nav button{flex-direction:row;justify-content:flex-start;gap:13px;min-height:50px;padding:0 16px;font-size:16px;border-radius:15px}html[data-g] nav button.on{border-radius:15px}nav button:hover{background:rgba(255,255,255,.08)}nav .nIc{display:flex}
+ .sideHd{display:flex;align-items:center;gap:12px;position:fixed;left:18px;top:24px;z-index:6;color:#fff;font-weight:700;font-size:16.5px;letter-spacing:-.02em;line-height:1.2;width:calc(var(--side) - 32px)}.sideHd img{width:42px;height:42px;border-radius:13px;background:#fff;object-fit:contain;flex:none}
+ .fab{left:14px;right:auto;bottom:22px;width:calc(var(--side) - 28px)!important;height:54px!important;border-radius:16px!important;display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:650}.fab::after{content:"Yeni kayıt"}.fab.away{transform:none;opacity:1;pointer-events:auto}body.v-ayarlar .fab{display:flex}
+ .wrap{max-width:1240px;padding:0 28px}.brand{display:none!important}.updBar{max-width:1184px}
+ .greetRow{display:none!important}#v-hareketler,#v-liste,#v-ayarlar{max-width:760px;margin:0 auto}
+ #pg-oz-ge:not([hidden]),.g2:not([hidden]),#evFa:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}#pg-oz-ge{grid-template-rows:auto 1fr}#pg-oz-ge>.colA{grid-row:1/3}.colB{grid-column:2;grid-row:1}.colC{grid-column:2;grid-row:2}
+ .colB>.sh:first-child{margin-top:14px}#evFa{margin-top:14px}#evFa .colB,.g2 .colB{grid-row:1}#evSeg,.pgSeg{max-width:560px}#evAr,#evGa,#pg-he-bi{max-width:760px}.colA>.sh:first-child{margin-top:14px}
+ .sheetBg{align-items:center;padding:24px}.sheet{border-radius:26px;max-height:88vh}html[data-yazi] .sheet{max-height:calc(88vh / var(--z))}.sheet.tall{min-height:0}
+ .toast{left:calc(50% + var(--side) / 2);bottom:28px}#demoBar{left:calc(var(--side) + 14px)!important}
+ .tapRow:hover{background:color-mix(in srgb,var(--ink) 2.5%,var(--panel))}.appFoot{margin-top:48px}
+}
 </style>
 </head>
 <body class="v-ozet">
@@ -657,13 +875,15 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <div class="mon"><button id="prev" aria-label="Önceki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><span id="monLbl" role="button" tabindex="0" aria-label="Takvimi aç"></span><button id="next" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <button class="gear" data-go="ayarlar" aria-label="Ayarlar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg><span>Ayarlar</span></button>
 </div><button class="netBar" id="netBar" type="button" hidden></button><button class="updBar" id="upd" type="button" hidden><span>✨ Yeni sürüm hazır</span><b>Güncelle</b></button></div>
-<div class="rxPop" id="rxPop" role="dialog" aria-label="Tepki" hidden></div>
-<div class="topNote" id="shopNew" role="status" aria-live="polite" hidden><span class="tnIc">🛒</span><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small><em>Listeyi aç ›</em></span><button type="button" class="tnX" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
+<div class="topNote" id="shopNew" role="status" aria-live="polite" hidden><span class="tnIc" data-gi="shopping-cart"></span><span class="mid" id="shopNewGo" role="button" tabindex="0"><b id="shopNewT"></b><small id="shopNewL"></small><em>Listeyi aç ›</em></span><button type="button" class="tnX" id="shopNewX" aria-label="Bildirimi kapat">×</button></div>
 
 <main class="wrap">
   <p class="status" id="status" hidden></p>
 
   <section id="v-ozet" class="on">
+    <div class="seg pgSeg" data-pgs="oz"><button type="button" data-pg="oz:ge" class="on">Genel</button><button type="button" data-pg="oz:ra">Raporlar</button></div>
+   <div class="pgP g3" id="pg-oz-ge">
+   <div class="colA">
     <div class="greetRow" id="greetRow"><span><span id="greet2"></span>, <b id="meName2"></b></span><small id="todayLbl"></small></div>
     <div class="bal">
       <small id="heroLbl">Bu ay kalan bütçe</small>
@@ -678,20 +898,39 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <div class="tile"><small><i style="background:var(--ink)"></i>Net</small><b id="hNet">—</b></div>
     </div>
     <div class="accs" id="accMinis"></div>
+    <div id="ozEk"></div>
 
     <div id="recWrap" hidden>
       <div class="sh"><h2>Bu ay bekleyen düzenli işlemler</h2></div>
       <div class="card" id="recDue"></div>
     </div>
 
-    <div class="bkRem" id="bkRem" hidden><span class="mid"><b>🗂️ Yedek alma zamanı</b><small id="bkRemT"></small></span><button type="button" class="payBtn" id="bkRemGo">Yedekle</button><button type="button" class="shDel" id="bkRemX" aria-label="Sonra hatırlat">×</button></div>
+    <div class="bkRem" id="bkRem" hidden><span class="mid"><b>Yedek alma zamanı</b><small id="bkRemT"></small></span><button type="button" class="payBtn" id="bkRemGo">Yedekle</button><button type="button" class="shDel" id="bkRemX" aria-label="Sonra hatırlat">×</button></div>
     <div id="upcomingWrap">
-      <div class="sh"><h2>Yaklaşan faturalar</h2><button class="link" data-go="faturalar">Tümü</button></div>
+      <div class="sh"><h2>Yaklaşanlar</h2><button class="link" data-go="faturalar">Tümü</button></div>
       <div class="card" id="upcoming"></div>
     </div>
 
+   </div>
+   <div class="colB">
     <div class="sh"><h2>Kategoriler</h2></div>
-    <div class="card pad"><div class="donutWrap"><svg class="donut" id="donut" viewBox="0 0 100 100" role="img" aria-label="Kategori dağılımı"></svg><div class="bars" id="catBars"></div></div></div>
+    <div class="card pad"><div class="donutWrap"><div class="dnRow"><svg class="donut" id="donut" viewBox="0 0 100 100" role="img" aria-label="Kategori dağılımı"></svg><div class="catStat" id="catStat"></div></div><div class="bars" id="catBars"></div><button type="button" id="catMore" hidden></button></div></div>
+
+   </div>
+   <div class="colC">
+    <div class="sh"><h2>Son hareketler</h2><button class="link" data-go="hareketler">Tümü</button></div>
+    <div class="card" id="recent"></div>
+   </div>
+   </div>
+   <div class="pgP g2" id="pg-oz-ra" hidden>
+   <div class="colA">
+    <div class="sh"><h2>Ay raporları</h2></div>
+      <div class="qBtns rpB" id="trBtns"><button type="button" data-tb="rep"><i data-gi="file-text"></i>Ay raporu</button><button type="button" data-tb="film"><i data-gi="clapperboard"></i>Ayın filmi</button><button type="button" data-tb="cmp"><i data-gi="git-compare"></i>Karşılaştır</button></div>
+    <div class="sh"><h2>Son 6 ay</h2><button class="link" id="yrBtn" type="button">Yıllık görünüm ›</button></div>
+    <div class="card pad">
+      <div id="trInfo"></div>
+      <div class="trend" id="trend"></div>
+    </div>
 
     <div class="sh"><h2>Haftalık harcama</h2><small class="shSub" id="wkSub"></small></div>
     <div class="card pad" id="wkCard">
@@ -704,20 +943,25 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <div id="wkCats"></div>
       <button class="go alt" id="wkNow" type="button" hidden>Bu haftaya dön</button>
     </div>
-    <div class="sh"><h2>Son 6 ay</h2><button class="link" id="yrBtn" type="button">Yıllık görünüm ›</button></div>
-    <div class="card pad">
-      <div class="trend" id="trend"></div>
-      <div class="key"><span><i style="background:var(--good)"></i>Gelir</span><span><i style="background:var(--out)"></i>Gider</span></div>
-    </div>
+   </div>
+   <div class="colB">
+    <div class="sh"><h2>En çok nereye ödedik</h2></div>
+    <div class="card pad"><div class="seg" id="plSeg"><button type="button" data-pl2="ay" class="on">Bu ay</button><button type="button" data-pl2="6">Son 6 ay</button></div><div id="plList"></div><button type="button" class="moreB" id="plMore" hidden></button></div>
 
     <div class="sh"><h2>Kim ne harcadı</h2></div>
     <div class="card pad"><div class="bars" id="whoBars"></div></div>
 
-    <div class="sh"><h2>Son hareketler</h2><button class="link" data-go="hareketler">Tümü</button></div>
-    <div class="card" id="recent"></div>
+    <div class="sh"><h2>İndir</h2></div>
+    <div class="dlB">
+      <button type="button" class="xlB pdfB" id="pdfBtn"><i data-gi="file-text"></i><span>PDF rapor indir<small>Seçili ay, tek sayfa</small></span><i data-gi="download"></i></button>
+      <button type="button" class="xlB" id="xlBtn"><i data-gi="sheet"></i><span>Excel indir<small>Son 6 ayın tüm kayıtları</small></span><i data-gi="download"></i></button>
+    </div>
+   </div>
+   </div>
   </section>
 
   <section id="v-hareketler">
+    <button type="button" class="xlB top" id="allXl"><i data-gi="sheet"></i><span>Excel indir<small>Uygulamadaki her şey, ayrı sayfalarda</small></span><i data-gi="download"></i></button>
     <div class="seg" id="listSeg"><button type="button" data-l="tx" class="on">Hareketler</button><button type="button" data-l="log">İşlem kaydı</button></div>
     <div id="txPane">
       <input class="search" id="q" type="search" placeholder="Açıklama veya kategori ara">
@@ -733,8 +977,24 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   </section>
 
   <section id="v-hesaplar">
-    <div class="sh" style="margin-top:14px"><h2>Hesaplar ve kartlar</h2><button class="link" id="addAcc">+ Hesap ekle</button></div>
+    <div class="seg pgSeg" data-pgs="he"><button type="button" data-pg="he:he" class="on">Hesaplar</button><button type="button" data-pg="he:bo">Borçlar</button><button type="button" data-pg="he:bi">Birikim</button></div>
+   <div class="pgP g2" id="pg-he-he">
+   <div class="colA">
+    <div class="nw"><small>Toplam varlık</small><div class="big" id="nwBig">—</div><span id="nwCmp"></span><div id="nwChart"></div><div class="nwR" id="nwRows"></div><p class="nwN">Ev, araba gibi mallar bu toplama girmez.</p></div>
+   </div>
+   <div class="colB">
+    <div class="sh"><h2>Hesaplar ve kartlar</h2><button class="link" id="addAcc">+ Hesap ekle</button></div>
     <div id="accList"></div>
+    <button type="button" class="xlB trB top" id="trBtn"><i data-gi="arrow-left-right"></i><span>Hesaplar arası aktarma<small>Gelir ya da gider sayılmaz</small></span></button>
+    <p class="note">Kredi kartıyla girilen harcamalar kartın kullanılabilir limitinden, nakit harcamalar Nakit / Maaş bakiyesinden otomatik ödenir. Maaş gibi gelirler seçtiğiniz hesaba eklenir. Bir karta dokunarak hareketlerini görebilir, kart borcu ödemesi girebilirsiniz.</p>
+   </div>
+   </div>
+   <div class="pgP g2" id="pg-he-bo" hidden>
+   <div class="colA">
+    <div class="sh"><h2>Krediler</h2><button class="link" id="addLoan">+ Kredi ekle</button></div>
+    <div class="card" id="krList"></div>
+   </div>
+   <div class="colB">
     <div id="debtWrap" hidden>
       <div class="sh"><h2>Borç ve taksit planı</h2></div>
       <div class="abnSum">
@@ -747,10 +1007,12 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <div class="card" id="dbList"></div>
       <div id="dbMonW" hidden><div class="faHd" style="margin:16px 4px 8px">Önümüzdeki aylarda karta yansıyacak taksitler</div><div class="card pad bars" id="dbMon"></div></div>
     </div>
-    <p class="note">Kredi kartıyla girilen harcamalar kartın kullanılabilir limitinden, nakit harcamalar Nakit / Maaş bakiyesinden otomatik ödenir. Maaş gibi gelirler seçtiğiniz hesaba eklenir. Bir karta dokunarak hareketlerini görebilir, kart borcu ödemesi girebilirsiniz.</p>
+   </div>
+   </div>
+   <div class="pgP" id="pg-he-bi" hidden>
     <div class="hedefPanel" id="hedefPanel">
     <div class="goalHero">
-      <div class="gTop"><span class="gIc" aria-hidden="true">🎯</span><div><small>Toplam birikim</small><b id="gSaved">—</b></div></div>
+      <div class="gTop"><span class="gIc" aria-hidden="true" data-gi="target"></span><div><small>Toplam birikim</small><b id="gSaved">—</b></div></div>
       <div class="meter"><i id="gBar" style="width:0"></i></div>
       <div class="mline"><span id="gPct">—</span><span id="gTgt">—</span></div>
     </div>
@@ -758,12 +1020,14 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <div class="card" id="goalList"></div>
     <p class="note">Hedefe eklediğiniz para Nakit / Maaş bakiyesinden ayrılır, gider sayılmaz. İhtiyaç olursa geri çekebilirsiniz. Hedef tarihi girerseniz ayda ne kadar biriktirmeniz gerektiği hesaplanır.</p>
     </div>
+   </div>
   </section>
 
 
   <section id="v-liste">
-    <div class="sh" style="margin-top:14px"><h2>🛒 Alışveriş listesi</h2><small class="shCnt" id="shopCnt"></small></div>
+    <div class="sh" style="margin-top:14px"><h2>Alışveriş listesi</h2><small class="shCnt" id="shopCnt"></small></div>
     <form class="shopAdd" id="shopForm"><input class="inp" id="shopIn" type="text" maxlength="200" placeholder="Ürün ekle: süt, ekmek, yumurta" autocomplete="off" enterkeyhint="done"><button class="go" type="submit">Ekle</button></form>
+    <div class="sikW" id="sikW" hidden><div class="favHd"><span>Sık alınanlar</span><button type="button" class="link" id="sikEd">Düzenle</button></div><div class="sikL" id="sikL"></div></div>
     <div class="card" id="shopList" style="margin-top:12px"></div>
     <button class="go" id="shopFin" type="button" hidden style="margin-top:14px"></button>
     <button class="go alt" id="shopClr" type="button" hidden style="margin-top:8px">Alınanları gider yazmadan temizle</button>
@@ -771,6 +1035,9 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   </section>
 
   <section id="v-faturalar">
+    <div class="seg" id="evSeg"><button type="button" class="on" data-ev="fa">Faturalar</button><button type="button" data-ev="ar">Araç</button><button type="button" data-ev="ga">Garanti</button></div>
+    <div id="evFa">
+    <div class="colA">
     <div class="stats">
       <div class="tile"><small>Bu ay ödenecek</small><b id="bTotal">—</b><small class="tSub" id="bTotalN"></small></div>
       <div class="tile"><small>Bu ay ödenen</small><b id="bLeft" style="color:var(--good)">—</b><small class="tSub" id="bLeftN"></small></div>
@@ -786,6 +1053,8 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     </div>
     <div class="card" id="subList"></div>
     <p class="note"><span id="subCnt"></span> Günü gelen abonelik, seçtiğiniz hesaptan kendiliğinden ödenir ve Hareketler'de "otomatik" olarak görünür. O ay için tutarı değiştirmek ya da silmek isterseniz kayda dokunun.</p>
+    </div>
+    <div class="colB">
     <div class="sh"><h2>Fatura arşivi</h2><small class="shSub" id="faSub"></small></div>
     <div class="seg" id="faSeg"><button type="button" class="on" data-fa="arsiv">Ödeme geçmişi</button><button type="button" data-fa="tablo">Aylık tablolar</button></div>
     <div id="faArsiv">
@@ -809,11 +1078,15 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <p class="note">Yeni kayıt eklerken "Her ay tekrarla"yı işaretleyin. Her ay günü gelince Özet'te tek dokunuşla eklenir; tutarı o ay için değiştirebilirsiniz.</p>
     <button class="go alt" id="icsBtn" type="button">Hatırlatıcıları iPhone takvimine ekle</button>
     <p class="note">"Ödendi" dediğinizde tutar seçtiğiniz hesaptan ödenir ve bu ayın giderlerine Fatura kategorisiyle eklenir. Takvime ekle, her faturanın son ödeme gününden 2 gün önce ve aynı gün sabah bildirim veren aylık etkinlikler oluşturur.</p>
+    </div>
+    </div>
+    <div id="evAr" hidden><div class="sh"><h2>Araç defteri</h2><button class="link" id="addCar">+ Araç ekle</button></div><div id="carList"></div></div>
+    <div id="evGa" hidden><div class="sh"><h2>Garanti takibi</h2><button class="link" id="addWarr">+ Garanti ekle</button></div><div class="card" id="warList"></div><p class="note">Garanti bitmeden 15 gün önce Özet’te hatırlatılır.</p></div>
   </section>
 
   <section id="v-ayarlar">
     <div class="sh" style="margin-top:14px"><h2 id="admTitle">Ayarlar · Admin paneli</h2></div>
-    <div class="admGrid" id="admTabs"><button class="chip" data-at="profil"><i>👤</i>Profil</button><button class="chip on" data-at="genel"><i>⚙️</i>Genel</button><button class="chip" data-at="kat"><i>🗂️</i>Kategoriler</button><button class="chip" data-at="tema"><i>🎨</i>Tema</button><button class="chip" data-at="uye"><i>👥</i>Üyeler</button></div>
+    <div class="admGrid" id="admTabs"><button class="chip" data-at="profil"><i data-gi="user"></i>Profil</button><button class="chip on" data-at="genel"><i data-gi="settings"></i>Genel</button><button class="chip" data-at="kat"><i data-gi="layout-grid"></i>Kategoriler</button><button class="chip" data-at="tema"><i data-gi="palette"></i>Tema</button><button class="chip" data-at="uye"><i data-gi="users"></i>Üyeler</button></div>
     <p class="note" id="admRO" hidden>Kategori, limit ve üye ayarlarını yalnızca adminler değiştirebilir. Görünümü (tema) herkes kendisi için seçebilir.</p>
 
     <div class="admP" id="adm-genel">
@@ -822,18 +1095,20 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
         <label class="f" for="hNameE" style="margin-top:0">Defter adı</label>
         <input class="inp aOnly" id="hNameE" type="text" maxlength="30">
         <label class="f" for="limTotal">Toplam aylık gider limiti (₺)</label>
-        <input class="inp aOnly" id="limTotal" type="number" inputmode="decimal" min="0" placeholder="Örn. 40000">
+        <input class="inp aOnly" id="limTotal" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="Örn. 40000">
       </div>
       <div class="sh"><h2>Kategori limitleri</h2></div>
       <div class="card" id="limCats"></div>
       <p class="note">Boş bırakılan kategoride limit uygulanmaz.</p>
+      <div class="sh"><h2>Hesap denetimi</h2></div>
+      <div class="card pad"><p class="note" style="margin:0 0 4px">Bütün kayıtlar baştan toplanır ve hesap bakiyeleri, kart borçları, birikimler, fatura ve taksitlerle karşılaştırılır. Uygulama bunu ayda bir kendiliğinden de yapar.</p><button class="go alt" id="dnBtn" type="button" style="margin-top:8px">Şimdi denetle</button><p class="note" id="dnSon" style="margin:8px 0 0"></p></div>
       <div class="sh"><h2>Yedekleme</h2></div>
       <div class="card pad">
-        <p class="note" style="margin:0 0 4px">Tüm verilerin (kayıtlar, hesaplar, faturalar, abonelikler, düzenli işlemler, birikim hedefleri, kategoriler ve limitler) tam yedeğini tek dosya olarak alın. iPhone'da açılan menüden <b>Dosyalar'a Kaydet</b>'i seçip <b>iCloud Drive</b> klasörünü seçerseniz yedek telefon değişse de kaybolmaz. Son yedeğin üzerinden 30 gün geçince Özet'te hatırlatılır.</p>
+        <p class="note" style="margin:0 0 4px">Tüm verilerin (kayıtlar, hesaplar, faturalar, abonelikler, düzenli işlemler, birikim hedefleri, krediler, araçlar, garantiler, kategoriler ve limitler) tam yedeğini tek dosya olarak alın. iPhone'da açılan menüden <b>Dosyalar'a Kaydet</b>'i seçip <b>iCloud Drive</b> klasörünü seçerseniz yedek telefon değişse de kaybolmaz. Fiş fotoğrafları yedek dosyasına girmez, sunucuda durur. Son yedeğin üzerinden 30 gün geçince Özet'te hatırlatılır.</p>
         <div class="bkRow"><button class="go" id="bkSave" type="button">Yedekle</button><label class="go alt" id="bkLoadL"><input type="file" id="bkFile" accept=".json,application/json" hidden>Yedek yükle</label></div>
         <p class="note" id="bkLast" style="margin:8px 0 0"></p>
-        <p class="note" style="margin:14px 0 4px">Gelir ve giderleri Excel'de açılabilen bir dosya (CSV) olarak da indirebilirsiniz.</p>
-        <button class="go alt" id="csvBtn" type="button" style="margin-top:8px">Excel'e aktar</button>
+        <p class="note" style="margin:14px 0 4px">Uygulamadaki bütün verilerin ayrıntılı Excel dosyasını da indirebilirsiniz.</p>
+        <button class="go alt" id="csvBtn" type="button" style="margin-top:8px">Excel indir</button>
         <div id="rstW" class="rstW"><p class="note" style="margin:16px 0 4px">Tüm kayıtları silip defteri sıfırdan başlatın. Yalnızca adminler yapabilir.</p>
         <button class="go danger" id="rstBtn" type="button" style="margin-top:8px">Sıfırla</button></div>
       </div>
@@ -866,6 +1141,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
         <div id="pushPrefs"></div>
         <button class="go alt" id="pushTest" style="margin-top:8px" hidden>📨 Kendime deneme bildirimi gönder</button>
         <p class="note" id="pushDiag" style="margin:6px 0 0" hidden></p>
+        <div id="qtW" hidden><label class="tg"><input type="checkbox" id="qtTg"> Sessiz saatler</label><div class="hatG" id="qtG" hidden><label>Başlangıç<select class="inp" id="qtFrom"></select></label><label>Bitiş<select class="inp" id="qtTo"></select></label></div><p class="note" id="qtN" style="margin:4px 0 0"></p></div>
         <div id="hatW" hidden>
           <div class="hatH">⏰ Zamanlı hatırlatmalar <small>ikiniz için ortak</small></div>
           <div class="hatG">
@@ -892,12 +1168,14 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <div class="admP" id="adm-tema" hidden>
       <div class="sh"><h2>Görünüm</h2></div>
       <div class="card pad">
-        <div class="seg" id="modeSeg" style="grid-template-columns:repeat(5,minmax(0,1fr));margin:0"><button type="button" data-md="auto">Otomatik</button><button type="button" data-md="light">Açık</button><button type="button" data-md="dark">Koyu</button><button type="button" data-md="teal">Turkuaz</button><button type="button" data-md="orange">Turuncu</button></div>
+        <div class="seg" id="modeSeg"><button type="button" data-md="auto"><i class="thP" aria-hidden="true" style="--b:linear-gradient(100deg,#f4f2ef 50%,#121110 50%);--k:#16140f;--a:#c8371e;--t:#777"></i>Otomatik</button><button type="button" data-md="light"><i class="thP" aria-hidden="true" style="--b:#f4f2ef;--k:#16140f;--a:#c8371e;--t:#16140f"></i>Açık</button><button type="button" data-md="dark"><i class="thP" aria-hidden="true" style="--b:#121110;--k:#2a2522;--a:#c8371e;--t:#fff"></i>Koyu</button><button type="button" data-md="gece"><i class="thP" aria-hidden="true" style="--b:#0c1322;--k:#24396f;--a:#4f82f5;--t:#fff"></i>Gece mavisi</button><button type="button" data-md="zumrut"><i class="thP" aria-hidden="true" style="--b:#e4f0e8;--k:#0f3d2a;--a:#14774d;--t:#10261b"></i>Zümrüt</button><button type="button" data-md="bordo"><i class="thP" aria-hidden="true" style="--b:#f6e9e8;--k:#5a1023;--a:#9b1c3a;--t:#2a1013"></i>Bordo</button><button type="button" data-md="lavanta"><i class="thP" aria-hidden="true" style="--b:#ece6f8;--k:#34235f;--a:#6d4bc4;--t:#1f1833"></i>Lavanta</button><button type="button" data-md="teal"><i class="thP" aria-hidden="true" style="--b:#d9f1f0;--k:#0b4f5a;--a:#0e9f9b;--t:#0a2e35"></i>Turkuaz</button><button type="button" data-md="orange"><i class="thP" aria-hidden="true" style="--b:#ffe2c6;--k:#f26a0f;--a:#c4460a;--t:#1d130b"></i>Turuncu</button></div>
         <label class="f">Vurgu rengi</label>
         <div class="sw" id="accSw"></div>
         <label class="f">Bakiye kartı rengi</label>
         <div class="sw" id="cardSw"></div>
       </div>
+      <div class="sh"><h2>Yazı boyutu</h2></div>
+      <div class="card pad"><div class="seg" id="yzSeg"><button type="button" data-yz="s">Küçük</button><button type="button" data-yz="m">Normal</button><button type="button" data-yz="l">Büyük</button></div><p class="note" style="margin:10px 0 0">Yalnızca bu cihazda geçerlidir.</p></div>
       <p class="note">Görünüm yalnızca sizin hesabınıza özeldir. Eşiniz kendi telefonunda kendi temasını seçebilir. Diğer ayarlar (kategoriler, limitler, üyeler) ikinizde de ortaktır.</p>
     </div>
 
@@ -917,6 +1195,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <footer class="appFoot"><span class="afIc" aria-hidden="true">🏡</span><p>Bu uygulama <b>Hakan Can Alsat</b> tarafından yapılmıştır.</p><p>Aile bütçesi takibi ve planlaması için kullanılmaktadır.</p></footer>
 </main>
 
+<div class="sideHd" aria-hidden="true"><img class="gImg" alt=""><span>Aile Bütçe Defteri</span></div>
 <nav id="nav">
   <button data-go="ozet" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Özet</button>
   <button data-go="hareketler"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Hareketler</button>
@@ -930,30 +1209,35 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <form class="sheet" id="txForm">
     <h3><span id="txTitle">Yeni kayıt</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <div class="rxW" id="rxW" hidden><div class="favHd" id="rxHd">Tepki ver</div><div class="rxPick" id="rxPick"></div></div>
-    <div class="seg" id="kindSeg" style="margin-top:0"><button type="button" data-k="out" class="on">Gider</button><button type="button" data-k="in">Gelir</button></div>
-    <div id="favW" hidden><div class="favHd">⭐ Sık kullanılanlar</div><div class="favs" id="favs"></div></div>
-    <div class="amtBox"><input class="amtIn" id="fAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00 ₺" required aria-label="Tutar"></div>
-    <button type="button" class="qtyT" id="qtyT">+ Adet ve birim fiyatla gir</button>
-    <div class="qty" id="qtyBox" hidden>
-      <div><label class="f" for="fQty">Adet</label><input class="inp" id="fQty" type="number" inputmode="decimal" min="0" step="any" placeholder="1"></div>
-      <span>×</span>
-      <div><label class="f" for="fUnit">Birim fiyat (₺)</label><input class="inp" id="fUnit" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></div>
-    </div>
-    <label class="f">Kategori</label>
+    <div class="seg" id="kindSeg"><button type="button" data-k="out" class="on">Gider</button><button type="button" data-k="in">Gelir</button></div>
+    <div class="amtBox" id="amtBox"><div class="amtL"><input class="amtIn" id="fAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0" required aria-label="Tutar"><span aria-hidden="true">₺</span></div><small id="amtN"></small></div>
+    <div class="amtX" id="amtX" hidden aria-live="polite"></div>
+    <div class="calc" id="calc" role="group" aria-label="Hesap makinesi"><button type="button" data-op="+" aria-label="Topla">+</button><button type="button" data-op="-" aria-label="Çıkar">−</button><button type="button" data-op="*" aria-label="Çarp">×</button><button type="button" data-op="/" aria-label="Böl">÷</button><button type="button" data-op="=" class="eq" aria-label="Sonuç">=</button></div>
+    <div id="favW" hidden><div class="favHd">Sık kullanılanlar</div><div class="favs" id="favs"></div></div>
+    <div class="favHd">Kategori</div>
     <div class="catGrid" id="fCats"></div>
-    <label class="f" id="payLbl">Ödeme şekli</label>
+    <div class="favHd" id="payLbl">Ödeme şekli</div>
     <div class="payGrid" id="fPays"></div>
-    <div id="instW" hidden><label class="f" for="fInst">Taksit</label>
-      <select class="inp" id="fInst"><option value="1">Tek çekim</option><option value="2">2 taksit</option><option value="3">3 taksit</option><option value="4">4 taksit</option><option value="5">5 taksit</option><option value="6">6 taksit</option><option value="7">7 taksit</option><option value="8">8 taksit</option><option value="9">9 taksit</option><option value="10">10 taksit</option><option value="11">11 taksit</option><option value="12">12 taksit</option></select>
-      <p class="note" id="instNote" hidden></p></div>
-    <label class="f" for="fDate">Tarih</label><input class="inp" id="fDate" type="date" required>
-    <label class="f" for="fNote">Açıklama</label>
-    <input class="inp" id="fNote" type="text" maxlength="80" placeholder="Örn. Migros haftalık alışveriş">
-    <label class="tg" id="recW"><input type="checkbox" id="fRec"> Her ay tekrarla (maaş, kira, kredi taksiti gibi)</label>
+    <div class="favHd">Ayrıntılar</div>
+    <div class="fmBox">
+      <div class="fmR"><i data-gi="calendar-days"></i><div class="dQ" id="dQ"><button type="button" data-dq="0">Bugün</button><button type="button" data-dq="1">Dün</button></div><input id="fDate" type="date" required aria-label="Tarih"></div>
+      <label class="fmR"><i data-gi="file-text"></i><input id="fNote" type="text" maxlength="80" placeholder="Açıklama, örn. Migros" aria-label="Açıklama"></label>
+      <button type="button" class="fmR" id="qtyT"><i data-gi="layout-grid"></i><span>Adet ve birim fiyat</span><em id="qtyTx">Ekle</em></button>
+      <div class="qty" id="qtyBox" hidden>
+        <div><label class="f" for="fQty">Adet</label><input class="inp" id="fQty" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="1"></div>
+        <span>×</span>
+        <div><label class="f" for="fUnit">Birim fiyat (₺)</label><input class="inp" id="fUnit" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0"></div>
+      </div>
+      <div id="carW" hidden><label class="fmR"><i data-gi="car"></i><span>Araç</span><select id="fCar"></select></label><div id="carX" hidden><div class="qty car"><div><label class="f" for="fLt">Litre</label><input class="inp" id="fLt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="Örn. 42"></div><div><label class="f" for="fKm">Kilometre</label><input class="inp" id="fKm" type="text" autocomplete="off" data-para inputmode="numeric"></div></div><p class="note ltN" id="ltN"></p><label class="fmR"><i></i><span>Depo tam doldu<small>Tüketim iki dolu depo arasında hesaplanır</small></span><input type="checkbox" class="swt" id="fFull" checked></label></div></div>
+      <div class="tgW" id="tgW"><label class="fmR"><i data-gi="tag"></i><input id="fTag" type="text" maxlength="60" placeholder="Etiket, örn. bayram" aria-label="Etiket ekle" autocomplete="off" enterkeyhint="done"></label><div class="tgOn" id="tgOn" hidden></div><div class="tgS" id="tgSug" hidden></div></div>
+      <label class="fmR phR" id="phR"><i data-gi="camera"></i><span>Fiş fotoğrafı</span><img class="phTh" id="phIm" alt="" hidden><em id="phTx">Ekle</em><button type="button" class="shDel" id="phDel" aria-label="Fotoğrafı kaldır" hidden>×</button><input type="file" id="phFile" accept="image/*" hidden></label>
+      <div id="instW" hidden><label class="fmR"><i data-gi="credit-card"></i><span>Taksit</span><select id="fInst"><option value="1">Tek çekim</option><option value="2">2 taksit</option><option value="3">3 taksit</option><option value="4">4 taksit</option><option value="5">5 taksit</option><option value="6">6 taksit</option><option value="7">7 taksit</option><option value="8">8 taksit</option><option value="9">9 taksit</option><option value="10">10 taksit</option><option value="11">11 taksit</option><option value="12">12 taksit</option></select></label><p class="note" id="instNote" hidden></p></div>
+      <label class="fmR" id="recW"><i data-gi="repeat"></i><span>Her ay tekrarla<small>Maaş, kira, kredi taksiti gibi</small></span><input type="checkbox" class="swt" id="fRec"></label>
+    </div>
     <div class="audit" id="fAudit" hidden></div>
-    <button class="go" id="fSave" type="submit">Kaydet</button>
     <button class="go alt" id="fCopy" type="button" hidden>Bugün için tekrar ekle</button>
     <button class="del" id="fDel" type="button" hidden>Bu kaydı sil</button>
+    <div class="fmSave"><button class="go" id="fSave" type="submit">Kaydet</button></div>
   </form>
 </div>
 
@@ -976,8 +1260,8 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <input class="inp" id="acName" type="text" maxlength="30" placeholder="Örn. Bonus kart" required>
     <div id="acCardF">
       <div class="two">
-        <div><label class="f" for="acLimit">Toplam limit (₺)</label><input class="inp" id="acLimit" type="number" inputmode="decimal" min="0" step="0.01"></div>
-        <div><label class="f" for="acDebt">Güncel borç (₺)</label><input class="inp" id="acDebt" type="number" inputmode="decimal" min="0" step="0.01"></div>
+        <div><label class="f" for="acLimit">Toplam limit (₺)</label><input class="inp" id="acLimit" type="text" autocomplete="off" data-para inputmode="decimal"></div>
+        <div><label class="f" for="acDebt">Güncel borç (₺)</label><input class="inp" id="acDebt" type="text" autocomplete="off" data-para inputmode="decimal"></div>
       </div>
       <div class="two">
         <div><label class="f" for="acCut">Hesap kesim günü</label><input class="inp" id="acCut" type="number" inputmode="numeric" min="1" max="31" placeholder="Örn. 15"></div>
@@ -986,7 +1270,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <p class="note" style="margin:6px 2px 0">Kesim ve son ödeme günlerini girerseniz ekstre borcu, asgari ödeme ve son ödeme hatırlatması otomatik hesaplanır.</p>
     </div>
     <div id="acCashF" hidden>
-      <label class="f" for="acBal">Güncel bakiye (₺)</label><input class="inp" id="acBal" type="number" inputmode="decimal" step="0.01">
+      <label class="f" for="acBal">Güncel bakiye (₺)</label><input class="inp" id="acBal" type="text" autocomplete="off" data-para inputmode="decimal">
     </div>
     <label class="f">Kart görünümü</label>
     <div class="skins" id="acSkins"></div>
@@ -1000,7 +1284,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <form class="sheet" id="xferForm">
     <h3><span id="xfTitle">Kart borcu öde</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <label class="f" for="xfAmt" style="margin-top:0">Ödenen tutar (₺)</label>
-    <div class="amtBox"><input class="amtIn" id="xfAmt" type="number" inputmode="decimal" step="0.01" min="0" required></div>
+    <div class="amtBox"><input class="amtIn" id="xfAmt" type="text" autocomplete="off" data-para inputmode="decimal" required></div>
     <label class="f">Hangi hesaptan</label>
     <div class="payGrid" id="xfFrom"></div>
     <p class="note">Kart borcu ödemesi gider sayılmaz; para Nakit / Maaş hesabından karta aktarılır ve kartın kullanılabilir limiti artar.</p>
@@ -1014,7 +1298,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <label class="f" for="bName" style="margin-top:0">Fatura adı</label>
     <input class="inp" id="bName" type="text" maxlength="40" placeholder="Örn. Elektrik" required>
     <div class="two">
-      <div><label class="f" for="bAmt">Tahmini tutar (₺)</label><input class="inp" id="bAmt" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+      <div><label class="f" for="bAmt">Tahmini tutar (₺)</label><input class="inp" id="bAmt" type="text" autocomplete="off" data-para inputmode="decimal" required></div>
       <div><label class="f" for="bDay">Son ödeme günü</label><input class="inp" id="bDay" type="number" inputmode="numeric" min="1" max="31" required></div>
     </div>
     <label class="f">Simge</label>
@@ -1035,7 +1319,15 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <div class="sheet">
     <h3><span class="yrNav"><button type="button" id="yrPrev" aria-label="Önceki yıl">‹</button><b id="yrLbl"></b><button type="button" id="yrNext" aria-label="Sonraki yıl">›</button></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <div id="yrBody"></div>
+    <div class="qBtns two2" id="yrBtns"><button type="button" id="yrFilm"><i data-gi="clapperboard"></i>Yılın filmi</button><button type="button" id="yrCmp"><i data-gi="git-compare"></i>Ayları karşılaştır</button></div>
+    <button type="button" class="xlB" id="yrXl"><i data-gi="sheet"></i><span>Excel indir<small>Bu yılın tüm kayıtları</small></span><i data-gi="download"></i></button>
     <p class="note" style="margin-top:12px">Bir aya dokunursanız o ayın özetine gidersiniz.</p>
+  </div>
+</div>
+<div class="sheetBg" id="dtSheet">
+  <div class="sheet tall">
+    <h3><span>Detaylar</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="dtBody"></div>
   </div>
 </div>
 <div class="sheetBg" id="fcSheet">
@@ -1109,7 +1401,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
       <button type="button" class="link abnBack" id="sBack">‹ Platform listesi</button>
       <div class="abnHd"><span id="sPrev"></span><input class="inp" id="sName" type="text" maxlength="30" placeholder="Abonelik adı" required></div>
       <div class="two">
-        <div><label class="f" for="sAmt">Tutar (₺)</label><input class="inp" id="sAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Örn. 500" required></div>
+        <div><label class="f" for="sAmt">Tutar (₺)</label><input class="inp" id="sAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="Örn. 500" required></div>
         <div><label class="f" for="sDay">Ödeme günü</label><input class="inp" id="sDay" type="number" inputmode="numeric" min="1" max="31" placeholder="1 - 31" required></div>
       </div>
       <label class="f">Ne sıklıkla?</label>
@@ -1132,9 +1424,11 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <form class="sheet" id="payForm">
     <h3><span id="payTitle">Fatura Ödemesi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <label class="f" for="pAmt" style="margin-top:0">Ödenen tutar (₺)</label>
-    <div class="amtBox"><input class="amtIn" id="pAmt" type="number" inputmode="decimal" step="0.01" min="0" required></div>
+    <div class="amtBox"><input class="amtIn" id="pAmt" type="text" autocomplete="off" data-para inputmode="decimal" required></div>
     <label class="f">Ödeme şekli</label>
     <div class="payGrid" id="pPays"></div>
+    <label class="f" for="pDate">Ödeme tarihi</label>
+    <input class="inp" id="pDate" type="date" required>
     <button class="go" type="submit">Gider olarak kaydet</button>
   </form>
 </div>
@@ -1146,7 +1440,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
     <label class="f">Renk</label>
     <div class="sw" id="kSw"></div>
     <label class="f">Simge</label>
-    <div class="seg" id="kTypeSeg" style="margin:0 0 10px"><button type="button" data-ty="em" class="on">Emoji</button><button type="button" data-ty="ic">Çizgi ikon</button></div>
+    <div class="seg" id="kTypeSeg" style="margin:0 0 10px"><button type="button" data-ty="em" class="on">Simgeler</button><button type="button" data-ty="ic">Diğer simgeler</button></div>
     <div id="kEmW"><div class="emGrid" id="kEm"></div>
       <label class="f" for="kEmC">Listede yoksa kendi emojinizi yazın</label><input class="inp" id="kEmC" type="text" maxlength="8" placeholder="Örn. 🍰" style="max-width:160px"></div>
     <div id="kIcW" hidden><div class="icGrid" id="kIc"></div></div>
@@ -1160,10 +1454,10 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <form class="sheet" id="goalForm">
     <h3><span id="goalTitle">Birikim hedefi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <div style="display:flex;gap:12px;align-items:center"><span id="gPrev"></span><input class="inp" id="gName" type="text" maxlength="30" placeholder="Örn. Yaz tatili" required></div>
-    <label class="f">Emoji</label>
+    <label class="f">Simge</label>
     <div class="emGrid" id="gEm"></div>
     <div class="two">
-      <div><label class="f" for="gTarget">Hedef tutar (₺)</label><input class="inp" id="gTarget" type="number" inputmode="decimal" min="0" step="0.01" required></div>
+      <div><label class="f" for="gTarget">Hedef tutar (₺)</label><input class="inp" id="gTarget" type="text" autocomplete="off" data-para inputmode="decimal" required></div>
       <div><label class="f" for="gDate">Hedef tarih (isteğe bağlı)</label><input class="inp" id="gDate" type="month"></div>
     </div>
     <button class="go" type="submit">Kaydet</button>
@@ -1175,7 +1469,7 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   <form class="sheet" id="gmForm">
     <h3><span id="gmTitle">Hedef</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
     <div class="seg" id="gmSeg" style="margin-top:0"><button type="button" data-gm="1" class="on">Para ekle</button><button type="button" data-gm="-1">Para çek</button></div>
-    <div class="amtBox"><input class="amtIn" id="gmAmt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0,00 ₺" required aria-label="Tutar"></div>
+    <div class="amtBox"><input class="amtIn" id="gmAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0,00 ₺" required aria-label="Tutar"></div>
     <label class="f" id="gmLbl">Hangi hesaptan</label>
     <div class="payGrid" id="gmAcc"></div>
     <p class="note" id="gmNote"></p>
@@ -1183,6 +1477,88 @@ body.v-ayarlar .appFoot{margin-bottom:70px}
   </form>
 </div>
 
+<div class="sheetBg" id="tagSheet">
+  <div class="sheet tall">
+    <h3><span id="tagT">Etiket</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="tagBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="dupSheet">
+  <div class="sheet">
+    <h3><span>Benzer bir kayıt var</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <p class="note" id="dupT" style="margin:0 0 10px;font-size:15px"></p>
+    <div class="card plainC" id="dupRow"></div>
+    <button class="go" id="dupGo" type="button" style="margin-top:14px">Yine de ekle</button>
+    <button class="go alt" id="dupNo" type="button" style="margin-top:8px">Vazgeç, ekleme</button>
+  </div>
+</div>
+<div class="sheetBg" id="trSheet">
+  <form class="sheet" id="trForm">
+    <h3><span>Hesaplar arası aktarma</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="amtBox"><input class="amtIn" id="trAmt" type="text" autocomplete="off" data-para inputmode="decimal" required aria-label="Tutar"></div>
+    <label class="f">Hangi hesaptan</label><div class="payGrid" id="trFrom"></div>
+    <label class="f">Hangi hesaba</label><div class="payGrid" id="trTo"></div>
+    <div class="two"><div><label class="f" for="trDate">Tarih</label><input class="inp" id="trDate" type="date" required></div><div><label class="f" for="trNot">Açıklama</label><input class="inp" id="trNot" type="text" maxlength="80" placeholder="İsteğe bağlı"></div></div>
+    <p class="note" id="trNote"></p>
+    <button class="go" type="submit">Aktar</button>
+  </form>
+</div>
+<div class="sheetBg" id="lnSheet">
+  <form class="sheet" id="lnForm">
+    <h3><span id="lnT">Kredi ekle</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <label class="f" for="lnName" style="margin-top:0">Kredi adı</label><input class="inp" id="lnName" type="text" maxlength="30" placeholder="Örn. Ev kredisi">
+    <label class="f">Tür</label><div class="segI" id="lnType"></div>
+    <div class="two"><div><label class="f" for="lnAmt">Aylık taksit (₺)</label><input class="inp" id="lnAmt" type="text" autocomplete="off" data-para inputmode="decimal"></div><div><label class="f" for="lnDay">Ödeme günü</label><input class="inp" id="lnDay" type="number" inputmode="numeric" min="1" max="31" placeholder="1 - 31"></div></div>
+    <div class="two"><div><label class="f" for="lnN">Toplam taksit</label><input class="inp" id="lnN" type="number" inputmode="numeric" min="1" max="480" placeholder="Örn. 36"></div><div><label class="f" for="lnDone">Şimdiye dek ödenen</label><input class="inp" id="lnDone" type="number" inputmode="numeric" min="0" placeholder="0"></div></div>
+    <label class="f">Hangi hesaptan ödensin?</label><div class="payGrid" id="lnAcc"></div>
+    <p class="abnInfo" id="lnInfo"></p>
+    <button class="go" type="submit">Kaydet</button>
+    <button class="del" id="lnDel" type="button" hidden>Krediyi sil</button>
+  </form>
+</div>
+<div class="sheetBg" id="repSheet">
+  <div class="sheet tall">
+    <h3><span class="yrNav"><button type="button" id="repPrev" aria-label="Önceki ay">‹</button><b id="repT"></b><button type="button" id="repNext" aria-label="Sonraki ay">›</button></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="repBody"></div>
+    <div class="qBtns" id="repBtns"><button type="button" id="repFilm"><i data-gi="clapperboard"></i>Filmi izle</button><button type="button" id="repCmp"><i data-gi="git-compare"></i>Karşılaştır</button><button type="button" id="repPdf"><i data-gi="file-down"></i>PDF indir</button></div>
+  </div>
+</div>
+<div class="sheetBg" id="cmpSheet">
+  <div class="sheet tall">
+    <h3><span>İki ayı karşılaştır</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="two cmS"><select class="inp" id="cmA" aria-label="Birinci ay"></select><select class="inp" id="cmB" aria-label="İkinci ay"></select></div>
+    <div id="cmBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="carSheet">
+  <form class="sheet" id="carForm">
+    <h3><span id="carT">Araç ekle</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <label class="f" for="caName" style="margin-top:0">Araç adı</label><input class="inp" id="caName" type="text" maxlength="30" placeholder="Örn. Egea">
+    <div class="two"><div><label class="f" for="caPlate">Plaka</label><input class="inp" id="caPlate" type="text" maxlength="12" autocapitalize="characters" autocomplete="off"></div><div><label class="f" for="caKm">Güncel kilometre</label><input class="inp" id="caKm" type="text" autocomplete="off" data-para inputmode="numeric"></div></div>
+    <div class="two"><div><label class="f" for="ca_muayene">Muayene tarihi</label><input class="inp" id="ca_muayene" type="date"></div><div><label class="f" for="ca_sigorta">Trafik sigortası bitişi</label><input class="inp" id="ca_sigorta" type="date"></div></div>
+    <div class="two"><div><label class="f" for="ca_kasko">Kasko bitişi</label><input class="inp" id="ca_kasko" type="date"></div><div><label class="f" for="ca_bakim">Sıradaki bakım</label><input class="inp" id="ca_bakim" type="date"></div></div>
+    <p class="note">Girdiğiniz tarihler yaklaşınca, 15 gün kala Özet’te görünür. Bilmediklerinizi boş bırakabilirsiniz.</p>
+    <button class="go" type="submit">Kaydet</button>
+    <button class="del" id="carDel" type="button" hidden>Aracı sil</button>
+  </form>
+</div>
+<div class="sheetBg" id="waSheet">
+  <form class="sheet" id="waForm">
+    <h3><span id="waT">Garanti ekle</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <label class="f" for="waName" style="margin-top:0">Ürün</label><input class="inp" id="waName" type="text" maxlength="40" placeholder="Örn. Buzdolabı">
+    <label class="f" for="waBuy">Alış tarihi</label><input class="inp" id="waBuy" type="date">
+    <label class="f">Garanti süresi</label><div class="seg" id="waSeg" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:0"><button type="button" data-wm="12">1 yıl</button><button type="button" data-wm="24">2 yıl</button><button type="button" data-wm="36">3 yıl</button><button type="button" data-wm="60">5 yıl</button></div>
+    <label class="f" for="waEnd">Garanti sonu</label><input class="inp" id="waEnd" type="date">
+    <div class="fmBox" style="margin-top:16px"><label class="fmR phR"><i data-gi="camera"></i><span>Fatura ya da garanti belgesi</span><img class="phTh" id="waIm" alt="" hidden><em id="waPhT">Ekle</em><button type="button" class="shDel" id="waPhD" aria-label="Fotoğrafı kaldır" hidden>×</button><input type="file" id="waFile" accept="image/*" hidden></label></div>
+    <button class="go" type="submit">Kaydet</button>
+    <button class="del" id="waDel" type="button" hidden>Garantiyi sil</button>
+  </form>
+</div>
+<div class="film" id="film" role="dialog" aria-label="Ayın filmi"><div class="fmBar" id="fmBar"></div><button type="button" class="fmX" id="fmX" aria-label="Kapat">×</button><div class="fmCard" id="fmCard" aria-live="polite"></div><p class="fmTip">İlerlemek için dokunun, durdurmak için basılı tutun</p></div>
+<div class="phView" id="phView" role="dialog" aria-label="Fotoğraf"><button type="button" class="fmX" aria-label="Kapat">×</button><p id="phMsg"></p><img id="phBig" alt="Fiş fotoğrafı" hidden></div>
+<div class="kut" id="kut" role="dialog" aria-label="Kutlama"><canvas id="kutC" aria-hidden="true"></canvas><div class="kutIn"><span id="kutIc"></span><small id="kutT"></small><b id="kutB"></b><p id="kutS"></p><button type="button" class="go" id="kutGo">Harika</button></div></div>
+
+<div class="sheetBg" id="dnSheet"><div class="sheet"><h3><span>Hesap denetimi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3><div id="dnBody"></div></div></div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" hidden>Geri al</button></div>
 
 <script src="firebase-config.js"></script>
