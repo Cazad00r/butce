@@ -1034,6 +1034,58 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
 @supports (color:oklch(from red l c h)){@media (max-width:1023px){html.cam:root:not([data-theme=dark],[data-theme=gece]) #nav button.on{color:oklch(from var(--accT) min(l,.52) c h)}
 @media (prefers-color-scheme:dark){html.cam:root[data-g]:not([data-theme]) #nav button.on{color:#fff}}}}
 .plastic .top small{opacity:.92}.plastic .lbl{opacity:.92}
+
+.wkSum.carS{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.carS>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}.carS .crI{grid-row:1/3;margin-bottom:0;width:36px!important;height:36px;border-radius:11px}
+
+#saMonths .faMh{padding-top:14px}#saTablo .card,#saTablo .stats{margin-bottom:12px}#saTablo>.go{margin:0 0 14px}.faMh b .saC{display:block;text-align:start;margin-top:2px}#saMonths .card .swW:last-child .swR{border-bottom:0}
+
+/* yorum */
+textarea.inp{font:inherit;font-size:16px;line-height:1.4}
+.txAct .aB{grid-template-columns:repeat(3,minmax(0,1fr))}.txAct .aB button{gap:6px;padding:0 4px;font-size:14.5px;white-space:nowrap}.txAct .aB u{text-decoration:none;font-size:12.5px;opacity:.75}
+.yoB{display:inline-flex;align-items:center;gap:3px;margin-inline-start:6px;font-size:12.5px;font-weight:600;line-height:1;padding:3px 7px;border-radius:10px;background:var(--soft);color:var(--mute);vertical-align:2px}.yoB .gi{width:12px;height:12px}.yoB.yeni{background:var(--accB,var(--acc));color:#fff}
+.yoL{max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 6px}
+.yoR{display:flex;align-items:flex-end;gap:8px;margin:0 0 12px}.yoR.ben{justify-content:flex-end}.yoX{max-width:80%;min-width:0}.yoX p{margin:0;padding:10px 14px;border-radius:18px 18px 18px 6px;background:var(--soft);color:var(--ink);font-size:15.5px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.yoR.ben .yoX p{border-radius:18px 18px 6px 18px;background:color-mix(in srgb,var(--acc) 15%,var(--panel))}
+.yoX small{display:block;margin:4px 6px 0;font-size:13px;color:var(--mute)}.yoR.ben .yoX small{text-align:end}.yoX button{border:0;background:none;color:var(--accT);font:inherit;font-weight:600;padding:6px 0 6px 10px;margin:-6px 0}
+.yoF{display:flex;gap:8px;align-items:flex-end;margin-top:8px}.yoF .inp{flex:1;min-width:0;resize:none;field-sizing:content;max-height:120px}.yoF .go{flex:none;width:50px;height:50px;padding:0;margin:0;display:grid;place-items:center}.yoF .go .gi{width:20px;height:20px}
+#yoSheet h3>span,#yoTi{min-width:0;overflow-wrap:anywhere}.yoDt{margin:3px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+/* emek */
+.emk{display:flex;align-items:center;justify-content:center;gap:6px;margin:6px 0 0;font-size:14px;color:var(--mute)}.emk[hidden]{display:none}.emk .gi{width:15px;height:15px}
+/* araç vergisi */
+.vgT{display:grid;justify-items:end;gap:8px;flex:none}.vgT b{font-size:16px;font-weight:600;white-space:nowrap}.vgR .pill{display:inline-block;margin-top:6px}
+.vgY{display:flex;align-items:center;justify-content:center;gap:14px;margin:2px 0 10px}.vgY b{font-size:16px;font-weight:600;min-width:110px;text-align:center}.vgY button{width:40px;height:40px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:inherit;font-size:20px}
+#vgD{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px}#vgForm .go.alt,#sozCag{margin-top:10px}
+/* iyi ki mi, keşke mi */
+.dgR{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 0;border-top:1px solid var(--hair,var(--line))}.dgR:first-child{border-top:0}.dgR .mid{flex:1 1 150px;min-width:0}.dgR .mid b{white-space:normal}.dgS{color:var(--mute);font-size:13px}
+.dgB{display:flex;gap:8px;flex:1 1 100%}.dgB button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:inherit;font-size:15px;font-weight:600}.dgB .gi{width:17px;height:17px}
+.dgO{display:flex;gap:2px;height:10px;border-radius:99px;overflow:hidden;margin:0 2px 14px}.dgO i{display:block;min-width:4px}
+.ekL{border:0;background:none;color:var(--mute)!important;font:inherit;font-size:14px;flex:1 1 100px;min-height:36px}
+.xlB.dgBB i:first-child{background:linear-gradient(150deg,#d678a9,#a8487f 52%,#6f2a52)!important}.xlB.kpBB i:first-child{background:linear-gradient(150deg,#8f7bd0,#5b4bb5 52%,#3a2f80)!important}
+/* bekleme odası */
+.bekK{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(150deg,#2b8a5b,#1b6a45 60%,#124a30);color:#fff;box-shadow:var(--sh);margin-bottom:12px}.bekK>i{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:none}.bekK>i .gi{width:26px;height:26px}.bekK small,.bekK em{display:block;font-style:normal;font-size:14px;color:rgba(255,255,255,.92)}.bekK b{display:block;font-size:28px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:1px 0}
+.bekF{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px}.bekF .go{grid-column:1/-1;margin:0}.bekA{flex:none;font-size:15.5px;font-weight:600;white-space:nowrap}.bekA.good{color:color-mix(in srgb,var(--good) 84%,var(--ink))}
+.bekH{width:42px;height:42px;border-radius:99px;flex:none;display:grid;place-items:center;color:#6a4fa5;background:radial-gradient(closest-side,var(--panel) 80%,transparent 82%),conic-gradient(#7a5bb0 calc(var(--p)*1%),var(--soft) 0)}.bekH .gi{width:18px;height:18px}
+.bekR{flex-wrap:wrap}.bekR .mid{flex:1 1 0}.bekR .ekB{flex:1 1 100%;margin-top:4px}
+/* birlikte söz */
+.sozK{text-align:center;padding:6px 0 2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.sozH{display:block;font-size:21px;font-weight:600;overflow-wrap:anywhere}.sozK>small{color:var(--mute);font-size:14.5px}
+.sozY{display:flex;align-items:center;margin:24px 6px 6px}.sozU .av{width:58px;height:58px;font-size:20px;opacity:.55;transition:opacity .25s,box-shadow .25s}.sozU .av img{width:100%;height:100%}.sozK.ben #sozA .av,.sozK.es #sozE .av{opacity:1;box-shadow:0 0 0 3px var(--panel),0 0 0 6px #c25a92}
+.sozC{flex:1;position:relative;height:8px;border-radius:9px;background:var(--soft);margin:0 12px}.sozC i.a,.sozC i.b{position:absolute;top:0;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#c25a92,#7a5bb0);transition:width .5s cubic-bezier(.3,.7,.3,1)}.sozC i.a{left:0}.sozC i.b{right:0;transform:scaleX(-1)}.sozK.ben .sozC i.a{width:calc(26% + 24%*var(--b,0))}.sozK.es .sozC i.b{width:calc(26% + 24%*var(--b,0))}
+.sozC em{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:99px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(150deg,#d678a9,#a8487f);transform:scale(calc(.62 + .5*var(--b,0)));opacity:calc(.35 + .65*var(--b,0));transition:transform .1s linear}.sozC em i{display:grid;place-items:center}.sozC em .gi{width:24px;height:24px}
+.sozN{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin:0 6px}.sozN span{min-width:58px;text-align:center}
+.sozP{position:relative;display:grid;place-items:center;align-content:center;gap:6px;width:150px;height:150px;margin:20px auto 12px;border:0;border-radius:99px;color:#fff;font:inherit;font-size:15px;font-weight:600;background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.34),transparent 62%),linear-gradient(150deg,#b9548a,#7a4fa8);box-shadow:0 0 0 7px var(--panel),0 0 0 12px var(--soft),0 18px 30px -14px rgba(122,79,168,.8);touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;transition:transform .18s}.sozP::before{content:"";position:absolute;inset:-13px;border-radius:99px;background:conic-gradient(#c25a92 calc(var(--b,0)*360deg),transparent 0);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}.sozP.on{transform:scale(.95)}.sozP i{display:grid;pointer-events:none}.sozP .gi{width:58px;height:58px;stroke-width:1.4}
+.sozK p{margin:14px 0 4px;font-size:15.5px;font-weight:600;min-height:24px}
+.goal{flex-wrap:wrap}.goal .billMid{flex:1 1 0;min-width:0}.sozR{display:flex;align-items:center;gap:6px;flex:1 1 100%;margin:-4px 0 0;padding-inline-start:56px;font-size:13.5px;color:var(--ink)}.sozR .gi{width:15px;height:15px;color:#b9548a}.sozA{flex:1 1 100%;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px}.sozA .gi{width:18px;height:18px}.sozA.geldi{animation:sozN 1.6s ease-in-out infinite}@keyframes sozN{50%{transform:scale(1.02);filter:brightness(1.08)}}
+/* zaman kapsülü */
+.kpZ{position:relative;display:block;width:100%;border:0;font:inherit;text-align:center;color:#3d2a10;padding:74px 16px 18px;margin:0 0 12px;border-radius:22px;background:linear-gradient(180deg,#f4e4c4,#e8d0a2);box-shadow:var(--sh);overflow:hidden}.kpZ::before{content:"";position:absolute;left:0;right:0;top:0;height:62px;background:linear-gradient(180deg,#e2c690,#d8b878);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(90,60,10,.3))}.kpM{position:absolute;left:50%;top:32px;width:44px;height:44px;margin-inline-start:-22px;border-radius:99px;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 28%,#d6574a,#a32c22 62%,#7d1d15);box-shadow:0 0 0 3px rgba(163,44,34,.35),0 4px 8px -2px rgba(80,20,10,.6)}.kpM .gi{width:19px;height:19px}.kpZ b{display:block;font-size:17px;font-weight:600;margin-top:8px}.kpZ small{display:block;font-size:14px;color:#5a4320;margin-top:3px}
+.kpO{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:start}.kpO>.gi{width:18px;height:18px;color:var(--mute);flex:none}.kpC{margin:0 0 12px}
+.kpH{text-align:center;padding:4px 0 18px}.kpH>i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 12px;border-radius:20px;color:#fff;background:linear-gradient(150deg,#8f7bd0,#5b4bb5 52%,#3a2f80)}.kpH .gi{width:30px;height:30px}.kpH b{display:block;font-size:22px;font-weight:600}.kpH small{color:var(--mute);font-size:14.5px}
+.kpT{margin-top:14px}.kpK{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;padding:11px 0;border-top:1px solid var(--hair,var(--line));font-size:14px;font-variant-numeric:tabular-nums}.kpK:first-child{border-top:0}.kpK s,.kpK b,.kpK em{text-decoration:none;font-style:normal;text-align:end;white-space:nowrap}.kpK span{overflow-wrap:anywhere}.kpK s{color:var(--mute)}.kpK b,.kpK em{font-weight:600}.kpK.bas,.kpK.bas b,.kpK.bas em{font-size:13px;color:var(--mute);font-weight:400}.kpK .good{color:color-mix(in srgb,var(--good) 84%,var(--ink))}.kpK .bad{color:color-mix(in srgb,var(--out) 84%,var(--ink))}
+.loR .mid b{white-space:normal}.loR .payBtn{flex:none;min-width:96px}
+@media(min-width:1024px){#pg-li-be{max-width:760px}}
+/* cam */
+html.cam:root[data-g] :is(.dgB button,.vgY button){background:var(--cF)!important;box-shadow:var(--cE)}
+html.cam:root[data-g] .dgB button.on{background:var(--cS),color-mix(in srgb,var(--t) 92%,#000)!important;color:#fff;box-shadow:var(--cR)}
+html.cam:root[data-g] .yoF .go{border-radius:99px}
 </style>
 </head>
 <body class="v-ozet">
@@ -1135,6 +1187,8 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
     <div class="sh"><h2>Ay raporları</h2></div>
       <div class="qBtns rpB" id="trBtns"><button type="button" data-tb="rep"><i data-gi="file-text"></i>Ay raporu</button><button type="button" data-tb="film"><i data-gi="clapperboard"></i>Ayın filmi</button><button type="button" data-tb="cmp"><i data-gi="git-compare"></i>Karşılaştır</button></div>
       <button type="button" class="xlB ilB" id="ilBtn"><i data-gi="trophy"></i><span>İlkler rafı<small>Ortak başarılarınız, tarihleriyle</small></span><i data-gi="chevron-right"></i></button>
+      <button type="button" class="xlB ilB dgBB" id="dgBtn"><i data-gi="scale"></i><span>İyi ki mi, keşke mi?<small>Büyük harcamalarınıza verdiğiniz cevaplar</small></span><i data-gi="chevron-right"></i></button>
+      <button type="button" class="xlB ilB kpBB" id="kpBtn"><i data-gi="mail"></i><span>Zaman kapsülü<small>Bugünü mühürleyin, seçtiğiniz gün açılsın</small></span><i data-gi="chevron-right"></i></button>
     <div class="sh"><h2>Son 6 ay</h2><button class="link" id="yrBtn" type="button">Yıllık görünüm ›</button></div>
     <div class="card pad">
       <div id="trInfo"></div>
@@ -1236,6 +1290,8 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
 
 
   <section id="v-liste">
+    <div class="seg pgSeg" data-sg data-pgs="li"><button type="button" data-pg="li:li" class="on" style="--t:#a86a10"><i data-gi="shopping-cart"></i><span>Liste</span></button><button type="button" data-pg="li:be" style="--t:#7a5bb0"><i data-gi="hourglass"></i><span>Bekleme odası</span></button></div>
+   <div class="pgP" id="pg-li-li">
     <div class="sh" style="margin-top:14px"><h2>Alışveriş</h2><small class="shCnt" id="shopCnt"></small></div>
     <div class="lsG"><div>
     <form class="shopAdd" id="shopForm"><input class="inp" id="shopIn" type="text" maxlength="200" placeholder="Ürün ekle: süt, ekmek, yumurta" autocomplete="off" enterkeyhint="done"><button class="go" type="submit">Ekle</button></form>
@@ -1251,6 +1307,14 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
     <p class="note" style="margin-top:16px">Virgülle birden çok ürün ekleyebilirsiniz; eşiniz de listeyi ve sepeti anında görür. “Gider olarak kaydet” dediğinizde tutarı yazarsınız, sepettekiler Market kaydına geçer ve sepet boşalır.</p>
     </div></div>
     <button type="button" class="sepUc" id="sepUc" hidden></button>
+   </div>
+   <div class="pgP" id="pg-li-be" hidden>
+    <div id="bekTop"></div>
+    <form class="bekF" id="bekForm"><input class="inp" id="bekIn" type="text" maxlength="60" placeholder="Ne almak istiyorsunuz?" aria-label="İstek" autocomplete="off"><input class="inp" id="bekTu" type="text" placeholder="Tutar (₺)" aria-label="Yaklaşık tutar" autocomplete="off" data-para inputmode="decimal"><button class="go" type="submit">Beklet</button></form>
+    <div class="faHd bkT">Bekleyenler<small id="bekN"></small></div><div class="card" id="bekList"></div>
+    <div id="bekGW" hidden><div class="faHd bkT">Karar verilenler</div><div class="card" id="bekGec"></div></div>
+    <p class="note" style="margin-top:14px">Yazdığınız istek 7 gün bekler, sonra ikinize yeniden sorulur. “Alalım” derseniz gider formu açılır, kaydettiğiniz harcama Hareketler’e yazılır.</p>
+   </div>
   </section>
 
   <section id="v-faturalar">
@@ -1274,6 +1338,24 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
     <p class="note"><span id="subCnt"></span> Günü gelen abonelik, seçtiğiniz hesaptan kendiliğinden ödenir ve Hareketler'de "otomatik" olarak görünür. O ay için tutarı değiştirmek ya da silmek isterseniz kayda dokunun.</p>
     </div>
     <div class="colB">
+    <div class="sh"><h2>Abonelik arşivi</h2><small class="shSub" id="saSub"></small></div>
+    <div class="seg" id="saSeg"><button type="button" class="on" data-sa="tablo">Aylık tablolar</button><button type="button" data-sa="arsiv">Ödeme geçmişi</button></div>
+    <div id="saTablo">
+      <div class="stats three">
+        <div class="tile"><small>Bu ay</small><b id="saNow">—</b></div>
+        <div class="tile"><small>Aylık ortalama</small><b id="saAvg">—</b></div>
+        <div class="tile"><small>Bu yıl</small><b id="saYil">—</b></div>
+      </div>
+      <div id="saMonths"></div>
+      <button class="go alt" id="saMoreM" type="button" hidden>Daha eski ayları göster</button>
+      <div class="card"><div class="faHd">Aylık toplam abonelik gideri</div><div id="saChart"></div></div>
+      <div class="card"><div class="faHd">Abonelik bazında <small>(son 12 ay)</small></div><div class="faScroll"><table class="faT" id="saBy"></table></div></div>
+    </div>
+    <div id="saArsiv" hidden>
+      <div class="chips" id="saChips"></div>
+      <div class="card" id="saList"></div>
+      <button class="go alt" id="saMore" type="button" hidden>Daha eski ödemeleri göster</button>
+    </div>
     <div class="sh"><h2>Fatura arşivi</h2><small class="shSub" id="faSub"></small></div>
     <div class="seg" id="faSeg"><button type="button" class="on" data-fa="arsiv">Ödeme geçmişi</button><button type="button" data-fa="tablo">Aylık tablolar</button></div>
     <div id="faArsiv">
@@ -1319,7 +1401,7 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
         <label class="f" for="limTotal" style="margin-top:0">Toplam aylık gider limiti (₺)</label>
         <input class="inp aOnly" id="limTotal" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="Örn. 40000">
       </div>
-      <div class="sh"><h2>Kategori limitleri</h2></div>
+      <div class="sh"><h2>Kategori limitleri</h2><button type="button" class="addB aOnly" id="loBtn" style="--t:#1b7d50"><i data-gi="sliders-horizontal"></i><span>Limit öner</span></button></div>
       <div class="card" id="limCats"></div>
       <p class="note">Boş bırakılan kategoride limit uygulanmaz.</p>
       <div class="sh"><h2>Hesap denetimi</h2></div>
@@ -1398,6 +1480,8 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
       </div>
       <div class="sh"><h2>Yazı boyutu</h2></div>
       <div class="card pad"><div class="seg" id="yzSeg"><button type="button" data-yz="s">Küçük</button><button type="button" data-yz="m">Normal</button><button type="button" data-yz="l">Büyük</button></div><p class="note" style="margin:10px 0 0">Yalnızca bu cihazda geçerlidir.</p></div>
+      <div class="sh"><h2>Kaç günlük emek?</h2></div>
+      <div class="card pad"><label class="tg" style="margin:0"><input type="checkbox" id="emkTg"> Gider yazarken tutarın emek karşılığını göster</label><p class="note" style="margin:10px 0 0">Evinize giren aylık ortalama gelir 22 iş gününe, bir gün 8 saate bölünür. Yalnızca bu cihazda geçerlidir.</p></div>
       <p class="note">Görünüm yalnızca sizin hesabınıza özeldir. Eşiniz kendi telefonunda kendi temasını seçebilir. Diğer ayarlar (kategoriler, limitler, üyeler) ikinizde de ortaktır.</p>
     </div>
 
@@ -1434,6 +1518,7 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
     <div class="seg" id="kindSeg"><button type="button" data-k="out" class="on">Gider</button><button type="button" data-k="in">Gelir</button></div>
     <div class="amtBox" id="amtBox"><div class="amtL"><input class="amtIn" id="fAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0" required aria-label="Tutar"><span aria-hidden="true">₺</span></div><small id="amtN"></small></div>
     <div class="amtX" id="amtX" hidden aria-live="polite"></div>
+    <div class="emk" id="emk" hidden></div>
     <div class="calc" id="calc" role="group" aria-label="Hesap makinesi"><button type="button" data-op="+" aria-label="Topla">+</button><button type="button" data-op="-" aria-label="Çıkar">−</button><button type="button" data-op="*" aria-label="Çarp">×</button><button type="button" data-op="/" aria-label="Böl">÷</button><button type="button" data-op="=" class="eq" aria-label="Sonuç">=</button></div>
     <div id="favW" hidden><div class="favHd">Sık kullanılanlar</div><div class="favs" id="favs"></div></div>
     <div class="favHd">Kategori</div>
@@ -1688,6 +1773,7 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
       <div><label class="f" for="gTarget">Hedef tutar (₺)</label><input class="inp" id="gTarget" type="text" autocomplete="off" data-para inputmode="decimal" required></div>
       <div><label class="f" for="gDate">Hedef tarih (isteğe bağlı)</label><input class="inp" id="gDate" type="month"></div>
     </div>
+    <div class="fmBox caF" id="gSozW" style="margin-top:16px"><label class="fmR" for="gSoz"><i class="crI" style="--t:#a8487f" data-gi="heart-handshake"></i><span>İkimizin sözü olsun<small>Aynı anda basılı tutarak birlikte başlatırsınız</small></span><input type="checkbox" class="swt" id="gSoz"></label></div>
     <button class="go" type="submit">Kaydet</button>
     <button class="del" id="gDel" type="button" hidden>Hedefi sil</button>
   </form>
@@ -1772,6 +1858,7 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
       <label class="fmR dtR" for="ca_muayene"><i class="crI" style="--t:#2d62a8" data-gi="clipboard-check"></i><span>Muayene</span><input id="ca_muayene" type="date"></label>
       <label class="fmR dtR" for="ca_sigorta"><i class="crI" style="--t:#0d7770" data-gi="shield"></i><span>Trafik sigortası</span><input id="ca_sigorta" type="date"></label>
       <label class="fmR dtR" for="ca_kasko"><i class="crI" style="--t:#6a35b8" data-gi="shield-check"></i><span>Kasko</span><input id="ca_kasko" type="date"></label>
+      <label class="fmR dtR" for="ca_vergi"><i class="crI" style="--t:#8a5a16" data-gi="landmark"></i><span>Araç vergisi</span><input id="ca_vergi" type="date"></label>
       <label class="fmR dtR" for="ca_bakim"><i class="crI" style="--t:#bd4b12" data-gi="wrench"></i><span>Sıradaki bakım</span><input id="ca_bakim" type="date"></label>
       <label class="fmR" for="caBKm"><i class="crI" style="--t:#bd4b12" data-gi="gauge"></i><span>Bakım kilometresi</span><input id="caBKm" type="text" placeholder="Örn. 75000" autocomplete="off" data-para inputmode="numeric"></label>
     </div>
@@ -1790,6 +1877,7 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
 <div class="sheetBg" id="bakSheet">
   <form class="sheet tall" id="bakForm">
     <h3><span><span id="bkFT">Bakım ekle</span><small class="bkCN" id="bkCarN"></small></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="vgDW" hidden><div class="vgY" id="vgYE"><button type="button" data-vy="-1" aria-label="Önceki yıl">‹</button><b id="vgYil"></b><button type="button" data-vy="1" aria-label="Sonraki yıl">›</button></div><div class="seg" id="vgD"><button type="button" data-vd="1">1. taksit</button><button type="button" data-vd="2">2. taksit</button><button type="button" data-vd="y">Yılın tamamı</button></div></div>
     <div class="fmBox caF">
       <label class="fmR dtR" for="bkDate"><i class="crI" style="--t:#2d62a8" data-gi="calendar-days"></i><span id="bkTarL">Bakım tarihi</span><input id="bkDate" type="date"></label>
       <label class="fmR" for="bkKm" id="bkKmW"><i class="crI" style="--t:#24406e" data-gi="gauge"></i><span>Kilometre</span><input id="bkKm" type="text" autocomplete="off" data-para inputmode="numeric"></label>
@@ -1806,7 +1894,8 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
       <div id="bkNKmW"><label class="fmR" for="bkNKm"><i class="crI" style="--t:#bd4b12" data-gi="flag"></i><span>Kilometre</span><input id="bkNKm" type="text" placeholder="Örn. 75000" autocomplete="off" data-para inputmode="numeric"></label>
       <div class="bkQ"><button type="button" data-nk="10000">+10.000</button><button type="button" data-nk="15000">+15.000</button><button type="button" data-nk="20000">+20.000</button></div></div>
       <label class="fmR dtR" for="bkNDate"><i class="crI" style="--t:#bd4b12" data-gi="calendar-days"></i><span>Tarih</span><input id="bkNDate" type="date"></label>
-      <div class="bkQ"><button type="button" data-nd="6">6 ay</button><button type="button" data-nd="12">1 yıl</button><button type="button" data-nd="24">2 yıl</button></div>
+      <label class="fmR" for="bkNCost" id="bkNCW" hidden><i class="crI" style="--t:#1b7d50" data-gi="banknote"></i><span>Tutar (₺)<small>Bilmiyorsanız boş bırakın</small></span><input id="bkNCost" type="text" placeholder="0" autocomplete="off" data-para inputmode="decimal"></label>
+      <div class="bkQ" id="bkND"><button type="button" data-nd="6">6 ay</button><button type="button" data-nd="12">1 yıl</button><button type="button" data-nd="24">2 yıl</button></div>
     </div>
     <label class="f bkF" for="bkNote">Not</label><textarea class="inp" id="bkNote" rows="2" maxlength="300" placeholder="Örn. ön balatalar bir sonraki bakımda değişecek"></textarea>
     <button class="go" type="submit">Kaydet</button>
@@ -1830,6 +1919,89 @@ html.cam:root[data-g] :is(.row,.swR) .payBtn:not(.alt){box-shadow:var(--cR),0 4p
 <div class="kut" id="kut" role="dialog" aria-label="Kutlama"><canvas id="kutC" aria-hidden="true"></canvas><div class="kutIn"><span id="kutIc"></span><small id="kutT"></small><b id="kutB"></b><p id="kutS"></p><button type="button" class="go" id="kutGo">Harika</button></div></div>
 
 <div class="sheetBg" id="dnSheet"><div class="sheet"><h3><span>Hesap denetimi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3><div id="dnBody"></div></div></div>
+<div class="sheetBg" id="yoSheet">
+  <div class="sheet">
+    <h3><span><span id="yoTi"></span><small class="bkCN" id="yoTu"></small></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="yoL" id="yoL"></div>
+    <form class="yoF" id="yoForm"><textarea class="inp" id="yoIn" rows="1" maxlength="300" placeholder="Yorum yazın" aria-label="Yorum" autocomplete="off"></textarea><button class="go" type="submit" aria-label="Gönder"><i data-gi="send"></i></button></form>
+  </div>
+</div>
+<div class="sheetBg" id="dgSheet">
+  <div class="sheet tall">
+    <h3><span>İyi ki mi, keşke mi?</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="dgBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="kpSheet">
+  <div class="sheet tall">
+    <h3><span>Zaman kapsülü</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="kpBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="kpgSheet">
+  <div class="sheet tall">
+    <h3><span id="kpgT">Zaman kapsülü</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="kpgBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="loSheet">
+  <div class="sheet tall">
+    <h3><span>Limit önerisi</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div id="loBody"></div>
+  </div>
+</div>
+<div class="sheetBg" id="kpfSheet">
+  <form class="sheet" id="kpForm">
+    <h3><span>Yeni kapsül</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <label class="f">Ne zaman açılsın?</label>
+    <div class="chips kpC" id="kpC"></div>
+    <div class="fmBox caF"><label class="fmR dtR" for="kpDate"><i class="crI" style="--t:#8a5a16" data-gi="calendar-days"></i><span>Açılacağı gün</span><input id="kpDate" type="date"></label></div>
+    <label class="f bkF" for="kpNot">Notunuz (isteğe bağlı)</label><textarea class="inp" id="kpNot" rows="4" maxlength="1000" placeholder="Açıldığı gün birlikte okuyacaksınız"></textarea>
+    <p class="note" id="kpS"></p>
+    <button class="go" type="submit">Mühürle</button>
+  </form>
+</div>
+<div class="sheetBg" id="vgSheet">
+  <form class="sheet" id="vgForm">
+    <h3><span><span id="vgT">Araç vergisi ekle</span><small class="bkCN" id="vgN"></small></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="fmBox caF">
+      <label class="fmR" for="vgCost"><i class="crI" style="--t:#1b7d50" data-gi="banknote"></i><span>Tutar (₺)</span><input id="vgCost" type="text" placeholder="0" autocomplete="off" data-para inputmode="decimal"></label>
+      <label class="fmR dtR" for="vgDate"><i class="crI" style="--t:#8a5a16" data-gi="calendar-days"></i><span>Son ödeme günü</span><input id="vgDate" type="date"></label>
+    </div>
+    <p class="note" id="vgNot"></p>
+    <button class="go" type="submit">Hatırlatmayı kaydet</button>
+    <button class="go alt" id="vgOdedim" type="button">Bunu ödedim, gider olarak yaz</button>
+    <button class="del" id="vgDel" type="button" hidden>Hatırlatmayı kaldır</button>
+  </form>
+</div>
+<div class="sheetBg" id="bekSheet">
+  <form class="sheet" id="bkeForm">
+    <h3><span id="bkeT">İsteği düzenle</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="fmBox caF">
+      <label class="fmR" for="bkeN"><i class="crI" style="--t:#7a5bb0" data-gi="shopping-bag"></i><span>İstek</span><input id="bkeN" type="text" maxlength="60" autocomplete="off"></label>
+      <label class="fmR" for="bkeA"><i class="crI" style="--t:#1b7d50" data-gi="banknote"></i><span>Tutar (₺)</span><input id="bkeA" type="text" autocomplete="off" data-para inputmode="decimal"></label>
+      <div id="bkeDW"><label class="fmR dtR" for="bkeD"><i class="crI" style="--t:#7a5bb0" data-gi="calendar-days"></i><span>Sorulacağı gün</span><input id="bkeD" type="date"></label></div>
+    </div>
+    <button class="go" type="submit">Kaydet</button>
+    <div class="two" id="bkeB" style="margin-top:10px"><button type="button" class="go alt" id="bkeV">Vazgeçtik</button><button type="button" class="go alt" id="bkeAl">Alalım</button></div>
+    <button type="button" class="go alt" id="bkeG" hidden>Yeniden beklet</button>
+    <button class="del" id="bkeS" type="button">Sil</button>
+  </form>
+</div>
+<div class="sheetBg" id="sozSheet">
+  <div class="sheet">
+    <h3><span>Birlikte basılı tutun</span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <div class="sozK" id="sozK">
+      <b class="sozH" id="sozAd"></b><small id="sozTu"></small>
+      <div class="sozY"><span class="sozU" id="sozA"></span><span class="sozC"><i class="a"></i><i class="b"></i><em><i data-gi="heart-handshake"></i></em></span><span class="sozU" id="sozE"></span></div>
+      <div class="sozN"><span>Siz</span><span id="sozEn"></span></div>
+      <button type="button" class="sozP" id="sozP" aria-label="Basılı tutun"><i data-gi="fingerprint"></i><span>Basılı tutun</span></button>
+      <p id="sozD" aria-live="polite"></p>
+    </div>
+    <button type="button" class="go alt" id="sozCag">Eşimin telefonuna haber ver</button>
+    <p class="note">İkiniz de kendi telefonunuzda bu ekranı açıp aynı anda üç saniye basılı tutun. Çizgi ortada birleşince hedef “ikimizin sözü” olur. Para eklemek için bunu beklemeniz gerekmez.</p>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo" hidden>Geri al</button></div>
 
 <script src="firebase-config.js"></script>
