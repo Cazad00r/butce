@@ -5,9 +5,10 @@
 // eski sürüm, kullanıcı güncelleyene kadar (ya da uygulamadan çıkana kadar) bozulmadan çalışmaya devam eder.
 // Böylece bir an yeni sayfa + eski kod gibi karışık bir durum hiç oluşmaz.
 // Veriler bu önbellekte değil, Firestore'un kendi çevrimdışı önbelleğindedir; güncelleme veriye dokunmaz.
-const SURUM = '1.1.6';
+const SURUM = '1.1.7';
 const CACHE = 'butce-' + SURUM;
 const LIBCACHE = 'butce-lib-10.14.1';
+const OKUCACHE = 'butce-oku-7.0.0'; // fiş okuma dosyaları (Tesseract 7.0.0)
 const SHELL = ['./', './index.html', './app.js', './firebase-config.js', './manifest.webmanifest', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 const LIBS = [
   'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js',
@@ -31,7 +32,7 @@ self.addEventListener('message', e => { if (e.data === 'guncelle') self.skipWait
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
-    .then(ks => Promise.all(ks.filter(k => k.startsWith('butce-') && k !== CACHE && k !== LIBCACHE).map(k => caches.delete(k))))
+    .then(ks => Promise.all(ks.filter(k => k.startsWith('butce-') && k !== CACHE && k !== LIBCACHE && k !== OKUCACHE).map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
@@ -48,6 +49,13 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return; // Firebase veri ve giriş istekleri önbelleğe girmez
+  if (u.pathname.includes('/ocr/')) {
+    e.respondWith(caches.open(OKUCACHE).then(c => c.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(res => {
+      if (res && res.status === 200) c.put(req, res.clone()).catch(() => {});
+      return res;
+    }))));
+    return;
+  }
   const nav = req.mode === 'navigate';
   // Uygulama dosyaları: yalnızca bu sürümün önbelleğinden (hepsi aynı sürüm). Listede olmayanlar ağdan.
   e.respondWith((async () => {

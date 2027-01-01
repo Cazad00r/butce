@@ -1123,6 +1123,18 @@ html.cam:root[data-g] .arBt{background:var(--cF)!important;border-color:transpar
 html[data-g] .trio:has(#hCmp:not(:empty)):has(.elP:not([hidden])){padding-bottom:50px}
 
 #heroBig.yok{font-size:30px}.mline{align-items:center;flex-wrap:wrap}#limGit{position:relative;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:600;padding:8px 16px;min-height:38px}#limGit::after{content:"";position:absolute;inset:-4px}
+
+/* 1.1.7 taahhüt */
+#evSeg{grid-template-columns:repeat(4,minmax(0,1fr))}#evSeg button{flex-direction:column;gap:3px;padding:7px 2px;font-size:14px;min-width:0}#evSeg button span{max-width:100%}#evSeg button i{display:inline-flex}.thTur button i{display:inline-flex}.thTur button{align-items:center}#evTa{max-width:760px}#evTa>.stats{margin-top:14px}
+.thC{margin-bottom:12px;overflow:hidden}.thC .swW,.thC .swR{border-radius:0!important}.thB{padding:0 16px 16px}.thB>.track{display:block;height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin:2px 0 12px}.thB>.track i{display:block;height:100%;border-radius:9px}
+.thB>p{display:flex;justify-content:space-between;gap:14px;margin:0;padding:7px 0;font-size:15px}.thB>p>span{color:var(--mute);flex:none}.thB>p>b{text-align:end;font-weight:600;min-width:0;overflow-wrap:anywhere}.thB>p small{display:block;font-weight:400;font-size:13px;color:var(--mute)}.thB>.thN{display:block;color:var(--mute);font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+.thU{margin-top:10px;padding:13px 14px;border-radius:18px;background:var(--soft);display:grid;gap:4px;font-size:15px}.thU.son{box-shadow:inset 0 0 0 1.5px var(--acc)}.thU>span{color:var(--mute);font-size:14px;line-height:1.45}.thG{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thU .payBtn.alt{background:var(--panel)!important}
+.thTut{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:10px;align-items:stretch}.thTut .seg{align-content:center}.thFk{margin:8px 2px 0!important;font-weight:600}.thFk:empty{display:none}
+button.thR{width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;color:inherit;text-align:start}
+/* 1.1.7 fişi oku */
+.okW{display:flex;justify-content:center;margin-top:10px}.okW[hidden],.okS[hidden]{display:none}.okB{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 18px 9px 14px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}.okB i{display:inline-flex}.okB .gi{width:19px;height:19px}.okB input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.okB:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.okS{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:12px;border-radius:18px;background:var(--soft)}.okS>img{width:46px;height:60px;object-fit:cover;border-radius:10px;flex:none}.okT{flex:1;min-width:0;display:grid;gap:3px}.okT b{font-size:15px;overflow-wrap:anywhere}.okT small{font-size:14px;color:var(--mute);line-height:1.4}.okT .track{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.okT .track i{display:block;height:100%;border-radius:9px;background:var(--acc);transition:width .25s}.okC{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.okC button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:99px;min-height:40px;padding:7px 15px;font:inherit;font-size:15px;font-weight:600}.okC button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fmR.okD{border-radius:12px;background:color-mix(in srgb,var(--good) 11%,transparent)}.amtBox.okD .amtL{border-radius:16px;box-shadow:0 0 0 2px color-mix(in srgb,var(--good) 45%,transparent)}
 </style>
 </head>
 <body class="v-ozet">
@@ -1359,7 +1371,7 @@ setTimeout(function(){g(navigator.onLine===false?'İnternet yok, telefondaki kay
   </section>
 
   <section id="v-faturalar">
-    <div class="seg" id="evSeg" data-sg><button type="button" class="on" data-ev="fa" style="--t:#bd4b12"><i data-gi="receipt"></i><span>Faturalar</span></button><button type="button" data-ev="ar" style="--t:#2d62a8"><i data-gi="car"></i><span>Araç</span></button><button type="button" data-ev="ga" style="--t:#0d7770"><i data-gi="shield-check"></i><span>Garanti</span></button></div>
+    <div class="seg" id="evSeg" data-sg><button type="button" class="on" data-ev="fa" style="--t:#bd4b12"><i data-gi="receipt"></i><span>Faturalar</span></button><button type="button" data-ev="ar" style="--t:#2d62a8"><i data-gi="car"></i><span>Araç</span></button><button type="button" data-ev="ga" style="--t:#0d7770"><i data-gi="shield-check"></i><span>Garanti</span></button><button type="button" data-ev="ta" style="--t:#6a35b8"><i data-gi="file-signature"></i><span>Taahhüt</span></button></div>
     <div id="evFa">
     <div class="colA">
     <div class="stats">
@@ -1423,6 +1435,14 @@ setTimeout(function(){g(navigator.onLine===false?'İnternet yok, telefondaki kay
     </div>
     </div>
     <div id="evAr" hidden><div class="sh"><h2>Araç defteri</h2><button type="button" class="addB" id="addCar" style="--t:#2d62a8"><i data-gi="car"></i><span>Araç ekle</span></button></div><div id="carList"></div></div>
+    <div id="evTa" hidden>
+     <div class="stats" id="thTop" hidden><div class="tile"><small>Aylık karşılığı</small><b id="thAy">—</b><small class="tSub" id="thAyN"></small></div><div class="tile"><small>En yakın bitiş</small><b id="thYk">—</b><small class="tSub" id="thYkN"></small></div></div>
+     <div class="sh"><h2>Taahhütler</h2><button type="button" class="addB" id="addTh" style="--t:#6a35b8"><i data-gi="file-signature"></i><span>Taahhüt ekle</span></button></div>
+     <div id="thList"></div>
+     <button type="button" class="xlB" id="thIcs" hidden><i data-gi="calendar-plus"></i><span>Telefonun takvimine ekle<small>Bitişten 30 gün önce ve bittiği gün bildirim verir</small></span></button>
+     <div id="thArsW" hidden><div class="sh"><h2>Arşiv</h2></div><div class="card" id="thArs"></div></div>
+     <p class="note">Bitişten 30 gün önce Özet’te “Pazarlık zamanı” diye görünür. Düzenlemek için satırı sola kaydırın.</p>
+    </div>
     <div id="evGa" hidden><div class="sh"><h2>Garanti takibi</h2><button type="button" class="addB" id="addWarr" style="--t:#0d7770"><i data-gi="shield-check"></i><span>Garanti ekle</span></button></div><div class="card" id="warList"></div><p class="note">Garanti bitmeden 15 gün önce Özet’te hatırlatılır.</p></div>
   </section>
 
@@ -1558,6 +1578,8 @@ setTimeout(function(){g(navigator.onLine===false?'İnternet yok, telefondaki kay
     <div class="rxW" id="rxW" hidden><div class="favHd" id="rxHd">Tepki ver</div><div class="rxPick" id="rxPick"></div></div>
     <div class="seg" id="kindSeg"><button type="button" data-k="out" class="on">Gider</button><button type="button" data-k="in">Gelir</button></div>
     <div class="amtBox" id="amtBox"><div class="amtL"><input class="amtIn" id="fAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0" required aria-label="Tutar"><span aria-hidden="true">₺</span></div><small id="amtN"></small></div>
+    <div class="okW" id="okW"><label class="okB" for="okFile"><i data-gi="scan-text"></i><span>Fişi oku</span><input type="file" id="okFile" accept="image/*" aria-label="Fişi oku: fotoğraf çekin ya da seçin"></label></div>
+    <div class="okS" id="okS" role="status" hidden></div>
     <div class="amtX" id="amtX" hidden aria-live="polite"></div>
     <div class="emk" id="emk" hidden></div>
     <div class="calc" id="calc" role="group" aria-label="Hesap makinesi"><button type="button" data-op="+" aria-label="Topla">+</button><button type="button" data-op="-" aria-label="Çıkar">−</button><button type="button" data-op="*" aria-label="Çarp">×</button><button type="button" data-op="/" aria-label="Böl">÷</button><button type="button" data-op="=" class="eq" aria-label="Sonuç">=</button></div>
@@ -1941,6 +1963,28 @@ setTimeout(function(){g(navigator.onLine===false?'İnternet yok, telefondaki kay
     <label class="f bkF" for="bkNote">Not</label><textarea class="inp" id="bkNote" rows="2" maxlength="300" placeholder="Örn. ön balatalar bir sonraki bakımda değişecek"></textarea>
     <button class="go" type="submit">Kaydet</button>
     <button class="del" id="bkDel" type="button" hidden>Bakımı sil</button>
+  </form>
+</div>
+<div class="sheetBg" id="thSheet">
+  <form class="sheet tall" id="thForm">
+    <h3><span><span id="thT">Taahhüt ekle</span><small class="bkCN" id="thAlt"></small></span><button type="button" class="x" data-close aria-label="Kapat">×</button></h3>
+    <p class="note" id="thOnce" style="margin:0 2px 12px" hidden></p>
+    <div id="thTurW"><div class="bkP thTur" id="thTur" role="group" aria-label="Tür"><button type="button" data-tt="internet" style="--t:#2d62a8"><i data-gi="wifi"></i><span>İnternet</span></button><button type="button" data-tt="telefon" style="--t:#6a35b8"><i data-gi="smartphone"></i><span>Telefon</span></button><button type="button" data-tt="tv" style="--t:#a8326e"><i data-gi="tv"></i><span>TV</span></button><button type="button" data-tt="kira" style="--t:#8a5a3b"><i data-gi="house"></i><span>Kira</span></button><button type="button" data-tt="sigorta" style="--t:#0d7770"><i data-gi="shield"></i><span>Sigorta</span></button><button type="button" data-tt="spor" style="--t:#bd4b12"><i data-gi="dumbbell"></i><span>Spor</span></button><button type="button" data-tt="diger" style="--t:#57534c"><i data-gi="file-signature"></i><span>Diğer</span></button></div></div>
+    <div id="thNameW"><label class="f" for="thName">Adı</label><input class="inp" id="thName" type="text" maxlength="40" autocomplete="off"></div>
+    <label class="f" for="thFirma">Firma ya da kişi</label><input class="inp" id="thFirma" type="text" maxlength="40" placeholder="İsteğe bağlı, örn. Türk Telekom" autocomplete="off">
+    <label class="f" for="thAmt">Tutar (₺)</label><div class="thTut"><input class="inp" id="thAmt" type="text" autocomplete="off" data-para inputmode="decimal" placeholder="0"><div class="seg" id="thPer" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:0"><button type="button" data-tp="m">Ayda</button><button type="button" data-tp="y">Yılda</button></div></div>
+    <p class="note thFk" id="thFark" aria-live="polite"></p>
+    <label class="f" for="thStart">Başlangıç</label><input class="inp" id="thStart" type="date">
+    <label class="f">Süre</label><div class="seg" id="thSure" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:0"><button type="button" data-tm="6">6 ay</button><button type="button" data-tm="12">1 yıl</button><button type="button" data-tm="24">2 yıl</button><button type="button" data-tm="36">3 yıl</button></div>
+    <label class="f" for="thEnd">Bittiği gün</label><input class="inp" id="thEnd" type="date">
+    <div id="thBagW"><label class="f" for="thBag">Ödemeleri nereden izlensin?</label><select class="inp" id="thBag"></select>
+     <div id="thGunW" hidden><label class="f" for="thGunI">Ödeme günü (ayın kaçı)</label><input class="inp" id="thGunI" type="text" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+     <div class="fmBox" id="thGncW" style="margin-top:12px" hidden><label class="fmR" for="thGnc"><i data-gi="link"></i><span>Bağlı kaydın tutarını da güncelle<small id="thGncN"></small></span><input type="checkbox" class="swt" id="thGnc"></label></div></div>
+    <p class="note" id="thBagN"></p>
+    <label class="f" for="thNote">Not</label><textarea class="inp" id="thNote" rows="2" maxlength="300" placeholder="Örn. müşteri numarası, cayma bedeli"></textarea>
+    <button class="go" type="submit">Kaydet</button>
+    <button class="go alt" id="thKap" type="button" hidden>Arşive kaldır</button>
+    <button class="del" id="thDel" type="button" hidden>Taahhüdü sil</button>
   </form>
 </div>
 <div class="sheetBg" id="waSheet">
